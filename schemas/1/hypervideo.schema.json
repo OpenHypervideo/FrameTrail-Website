@@ -55,7 +55,7 @@
                             "type": "object",
                             "properties": {
                                 "tags": {
-                                    "description": "Only annotations with one of these tags.",
+                                    "description": "Only annotations with one of these tags. A tag that is a group (tagdefinitions.json) also lets the annotations with one of its values through.",
                                     "type": "array",
                                     "items": { "type": "string" },
                                     "default": []
@@ -346,7 +346,7 @@
                     "required": ["type"],
                     "properties": {
                         "type": {
-                            "description": "Annotation timelines, one per user (or per filterAspect).",
+                            "description": "Annotation timelines: rows of bars over the hypervideo's time, one row per user, per type of annotation or per tag (filterAspect).",
                             "const": "Timelines"
                         },
                         "name": {
@@ -389,7 +389,7 @@
                             "type": "object",
                             "properties": {
                                 "tags": {
-                                    "description": "Only annotations with one of these tags.",
+                                    "description": "Only annotations with one of these tags. A tag that is a group (tagdefinitions.json) also lets the annotations with one of its values through.",
                                     "type": "array",
                                     "items": { "type": "string" },
                                     "default": []
@@ -416,7 +416,7 @@
                             }
                         },
                         "filterAspect": {
-                            "description": "What the view has a row for: `creatorId`, one per user (the timelines of the others: the signed-in user's own annotations have no row), or `type`, one per type of annotation. Any other property of the annotations gives a row per value it has; annotations without it have none.",
+                            "description": "What the view has a row for: `creatorId`, one per user (the timelines of the others: the signed-in user's own annotations have no row); `type`, one per type of annotation; or `tags`, one per tag without a group (tagdefinitions.json), in order of rank, then label, each with a legend of its group's values: an annotation lies in the row of every such tag it names, directly or through one of its values, drawn in its value's colour, on an ordinal scale as high as the value's place, and as a slope or side by side where its frametrail:tagRelation says the values evolve or contrast. With collectionFilter.tags only the rows of the tags named there (a value names its group's row). Any other property of the annotations gives a row per value it has; annotations without it have none.",
                             "type": "string",
                             "default": "creatorId"
                         },
@@ -679,16 +679,20 @@
             "description": "Settings of the hypervideo. Keys other than layoutArea become the hv_config_<key> states.",
             "type": "object",
             "properties": {
-                "slidingMode": {
-                    "description": "How the top and bottom layout areas appear: adjust (the video makes room), overlay (they slide over the video) or none.",
+                "openAnnotations": {
+                    "description": "How an annotation of a small or medium collection view in the top or bottom area opens when the viewer clicks it: dynamic (its details open in the layout, between the area and the video, and the video makes room) or preview (in the preview window on the video, as annotations of the left and right areas and the ring always do). Optional: missing means dynamic.",
                     "type": "string",
-                    "enum": ["adjust", "overlay", "none"],
-                    "default": "adjust"
+                    "enum": ["dynamic", "preview"],
+                    "default": "dynamic"
+                },
+                "slidingMode": {
+                    "description": "Legacy. Not used, whatever its value: config.openAnnotations says how annotations open. Written by earlier versions (adjust, overlay or none) and kept in the file as it is.",
+                    "type": "string",
+                    "enum": ["adjust", "overlay", "none"]
                 },
                 "slidingTrigger": {
-                    "description": "Not used by the current player. Written as \"key\".",
-                    "type": "string",
-                    "default": "key"
+                    "description": "Legacy. Never used. Written by earlier versions (as \"key\" or \"click\") and kept in the file as it is.",
+                    "type": "string"
                 },
                 "autohideControls": {
                     "description": "Hide the player controls while playing.",
