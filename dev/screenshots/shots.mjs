@@ -107,13 +107,22 @@ const press = (page, selector) => page.evaluate(`(function(){ var el = document.
 
 const view = (type, contentSize, more) => Object.assign({ type, contentSize }, more || {});
 
-// The editor's panel (the gallery, the properties of what is selected) in full. In a window of normal height it scrolls, so the window is made high for this picture, and the picture is the panel alone, down to the last thing in it.
-async function wholePanel(ft, page, name) {
+// The editor's panel (the gallery, the properties of what is selected) in full. In a window of normal height it scrolls, so the window is made high for this picture, and the picture is the panel alone, down to the last thing in it. part: { from, to }, two selectors inside the panel, takes the panel's width from just above the first element to just above the second instead.
+async function wholePanel(ft, page, name, part = null) {
     await page.viewport(page.width, 2000);
     await sleep(800);
     await ft.calm();
     const clip = await page.evaluate(`(function(){
-        var panel = document.querySelector('.infoAreaRight .infoAreaRightTabContent.active'), box = panel.getBoundingClientRect(), bottom = box.top;
+        var panel = document.querySelector('.infoAreaRight .infoAreaRightTabContent.active'), box = panel.getBoundingClientRect(), bottom = box.top, part = ${JSON.stringify(part)};
+        if (part) {
+            var edge = function(selector){
+                var el = panel.querySelector(selector);
+                if (!el) { throw new Error('not in the panel: ' + selector); }
+                return el.getBoundingClientRect().top;
+            };
+            var top = edge(part.from) - 10, end = edge(part.to) - 8;
+            return { x: box.left, y: top, width: box.width, height: end - top };
+        }
         panel.querySelectorAll('*').forEach(function(el){
             if (el.children.length && !/^(INPUT|SELECT|TEXTAREA|BUTTON|LABEL)$/.test(el.tagName)) { return; }
             var rect = el.getBoundingClientRect();
@@ -807,7 +816,8 @@ export const SHOTS = [
                 return true;
             })()`);
             await sleep(500);
-            await wholePanel(ft, page, 'variables-set');
+            // From the question's type down to the answer Harbour: the first two answers, the first one open
+            await wholePanel(ft, page, 'variables-set', { from: '.column-4:has(.quizTypeSelect) > label', to: '.answerWrapper:nth-child(3) .quizAnswerText' });
         }
     },
 
