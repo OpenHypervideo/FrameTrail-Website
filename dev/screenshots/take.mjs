@@ -19,7 +19,7 @@
  *     --headed             show the browser window
  *     --keep               keep .work/ afterwards, to look at an install in a browser
  *
- * Films that an example streams from YouTube or another site are fetched once into dev/screenshots/.cache/ (yt-dlp, curl) and played from the install: an embedded YouTube player shows its own title, play arrow and "More videos" over a paused film, and does not show the frame the film was moved to. Without yt-dlp such a film stays where it is and the script says so.
+ * Films that an example streams from YouTube, Vimeo or another site are fetched once into dev/screenshots/.cache/ (yt-dlp, curl) and played from the install: an embedded YouTube player shows its own title, play arrow and "More videos" over a paused film, and does not show the frame the film was moved to. Without yt-dlp such a film stays where it is and the script says so.
  */
 
 import { execFileSync, spawn } from 'node:child_process';
@@ -90,9 +90,11 @@ function copySource(dir) {
 function localFilm(dir, id) {
     const file = path.join(dir, '_data', 'hypervideos', String(id), 'hypervideo.json');
     const data = JSON.parse(fs.readFileSync(file, 'utf8')), src = data.clips && data.clips[0] && data.clips[0].src || '';
-    const youtube = /youtube(?:-nocookie)?\.com\/embed\/([\w-]+)/.exec(src), remote = /^https?:\/\/[^?#]+\.(mp4|webm)(?:[?#].*)?$/i.exec(src);
-    if (!youtube && !remote) { return; }
-    const cached = path.join(CACHE, youtube ? 'youtube-' + youtube[1] + '.mp4' : crypto.createHash('sha1').update(src).digest('hex').slice(0, 12) + '.' + remote[1].toLowerCase());
+    const youtube = /youtube(?:-nocookie)?\.com\/embed\/([\w-]+)/.exec(src), vimeo = /vimeo\.com\/(?:video\/)?(\d+)/.exec(src), remote = /^https?:\/\/[^?#]+\.(mp4|webm)(?:[?#].*)?$/i.exec(src);
+    if (!youtube && !vimeo && !remote) { return; }
+    // A film on YouTube or Vimeo is fetched with yt-dlp: from its page on YouTube, from its embedded player on Vimeo (the page there asks for an account)
+    const site = youtube ? { name: 'youtube-' + youtube[1], page: 'https://www.youtube.com/watch?v=' + youtube[1] } : (vimeo ? { name: 'vimeo-' + vimeo[1], page: 'https://player.vimeo.com/video/' + vimeo[1] } : null);
+    const cached = path.join(CACHE, site ? site.name + '.mp4' : crypto.createHash('sha1').update(src).digest('hex').slice(0, 12) + '.' + remote[1].toLowerCase());
     if (!fs.existsSync(cached)) {
         fs.mkdirSync(CACHE, { recursive: true });
         // Under another name until it is complete (with the film's own ending: yt-dlp goes by it)
@@ -100,16 +102,16 @@ function localFilm(dir, id) {
         fs.rmSync(part, { force: true });
         try {
             console.log('      fetching the film ' + src + ' (once)');
-            if (youtube) {
-                // Picture only, as H.264 so that every Chrome plays it
-                execFileSync('yt-dlp', ['--no-playlist', '--quiet', '--no-warnings', '--no-part', '-f', 'bv[vcodec^=avc1][height<=1080]', '-o', part, 'https://www.youtube.com/watch?v=' + youtube[1]], { stdio: ['ignore', 'ignore', 'pipe'] });
+            if (site) {
+                // Picture only, as H.264 so that every Chrome plays it (a film that comes as one file with its sound is taken whole)
+                execFileSync('yt-dlp', ['--no-playlist', '--quiet', '--no-warnings', '--no-part', '-f', 'bv[vcodec^=avc1][height<=1080]/b[vcodec^=avc1][height<=1080]/b[height<=1080]', '-o', part, site.page], { stdio: ['ignore', 'ignore', 'pipe'] });
             } else {
                 execFileSync('curl', ['--silent', '--show-error', '--fail', '--location', '-o', part, src], { stdio: ['ignore', 'ignore', 'pipe'] });
             }
             fs.renameSync(part, cached);
         } catch (error) {
             fs.rmSync(part, { force: true });
-            console.log('      the film stays at ' + src + ': ' + (error.code === 'ENOENT' && /^spawn/.test(error.syscall || '') ? (youtube ? 'yt-dlp' : 'curl') + ' is not installed' : String(error.stderr || error.message).trim().split('\n').pop()));
+            console.log('      the film stays at ' + src + ': ' + (error.code === 'ENOENT' && /^spawn/.test(error.syscall || '') ? (site ? 'yt-dlp' : 'curl') + ' is not installed' : String(error.stderr || error.message).trim().split('\n').pop()));
             return;
         }
     }

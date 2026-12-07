@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>FrameTrail - Tutorials - Variables &amp; Conditions</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/bootstrap.css" media="screen">
+    <link rel="stylesheet" href="css/style.css" media="screen">
+    <meta name="description" content="Viewer variables and conditions in FrameTrail: let a quiz answer or a hotspot remember what a viewer chose, and show overlays, annotations and captions only to the viewers they are meant for. One film, different for each viewer.">
+    <meta name="keywords" content="FrameTrail viewer variables, conditional content, adaptive video, personalised video, branching video, interactive video, video conditions">
+    <link rel="canonical" href="https://frametrail.org/tutorials-variables.html" />
+    <meta property="og:title" content="FrameTrail - Variables &amp; Conditions Tutorial" />
+    <meta property="og:url" content="https://frametrail.org/tutorials-variables.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://frametrail.org/images/app/og.png" />
+    <meta property="og:description" content="Viewer variables and conditions in FrameTrail: let a quiz answer or a hotspot remember what a viewer chose, and show overlays, annotations and captions only to the viewers they are meant for. One film, different for each viewer." />
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@FrameTrail">
+    <meta name="twitter:title" content="FrameTrail - Variables &amp; Conditions Tutorial">
+    <meta name="twitter:description" content="Viewer variables and conditions in FrameTrail: let a quiz answer or a hotspot remember what a viewer chose, and show overlays, annotations and captions only to the viewers they are meant for. One film, different for each viewer.">
+    <meta name="twitter:image" content="https://frametrail.org/images/app/og.png">
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://frametrail.org/" },
+        { "@type": "ListItem", "position": 2, "name": "Variables & Conditions", "item": "https://frametrail.org/tutorials-variables.html" }
+      ]
+    }
+    </script>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/custom.js"></script>
+    <script src="js/matomo.js"></script>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-md navbar-dark fixed-top">
+      <div class="container">
+        <a href="./" class="navbar-brand">FrameTrail</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-main" aria-controls="navbar-main" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbar-main">
+          <ul class="navbar-nav me-auto">
+                <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle active" data-bs-toggle="dropdown" href="#" role="button">Tutorials</a>
+                  <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="installation.html">Installation</a></li>
+                    <li><a class="dropdown-item" href="tutorials-gettingstarted.html">Getting Started</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="tutorials-editing.html">Editing Hypervideos</a></li>
+                    <li><a class="dropdown-item" href="tutorials-overlays.html">Overlays &amp; Animation</a></li>
+                    <li><a class="dropdown-item" href="tutorials-chapters-transcripts.html">Chapters &amp; Transcripts</a></li>
+                    <li><a class="dropdown-item" href="tutorials-quizzes.html">Quizzes &amp; Interaction</a></li>
+                    <li><a class="dropdown-item active" href="tutorials-variables.html">Variables &amp; Conditions</a></li>
+                    <li><a class="dropdown-item" href="tutorials-companion.html">Companion Screen</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="tutorials-resourcemanager.html">Managing Resources</a></li>
+                    <li><a class="dropdown-item" href="tutorials-managing-data.html">Managing Data</a></li>
+                    <li><a class="dropdown-item" href="tutorials-usermanagement.html">Users &amp; Administration</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="tutorials-advanced.html">Advanced Use</a></li>
+                    <li><a class="dropdown-item" href="tutorials-integration.html">Integration</a></li>
+                  </ul>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="examples.html">Examples</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="faq.html">FAQ</a>
+                </li>
+          </ul>
+          <ul class="navbar-nav">
+                <li class="nav-item">
+                  <a class="nav-link" href="https://github.com/OpenHypervideo/FrameTrail" target="_blank">Documentation (Github)</a>
+                </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+
+    <div class="container">
+      <h2 class="logoHeadline">Tutorials - Variables &amp; Conditions</h2>
+
+      <div class="row">
+        <div class="col-md-9">
+
+          <h3>One Film, Different for Each Viewer</h3>
+          <div class="card card-body">
+            <p>A <b>viewer variable</b> remembers something about the person who is watching: where they are, what they answered, which level they chose. A <b>condition</b> then says for which viewers an overlay, an annotation or a caption is there. The film does not jump anywhere: the same timeline plays for everyone, and shows and says different things.</p>
+            <p class="mb-0">It takes three steps, and no code: <a href="#declare">declare a variable</a>, let a quiz answer or a hotspot <a href="#set">set it</a>, and say for which values an item is <a href="#shown-when">shown</a>.</p>
+          </div>
+
+        </div>
+
+        <div class="col-md-3">
+          <h3>On this page</h3>
+          <div class="card card-body">
+            <ul class="mb-0">
+              <li><a href="#example">An example</a></li>
+              <li><a href="#declare">Declaring variables</a></li>
+              <li><a href="#set">Setting a variable</a></li>
+              <li><a href="#shown-when">Shown when</a></li>
+              <li><a href="#viewing-as">Viewing as</a></li>
+              <li><a href="#more">Good to know</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12">
+
+          <h3 id="example">An Example</h3>
+          <div class="card card-body">
+            <div class="row">
+              <div class="col-md-6">
+                <figure class="shot"><a class="shot" href="images/app/player-weather.webp"><img src="images/app/player-weather.webp" width="1600" height="900" alt="A weather forecast as a hypervideo: a map of an island and the question Where are you tomorrow? with the answers North Coast, Highlands and Harbour" loading="lazy"></a><figcaption>The film asks once: "Where are you tomorrow?"</figcaption></figure>
+              </div>
+              <div class="col-md-6">
+                <figure class="shot"><a class="shot" href="images/app/player-weather-region.webp"><img src="images/app/player-weather-region.webp" width="1600" height="900" alt="The same film after the answer Harbour: the harbour is marked You are here, and a button Change has appeared" loading="lazy"></a><figcaption>After the answer "Harbour": the same film, told for the harbour.</figcaption></figure>
+              </div>
+            </div>
+            <p><a href="https://openhypervideo.github.io/FrameTrail-Examples/weather-in-objects/" target="_blank">The Weather, in Objects</a> is a forecast for an invented island. At second 5 a question pauses the film. Each answer sets the variable <code>region</code>. From then on, the titles, the symbols on the map, the narrator's voice and the captions are the ones for that region: every one of them is an item with a condition. The question itself has the condition "region has no value", so it is asked only once. The answer is remembered in the browser, and a second visit plays straight through; the "Change" button takes the value away again.</p>
+            <p class="mb-0"><a href="https://openhypervideo.github.io/FrameTrail-Examples/weather-where-you-are/" target="_blank">The Weather, Where You Are</a> goes one step further: there, an extension asks a weather service for the viewer's own place and sets the variables, and the film shows real figures.</p>
+          </div>
+
+          <h3 id="declare">Declaring Variables</h3>
+          <div class="card card-body">
+            <div class="row">
+              <div class="col-md-6">
+                <p>Variables are kept in the dialog <b>Viewer variables</b>. You get to it from where you use them: the <b>Viewer variables</b> button of the <a href="#shown-when">Shown when</a> dialog and of the timelines' <a href="#viewing-as">Viewing as</a> panel.</p>
+                <ul>
+                  <li>A variable has a <b>Name</b>, made of lowercase letters and digits, in parts joined by a dot or a dash (<code>region</code>, <code>high-contrast</code>), and a <b>Label</b>, which is what editors see.</li>
+                  <li><b>Values, separated by commas</b>: the values it can have. A value can get a label of its own after an equals sign: <code>north, harbour = Harbour</code>. Leave the field empty for a variable that can hold any value.</li>
+                  <li><b>Remember on the viewer's device</b> (on by default): the value is kept in the viewer's browser and is still there at their next visit. Switched off, it lasts as long as the page is open.</li>
+                  <li><b>New variable</b> adds one.</li>
+                </ul>
+                <p class="mb-0">Variables belong to the <b>whole project</b>, not to one hypervideo: what a viewer chose in one film counts in the next. On a server, everyone who can create tags can declare a variable; only admins change or delete one.</p>
+              </div>
+              <div class="col-md-6">
+                <figure class="shot"><a class="shot" href="images/app/variables-manage.webp"><img src="images/app/variables-manage.webp" width="680" height="568" alt="The dialog Viewer variables with two variables, region and contrast: name, label, values, Remember on the viewer's device, Viewing as, and a row for a new variable" loading="lazy"></a><figcaption>The dialog <b>Viewer variables</b>.</figcaption></figure>
+              </div>
+            </div>
+          </div>
+
+          <h3 id="set">Setting a Variable</h3>
+          <div class="card card-body">
+            <div class="row">
+              <div class="col-md-7">
+                <p>Viewers set a variable by what they do. Two things in FrameTrail can set one:</p>
+                <ul>
+                  <li><b>A quiz answer.</b> Under <b>Then:</b> of every answer (and under <b>After answering</b> of the other question types) there is a row <b>Set variable</b> with a <b>Value</b>.</li>
+                  <li><b>A hotspot.</b> The same row is under its <b>Action</b>.</li>
+                </ul>
+                <p>The value is set when the answer is given (or decided, in a <a href="tutorials-quizzes.html#votes">vote</a>) or the hotspot is clicked, and then the action follows: continue playing, jump, open a link. The line under an answer sums both up: "Then: Continue playing · region = north".</p>
+                <p>The value <b>(take the value away)</b> clears a variable. A hotspot that does this is a "Change" or "Start again" button.</p>
+                <p class="mb-0">Pages that embed the player, and extensions, can set variables too, for example from a login or a service: see <a href="tutorials-advanced.html#variables">Advanced Use</a>.</p>
+              </div>
+              <div class="col-md-5">
+                <figure class="shot"><a class="shot" href="images/app/variables-set.webp"><img src="images/app/variables-set.webp" width="580" height="954" alt="The properties of a quiz: under the first answer, Then: Continue playing, region = north, with the row Set variable and its value North Coast" loading="lazy"></a><figcaption>A quiz whose answers set the variable.</figcaption></figure>
+              </div>
+            </div>
+          </div>
+
+          <h3 id="shown-when">Shown When: Conditions</h3>
+          <div class="card card-body">
+            <figure class="shot"><a class="shot" href="images/app/variables-shown-when.webp"><img src="images/app/variables-shown-when.webp" width="660" height="290" alt="The dialog Shown when: the variable Where the viewer is tomorrow, the choice is, and the values North Coast, Highlands, Harbour and or no value, with Harbour ticked" loading="lazy"></a><figcaption>The dialog <b>Shown when</b> of a text that only viewers in the harbour see.</figcaption></figure>
+            <p>Every overlay and every annotation has a <b>Shown when</b> button in its properties, next to Start, End and Pause. Every cue of a <a href="tutorials-chapters-transcripts.html#transcripts">transcript</a> has one as well. The dialog holds one or more conditions:</p>
+            <ul>
+              <li>a variable;</li>
+              <li><b>is</b>, <b>is not</b>, <b>has no value</b> or <b>has any value</b>;</li>
+              <li>the values meant. <b>or no value</b> includes the viewers who have not chosen yet.</li>
+            </ul>
+            <p>With several conditions, all of them have to hold. An item without a condition is shown to everyone.</p>
+            <p>An item with a condition is simply <b>not there</b> for the viewers it is not meant for. It is not shown, it does not pause the video, its question is not asked, its sound does not play, and it is missing from the lists, the timelines and the quiz results. The same goes for captions and transcripts. Conditions are checked again whenever a variable changes, also while the video is paused, so an answer shows at once.</p>
+            <p class="mb-0"><b>Patterns that work well:</b> a question with the condition "has no value", so it is asked once; one variant of a text, a picture or a narration per value; and one more variant for "has no value", for those who play on without answering.</p>
+          </div>
+
+          <h3 id="viewing-as">Viewing As: Editing a Film with Variants</h3>
+          <div class="card card-body">
+            <figure class="shot"><a class="shot" href="images/app/variables-viewing-as.webp"><img src="images/app/variables-viewing-as.webp" width="1600" height="900" alt="The Overlays editor of the weather example with the Viewing as panel open: Show only what this viewer sees is switched on and the region is set to Harbour; the timeline says 70 hidden" loading="lazy"></a><figcaption><b>Viewing as</b> a viewer in the harbour: the video and the timeline show that viewer's film, 70 items are hidden.</figcaption></figure>
+            <p>While you edit, all items are there, whatever their condition, so that you can get at every variant. That soon gets crowded. The <b>Viewing as</b> button, at the right above the timelines, lets you look at the film as one viewer:</p>
+            <ul>
+              <li>choose a value for each variable;</li>
+              <li>switch on <b>Show only what this viewer sees</b>: the video, the captions and the timeline then show only that viewer's items. The timeline says how many are hidden, and <b>Show all</b> brings them back.</li>
+            </ul>
+            <p class="mb-0"><b>Preview</b> always plays the film for the values under "Viewing as". These values are yours alone: they start as a new viewer's, and they are never saved. Next to "Viewing as" are two more filters for crowded timelines, <b>Types</b> and, in My Annotations, <b>Tags</b>.</p>
+          </div>
+
+          <h3 id="more">Good to Know</h3>
+          <div class="card card-body">
+            <ul class="mb-0">
+              <li><b>Paired phones:</b> in a room with <a href="tutorials-companion.html">paired phones</a>, the values are the room's. A vote sets a variable by its decision, and every phone shows what the conditions say for it.</li>
+              <li><b>Values in content:</b> an overlay can also <i>show</i> a variable's value: a counter that counts to it, a chart drawn from it, a word in a text. And FrameTrail knows a few values by itself, such as the time of day and the interface language. There is no control for this in the editor; it is written into the data. See <a href="tutorials-advanced.html#variables">Advanced Use</a>.</li>
+              <li><b>Styling:</b> the player carries the current values as attributes, so CSS can follow a variable, as the "High contrast" button of the weather example does.</li>
+              <li><b>Export and import:</b> an exported hypervideo takes the variables it uses along, and Import adds them to the project it is imported into.</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+
+      <hr>
+
+      <div class="row" id="tutorials">
+        <div class="col-4 tutorialCircle">
+          <div class="featureCircle">
+            <a href="installation.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Installation</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 tutorialCircle">
+          <div class="featureCircle">
+            <a href="tutorials-gettingstarted.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Getting Started</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 tutorialCircle">
+          <div class="featureCircle">
+            <a href="tutorials-editing.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Editing Hypervideos</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 tutorialCircle">
+          <div class="featureCircle">
+            <a href="tutorials-overlays.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Overlays &amp; Animation</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 tutorialCircle">
+          <div class="featureCircle">
+            <a href="tutorials-chapters-transcripts.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Chapters &amp; Transcripts</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 tutorialCircle">
+          <div class="featureCircle">
+            <a href="tutorials-quizzes.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Quizzes &amp; Interaction</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 tutorialCircle">
+          <div class="featureCircle active">
+            <a href="tutorials-variables.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Variables &amp; Conditions</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 tutorialCircle">
+          <div class="featureCircle">
+            <a href="tutorials-companion.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Companion Screen</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 tutorialCircle">
+          <div class="featureCircle">
+            <a href="tutorials-resourcemanager.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Managing Resources</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 tutorialCircle">
+          <div class="featureCircle">
+            <a href="tutorials-managing-data.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Managing Data</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 tutorialCircle">
+          <div class="featureCircle">
+            <a href="tutorials-usermanagement.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Users &amp; Administration</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 tutorialCircle">
+          <div class="featureCircle">
+            <a href="tutorials-advanced.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Advanced Use</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 tutorialCircle">
+          <div class="featureCircle">
+            <a href="tutorials-integration.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Integration</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <footer class="siteFooter">
+      <div class="container">
+        <p>frametrail.org uses <a href="https://matomo.org" target="_blank">Matomo</a>, a privacy-friendly analytics tool running on our own server, without cookies. If you don't want this, <a href="privacy.html#opt-out">you can opt out here</a>.</p>
+        <p><a href="imprint.html">Imprint</a> · <a href="privacy.html">Privacy Policy</a></p>
+      </div>
+    </footer>
+
+  </body>
+</html>

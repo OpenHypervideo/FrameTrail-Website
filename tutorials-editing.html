@@ -54,6 +54,7 @@
                     <li><a class="dropdown-item" href="tutorials-overlays.html">Overlays &amp; Animation</a></li>
                     <li><a class="dropdown-item" href="tutorials-chapters-transcripts.html">Chapters &amp; Transcripts</a></li>
                     <li><a class="dropdown-item" href="tutorials-quizzes.html">Quizzes &amp; Interaction</a></li>
+                    <li><a class="dropdown-item" href="tutorials-variables.html">Variables &amp; Conditions</a></li>
                     <li><a class="dropdown-item" href="tutorials-companion.html">Companion Screen</a></li>
                     <li><hr class="dropdown-divider"></li>
                     <li><a class="dropdown-item" href="tutorials-resourcemanager.html">Managing Resources</a></li>
@@ -158,6 +159,7 @@
               <div class="col-md-6">
                 <p>The pencil next to the title opens the <b>Hypervideo Settings</b>. Here you change the <b>Title</b> and the <b>video source</b> (when the new video is shorter, FrameTrail tells you which overlays will be cut or dropped). <b>Advanced Options</b> holds the rest:</p>
                 <ul>
+                  <li><b>Open annotations</b>: what happens when a viewer clicks an annotation in the top or bottom area. <b>In dynamic layout</b>, the annotation opens in the layout and the video makes room for it; <b>In preview window</b>, it opens in a window on the video. In the left and right areas, annotations always open in a preview window.</li>
                   <li><b>Auto-hide controls when inactive</b></li>
                   <li><b>Autoplay</b>: the hypervideo starts by itself when a viewer gets to it from the overview or from another hypervideo. A freshly loaded page still waits for the play button.</li>
                   <li><b>Poster Frame</b>: an image of your library that is shown before playback starts.</li>
@@ -167,7 +169,7 @@
               </div>
               <div class="col-md-6">
                 <figure class="shot"><a class="shot" href="images/app/hypervideo-settings.webp"><img src="images/app/hypervideo-settings.webp" width="870" height="640" alt="Hypervideo Settings: the title, the tabs Choose Video Source and No Source / Empty Video, the videos of the library, and Advanced Options" loading="lazy"></a><figcaption><b>Hypervideo Settings</b>.</figcaption></figure>
-                <figure class="shot"><a class="shot" href="images/app/hypervideo-settings-advanced.webp"><img src="images/app/hypervideo-settings-advanced.webp" width="870" height="640" alt="Hypervideo Settings with its Advanced Options: Auto-hide controls, Autoplay, Poster Frame and Events" loading="lazy"></a><figcaption><b>Hypervideo Settings</b> → <b>Advanced Options</b>.</figcaption></figure>
+                <figure class="shot"><a class="shot" href="images/app/hypervideo-settings-advanced.webp"><img src="images/app/hypervideo-settings-advanced.webp" width="870" height="640" alt="Hypervideo Settings with its Advanced Options: Open annotations (In dynamic layout or In preview window), Auto-hide controls, Autoplay and Poster Frame" loading="lazy"></a><figcaption><b>Hypervideo Settings</b> → <b>Advanced Options</b>.</figcaption></figure>
               </div>
             </div>
           </div>
@@ -180,7 +182,8 @@
               <li>A <b>click</b> selects an item and shows its properties, without moving the playhead. A <b>double-click</b> jumps to the item. <b>Esc</b> deselects.</li>
               <li>Drag an item in the timeline to move it in time, and drag its edges to change when it starts and ends. <b>Start</b> and <b>End</b> can also be typed.</li>
               <li>Next to Start and End, the <b>Pause</b> switch makes the video pause when the item starts. New quizzes and hotspots have it switched on.</li>
-              <li>The buttons above the timeline zoom it (<b>Fit</b>, 2x, 4x, 8x).</li>
+              <li>The buttons above the timeline zoom it (<b>Fit</b>, 2x, 4x, 8x). At the right of the same row are the filters <b>Types</b> and <b>Tags</b>, which hide the rest for a moment, and <b>Viewing as</b> (see <a href="tutorials-variables.html#viewing-as">Variables &amp; Conditions</a>).</li>
+              <li>Next to Start, End and Pause, the <b>Shown when</b> button gives an item a condition: it is then there only for some viewers.</li>
             </ul>
           </div>
 
@@ -209,16 +212,19 @@
             <div class="row">
               <div class="col-md-5">
                 <p>Annotations are supporting materials displayed <b>outside the video</b>, in the views of the layout. Every user has their own set and edits only that.</p>
+                <p><b>My Annotations</b> has three tabs beside the video: <b>Annotations</b>, the list of what you have, <b>Add</b> and <b>Properties</b>.</p>
                 <ol>
-                  <li>Switch to <b>My Annotations</b>.</li>
-                  <li>Drag a resource from <b>Choose Resource</b>, or a tile from <b>Custom Annotation</b> (Text, Custom HTML, Quiz, Location), <b>into your timeline</b>.</li>
-                  <li>Set its start and end in the timeline.</li>
-                  <li>Select it to give it <b>Tags</b>. Type a new name to create a tag on the spot.</li>
+                  <li>Switch to <b>My Annotations</b>. It opens on the list: your annotations in the order of the film, each with its picture, title, tags and time. A click on a row jumps there; the pencil opens its properties, the bin deletes it.</li>
+                  <li><b>Add annotation</b> at the end of the list (or the <b>+</b> between two rows) opens the <b>Add</b> tab. Click a resource under <b>Choose Resource</b>, or a tile under <b>Custom Annotation</b> (Text, Quiz, Location, Custom HTML), and it is added at that place. You can also drag a resource or a tile straight into your timeline.</li>
+                  <li><b>Add note</b> is the shortcut for a text: it puts a card into the list and you type into it at once, while the video goes on playing. A double-click on any text card lets you change it.</li>
+                  <li>Set start and end in the timeline, or in the properties.</li>
+                  <li>In the properties, give it <b>Tags</b>. Type a new name to create a tag on the spot.</li>
                 </ol>
                 <p>The <b>Display</b> tab of an annotation shows a small drawing of the layout with the areas and views that will show it. If no view shows it (because the layout has no Annotations view yet, or its filters leave the annotation out), FrameTrail says so there.</p>
                 <p class="mb-0">Below your own timeline you see the annotations of other users. Drag one into your timeline to get a copy of your own.</p>
               </div>
               <div class="col-md-7">
+                <figure class="shot"><a class="shot" href="images/app/edit-annotations-add.webp"><img src="images/app/edit-annotations-add.webp" width="1600" height="900" alt="The Add tab of My Annotations: the resources of the library to choose from, the tab Custom Annotation beside it, the annotation timeline below" loading="lazy"></a><figcaption>The <b>Add</b> tab: resources and custom annotations to choose from.</figcaption></figure>
                 <figure class="shot"><a class="shot" href="images/app/edit-annotation.webp"><img src="images/app/edit-annotation.webp" width="1600" height="900" alt="A selected annotation in My Annotations: start and end time, the Pause switch, tags, and the Display tab with a drawing of the layout" loading="lazy"></a><figcaption>A selected annotation: times, tags, and where it will be shown.</figcaption></figure>
               </div>
             </div>
@@ -226,24 +232,27 @@
 
           <h3 id="layout">Arranging the Layout</h3>
           <div class="card card-body">
-            <p>In the <b>Layout Editor</b>, drag a content view from the palette into an area: top, bottom, left, right, the ring around the video, or the paired phone (see <a href="tutorials-gettingstarted.html#layout-editor">Getting Started</a> for the idea). The pencil on a view opens <b>Edit Content View</b>:</p>
+            <p>In the <b>Layout Editor</b>, drag a content view from the palette into an area: top, bottom, left, right, the ring around the video, or the paired phone (see <a href="tutorials-gettingstarted.html#layout-editor">Getting Started</a> for the idea). A view that is already placed can be dragged on to another area, or to another place among the tabs of its area. The pencil on a view opens <b>Edit Content View</b>:</p>
             <div class="row">
               <div class="col-md-6">
                 <figure class="shot"><a class="shot" href="images/app/edit-layout-view.webp"><img src="images/app/edit-layout-view.webp" width="900" height="640" alt="The dialog Edit Content View: title, icon, CSS class, Start collapsed, the type of the view and its size" loading="lazy"></a><figcaption><b>Edit Content View</b>: title, type and size.</figcaption></figure>
               </div>
               <div class="col-md-6">
-                <figure class="shot"><a class="shot" href="images/app/edit-layout-view-2.webp"><img src="images/app/edit-layout-view-2.webp" width="900" height="640" alt="The dialog Edit Content View further down: filters by tags, types, users and title, the number of annotations in the view, Show tags above the titles, and Open the area only while an annotation is active" loading="lazy"></a><figcaption>The settings of an <b>Annotations</b> view.</figcaption></figure>
+                <figure class="shot"><a class="shot" href="images/app/edit-layout-view-2.webp"><img src="images/app/edit-layout-view-2.webp" width="900" height="640" alt="The dialog Edit Content View further down: filters by tags, types, users and title as search fields, the number of annotations in the view, a row of their pictures, and Advanced Options" loading="lazy"></a><figcaption>What an <b>Annotations</b> view shows: its filters and a preview.</figcaption></figure>
               </div>
             </div>
             <ul>
               <li>Every view has a <b>Title</b>, an <b>Icon</b>, a <b>CSS Class</b>, <b>Start collapsed</b>, a <b>Type</b> and a <b>Size</b>: Small, Medium or Large. Which sizes there are depends on the type and the area.</li>
-              <li>An <b>Annotations</b> view shows all annotations by all users, unless you filter it: <b>by tags</b> (an annotation needs only one of them), <b>by types</b>, <b>by users</b> or <b>by title</b>. The dialog says how many annotations the view will show. <b>Show tags above the titles</b> adds each annotation's tags to its tile.</li>
-              <li><b>Open the area only while an annotation is active</b> makes the area appear with its content and go away again; <b>Stay open across gaps up to (seconds)</b> keeps it from closing during short pauses between annotations.</li>
+              <li>An <b>Annotations</b> view shows all annotations by all users, unless you filter it: <b>by tags</b> (an annotation needs only one of them), <b>by types</b>, <b>by users</b> or <b>by title</b>. Each filter is a field to search in. Below them the dialog says how many annotations the view will show, and shows them as a row of small pictures.</li>
+              <li>A small Annotations view has a <b>Shape of the annotations</b>: <b>Rectangle</b> or <b>Circle</b>.</li>
+              <li>Its <b>Advanced Options</b> hold three more things. <b>Show tags above the titles</b> adds each annotation's tags to its tile. <b>Open the area only while an annotation is active</b> makes the area appear with its content and go away again, and <b>Stay open across gaps up to (seconds)</b> keeps it from closing during short pauses between annotations.</li>
+              <li>A <b>Timelines</b> view draws the annotations as bars. <b>Rows</b> decides what a row is: <b>One per user</b>, <b>One per type</b> or <b>One per tag</b>. By tag, a group of tags gets one row, with its values in their colours and a legend. <b>Show zoom buttons</b> lets viewers zoom into the timeline.</li>
               <li>A <b>Text Transcript</b> view has a <b>Transcript Source</b> (the language) and can <b>Show search field</b>. A <b>Chapters</b> view is displayed as <b>Cards</b> or <b>Steps</b>, with or without the time. For <b>Quiz Results</b>, see <a href="tutorials-quizzes.html#quiz-results">Quizzes &amp; Interaction</a>.</li>
               <li>The <b>ring around the video</b> takes one Annotations view, small or medium. Its thumbnails run clockwise in time, with a <b>Gap (px)</b> to the video and a progress line around it.</li>
-              <li>The <b>paired phone</b> takes the views a phone shows once it has scanned the player's QR code: see <a href="tutorials-companion.html">Companion Screen</a>.</li>
+              <li>The <b>paired phone</b> takes the views a phone shows once it has scanned the player's QR code: see <a href="tutorials-companion.html">Companion Screen</a>. Where phones are used, a view of the player can be set to <b>Hide when phone paired</b>, so that it moves to the phones instead of being shown twice.</li>
             </ul>
-            <p class="mb-0"><b>What viewers get:</b> a click on an annotation opens a preview that grows out of its thumbnail (from small views and the ring, it opens on the video). The video pauses while a preview is open and goes on when it is closed. Text annotations in a medium view at the side are shown as cards with their whole text.</p>
+            <figure class="shot"><a class="shot" href="images/app/timelines-tags.webp"><img src="images/app/timelines-tags.webp" width="1600" height="900" alt="A film with a Timelines view below it: one row per tag, such as Field Size, Image Brightness and Colour Range, each with its values as coloured bars and a legend" loading="lazy"></a><figcaption>A <b>Timelines</b> view with one row per tag (<a href="https://openhypervideo.github.io/FrameTrail-Examples/film-analysis/" target="_blank">Film Analysis</a>).</figcaption></figure>
+            <p class="mb-0"><b>What viewers get:</b> a click on an annotation opens it. In the top and bottom areas it opens in the layout, where the video makes room for it, or in a preview window on the video, as <b>Open annotations</b> in the <a href="#settings">Hypervideo Settings</a> says; at the sides, from small views and from the ring it opens in a preview window. The video pauses while a preview is open and goes on when it is closed. Text annotations in a medium view at the side are shown as cards with their whole text.</p>
           </div>
 
           <h3 id="chapters-transcripts">Chapters, Transcripts, Quizzes</h3>
@@ -265,7 +274,7 @@
                   <li><b>Place hypervideo on map</b> adds a pin; drag it to its place. A hypervideo can be placed more than once, and <b>Remove from map</b> takes a pin away.</li>
                   <li>Click <b>Done</b>.</li>
                 </ol>
-                <p class="mb-0">Changes to the map are saved as you make them. While you edit it, the map is locked for others. A guest can edit the map too; the changes then leave with <b>Export</b>.</p>
+                <p class="mb-0">Changes to the map are saved as you make them. While you edit it, the map is locked for others. A guest can edit the map too; the changes then leave with <b>Export</b>. For viewers who come back to the map from a hypervideo, that hypervideo's pin is marked.</p>
               </div>
             </div>
             <div class="row">
@@ -288,7 +297,22 @@
               <li><b>Conflicts:</b> FrameTrail never saves over someone else's changes. If the hypervideo was changed elsewhere while you were editing (by a colleague, in another tab, by another program in your folder), you get a notice with <b>Refresh</b>, and saving shows a conflict dialog instead of overwriting. See <a href="tutorials-usermanagement.html#collaboration">Working Together</a>.</li>
               <li><b>Preview</b> (the eye in the sidebar) shows the hypervideo as viewers see it, without leaving edit mode.</li>
             </ul>
-            <p class="mb-0"><b>Sharing:</b> copy the address from the browser, or use <b>Share / Embed</b> in the player controls for a link and an embed code. <b>Export</b> writes the hypervideo, or the whole project, into one HTML file that plays anywhere. See <a href="tutorials-managing-data.html">Managing Data</a> for all storage modes, export formats, backup and sharing options.</p>
+            <div class="row">
+              <div class="col-md-7">
+                <p><b>Sharing:</b> copy the address from the browser, or use <b>Share / Embed</b> in the player controls. Its dialog has:</p>
+                <ul>
+                  <li><b>Start at</b>: switch it on, and the link and the embed code start the hypervideo at this time (it is filled in with where the video stands);</li>
+                  <li>the <b>Link</b>;</li>
+                  <li>the <b>Embed code</b> for a page of your own, which fits its width to where it is put;</li>
+                  <li>the <b>Link to the overview</b>, if the project has more than one hypervideo;</li>
+                  <li>a <b>Copy</b> button for each.</li>
+                </ul>
+                <p class="mb-0"><b>Export</b> writes the hypervideo, or the whole project, into one HTML file that plays anywhere. See <a href="tutorials-managing-data.html">Managing Data</a> for all storage modes, export formats, backup and sharing options.</p>
+              </div>
+              <div class="col-md-5">
+                <figure class="shot"><a class="shot" href="images/app/share.webp"><img src="images/app/share.webp" width="540" height="432" alt="The dialog Share / Embed: the switch Start at with a time, the link, the embed code and the link to the overview, each with a Copy button" loading="lazy"></a><figcaption><b>Share / Embed</b>.</figcaption></figure>
+              </div>
+            </div>
           </div>
 
         </div>
@@ -297,7 +321,7 @@
       <hr>
 
       <div class="row" id="tutorials">
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="installation.html" class="featureContent">
               <div class="featureContentTable">
@@ -306,7 +330,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-gettingstarted.html" class="featureContent">
               <div class="featureContentTable">
@@ -315,7 +339,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle active">
             <a href="tutorials-editing.html" class="featureContent">
               <div class="featureContentTable">
@@ -324,7 +348,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-overlays.html" class="featureContent">
               <div class="featureContentTable">
@@ -333,7 +357,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-chapters-transcripts.html" class="featureContent">
               <div class="featureContentTable">
@@ -342,7 +366,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-quizzes.html" class="featureContent">
               <div class="featureContentTable">
@@ -351,7 +375,16 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
+          <div class="featureCircle">
+            <a href="tutorials-variables.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Variables &amp; Conditions</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-companion.html" class="featureContent">
               <div class="featureContentTable">
@@ -360,7 +393,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-resourcemanager.html" class="featureContent">
               <div class="featureContentTable">
@@ -369,7 +402,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-managing-data.html" class="featureContent">
               <div class="featureContentTable">
@@ -378,7 +411,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-usermanagement.html" class="featureContent">
               <div class="featureContentTable">
@@ -387,7 +420,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-advanced.html" class="featureContent">
               <div class="featureContentTable">
@@ -396,7 +429,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-integration.html" class="featureContent">
               <div class="featureContentTable">

@@ -64,20 +64,24 @@ export function app(page, install) {
             await post({ a: 'userLogout' });
         },
 
-        // Loads index.html with a hash route and waits until FrameTrail has built its interface
+        // Loads index.html with a hash route and waits until FrameTrail has built its interface and its start screen is gone (it covers the whole player, title bar included, until the page is ready, and takes about a second to leave)
         async load(hash = '') {
             await page.goto(base + 'index.html' + hash);
             await page.waitFor(`(function(){
                 if (/setup\\.html$/.test(location.pathname)) { throw new Error('the install went to the setup wizard: its _data is not set up'); }
-                return !!(window.__ft && window.myInstance && document.querySelector('.titlebar') && !document.querySelector('.loadingScreen.active'));
+                return !!(window.__ft && window.myInstance && document.querySelector('.titlebar') && !document.querySelector('.loadingScreen.open'));
             })()`, { timeout: 40000, what: 'FrameTrail at ' + base + hash });
             await sleep(600);
             await ft.calm();
         },
 
-        // The mouse away from everything that reacts to it (the bottom left corner: no button, no tooltip, no hover)
-        calm() {
-            return page.move(1, page.height - 1);
+        // The mouse away from everything that reacts to it (the bottom left corner: no button, no tooltip, no hover), and the sign FrameTrail shows on the video at every play and pause gone: it takes 1.8 seconds to come and go, which is where a picture taken after ft.start() would catch it
+        async calm() {
+            await page.move(1, page.height - 1);
+            await page.evaluate(`(function(){
+                document.querySelectorAll('.playbackIndicator').forEach(function(el){ el.getAnimations().forEach(function(animation){ animation.finish(); }); });
+                return true;
+            })()`);
         },
 
         // The player of a hypervideo. time: where it stands. started: played once and paused, so that the start button is gone and the picture is the video's own at that time.
@@ -169,7 +173,7 @@ export function app(page, install) {
             await ft.calm();
         },
 
-        // Selects the annotation that is shown at a time (My Annotations mode)
+        // Selects the annotation that is shown at a time (My Annotations mode) and opens its properties, as its pencil in the list of annotations would
         async selectAnnotation(time) {
             const found = await page.evaluate(`(function(){
                 var annotations = window.__ft.module('HypervideoModel').annotations.filter(function(annotation){
@@ -178,10 +182,18 @@ export function app(page, install) {
                 });
                 if (!annotations.length) { return false; }
                 window.__ft.module('AnnotationsController').selectAnnotation(annotations[0]);
+                window.__ft.module('AnnotationsController').openProperties(annotations[0]);
                 return true;
             })()`);
             if (!found) { throw new Error('no annotation at ' + time + ' s'); }
             await sleep(900);
+            await ft.calm();
+        },
+
+        // A tab of the editor's panel beside the video: 'list' (My Annotations only), 'add' or 'properties'
+        async infoTab(name) {
+            await page.evaluate(`window.__ft.module('ViewVideo').switchInfoTab(${quote(name)}); true`);
+            await sleep(700);
             await ft.calm();
         },
 

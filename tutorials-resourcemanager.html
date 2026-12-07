@@ -54,6 +54,7 @@
                     <li><a class="dropdown-item" href="tutorials-overlays.html">Overlays &amp; Animation</a></li>
                     <li><a class="dropdown-item" href="tutorials-chapters-transcripts.html">Chapters &amp; Transcripts</a></li>
                     <li><a class="dropdown-item" href="tutorials-quizzes.html">Quizzes &amp; Interaction</a></li>
+                    <li><a class="dropdown-item" href="tutorials-variables.html">Variables &amp; Conditions</a></li>
                     <li><a class="dropdown-item" href="tutorials-companion.html">Companion Screen</a></li>
                     <li><hr class="dropdown-divider"></li>
                     <li><a class="dropdown-item active" href="tutorials-resourcemanager.html">Managing Resources</a></li>
@@ -191,7 +192,7 @@
               <li>Click the <b>Edit</b> button in the top-right corner (and log in, on a server).</li>
               <li>In the title bar, click the folder icon, <b>Manage Resources</b>.</li>
             </ol>
-            <p class="mb-0">The dialog lists all resources of the project, as a grid of thumbnails or as a list. Two filters narrow it down: <b>All Types</b> (videos, images, Wikipedia articles, …) and <b>All Licenses</b>.</p>
+            <p class="mb-0">The dialog lists all resources of the project, as a grid of thumbnails or as a list. Two filters narrow it down: <b>All Types</b> (videos, images, Wikipedia articles, …) and <b>All Licenses</b>. The same lists appear wherever you choose a resource (a video for a new hypervideo, a poster frame, a map background), and the pencil for editing a resource is there as well.</p>
           </div>
 
           <h3 id="add">Adding a Resource</h3>
@@ -206,7 +207,7 @@
                   <li>FrameTrail recognises what it is (also YouTube shorts and live streams, or the mobile address of a Wikipedia article) and shows a preview. The <b>Title</b> is filled in where the page has one; change it as you like.</li>
                   <li>Click <b>Add Resource</b>.</li>
                 </ol>
-                <p><em>Note: if a site does not allow being embedded in other pages, FrameTrail says so and saves it as a <b>preview card</b> with a link instead.</em></p>
+                <p><em>Note: if a site does not allow being embedded in other pages, FrameTrail says so and saves it as a <b>preview card</b> instead: the site's name and icon, the title, a text and the link. For posts on Bluesky, Flickr, Reddit and SlideShare, a FrameTrail server looks up title and picture as well.</em></p>
               </div>
               <div class="col-md-5">
                 <figure class="shot"><a class="shot" href="images/app/resources-add.webp"><img src="images/app/resources-add.webp" width="720" height="416" alt="The dialog Add Resource with the tabs Paste URL, Upload Files and Search Images; a pasted Wikipedia address with its preview and title" loading="lazy"></a><figcaption><b>Add Resource</b>: a pasted Wikipedia address.</figcaption></figure>
@@ -241,7 +242,7 @@
           <h3 id="edit">Editing and Deleting Resources</h3>
           <div class="card card-body">
             <p>The pencil on a resource opens <b>Edit Resource</b>, where you change its <b>Title</b>, <b>License Type</b> and <b>License Attribution</b>. On a server, you can edit the resources you added yourself; admins can edit all.</p>
-            <p class="mb-0"><b>Delete</b> is in the same dialog and asks for confirmation; a deleted resource cannot be brought back. On a server, a resource <b>cannot be deleted</b> while a hypervideo still uses it: remove it from all timelines first. In a local folder and in a project file there is no such check, so make sure nothing uses the resource any more.</p>
+            <p class="mb-0"><b>Delete</b> is in the same dialog and asks for confirmation; a deleted resource cannot be brought back. A resource <b>cannot be deleted</b> while it is still in use: as an overlay, an annotation or the video of a hypervideo, as a poster frame, or as the background of the overview map. Remove it there first.</p>
           </div>
 
         </div>
@@ -250,7 +251,7 @@
       <hr>
 
       <div class="row" id="tutorials">
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="installation.html" class="featureContent">
               <div class="featureContentTable">
@@ -259,7 +260,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-gettingstarted.html" class="featureContent">
               <div class="featureContentTable">
@@ -268,7 +269,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-editing.html" class="featureContent">
               <div class="featureContentTable">
@@ -277,7 +278,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-overlays.html" class="featureContent">
               <div class="featureContentTable">
@@ -286,7 +287,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-chapters-transcripts.html" class="featureContent">
               <div class="featureContentTable">
@@ -295,7 +296,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-quizzes.html" class="featureContent">
               <div class="featureContentTable">
@@ -304,7 +305,16 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
+          <div class="featureCircle">
+            <a href="tutorials-variables.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Variables &amp; Conditions</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-companion.html" class="featureContent">
               <div class="featureContentTable">
@@ -313,7 +323,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle active">
             <a href="tutorials-resourcemanager.html" class="featureContent">
               <div class="featureContentTable">
@@ -322,7 +332,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-managing-data.html" class="featureContent">
               <div class="featureContentTable">
@@ -331,7 +341,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-usermanagement.html" class="featureContent">
               <div class="featureContentTable">
@@ -340,7 +350,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-advanced.html" class="featureContent">
               <div class="featureContentTable">
@@ -349,7 +359,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-integration.html" class="featureContent">
               <div class="featureContentTable">

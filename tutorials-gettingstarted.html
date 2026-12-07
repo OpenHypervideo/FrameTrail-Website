@@ -54,6 +54,7 @@
                     <li><a class="dropdown-item" href="tutorials-overlays.html">Overlays &amp; Animation</a></li>
                     <li><a class="dropdown-item" href="tutorials-chapters-transcripts.html">Chapters &amp; Transcripts</a></li>
                     <li><a class="dropdown-item" href="tutorials-quizzes.html">Quizzes &amp; Interaction</a></li>
+                    <li><a class="dropdown-item" href="tutorials-variables.html">Variables &amp; Conditions</a></li>
                     <li><a class="dropdown-item" href="tutorials-companion.html">Companion Screen</a></li>
                     <li><hr class="dropdown-divider"></li>
                     <li><a class="dropdown-item" href="tutorials-resourcemanager.html">Managing Resources</a></li>
@@ -136,7 +137,8 @@
                 <ul>
                   <li><b>add accompanying material to the video: at a certain time, for a certain duration</b></li>
                   <li>are shown around the video, in the <a href="#layout-editor">Layout Areas</a>, in a ring around the video or on a paired phone</li>
-                  <li>every user has their <b>own set of annotations</b>, edited in <b>My Annotations</b></li>
+                  <li>every user has their <b>own set of annotations</b>, edited in <b>My Annotations</b>: a list of them beside the video, and a timeline below it</li>
+                  <li>a <b>note</b> is the quickest kind: a text typed straight into that list while the video plays</li>
                   <li>the annotations of other users appear as timelines below your own, and can be dragged into your own timeline</li>
                   <li>can carry <b>tags</b>, which decide where they are shown</li>
                 </ul>
@@ -167,7 +169,8 @@
                 <ul>
                   <li><b>ask the viewer a question at a point in the video</b>: multiple choice, multiple select, free text or a rating</li>
                   <li>each answer can decide what happens next: continue, stay paused, jump to a time or to another hypervideo, open a link</li>
-                  <li>are added as an overlay or as an annotation; as an annotation, a whole audience can vote on their phones</li>
+                  <li>an answer can also be remembered, so that the rest of the film shows each viewer what fits them: see <a href="tutorials-variables.html">Variables &amp; Conditions</a></li>
+                  <li>are added as an overlay or as an annotation; with paired phones, a whole audience can vote on them</li>
                   <li>see <a href="tutorials-quizzes.html">Quizzes &amp; Interaction</a></li>
                 </ul>
               </div>
@@ -177,14 +180,15 @@
                   <li><b>label annotations</b>, e.g. as "Source", "Place" or "Background"</li>
                   <li>are created on the fly while tagging, and managed by admins in <b>Manage Tags</b></li>
                   <li>let a Layout Area show only the annotations with certain tags</li>
-                  <li>can be shown above an annotation's title, and styled one by one with CSS</li>
+                  <li>can form <b>groups</b>: a tag such as "Camera Angle" with its values, each in its own colour</li>
+                  <li>can be shown above an annotation's title, and as rows of a timeline with a legend</li>
                 </ul>
               </div>
             </div>
 
             <div class="row">
               <div class="col-md-12">
-                <figure class="shot"><a class="shot" href="images/app/edit-annotations.webp"><img src="images/app/edit-annotations.webp" width="1600" height="900" alt="FrameTrail editor in the My Annotations mode: the resources to choose from above the video&#x27;s timeline, the user&#x27;s annotation timeline below" loading="lazy"></a><figcaption>The <b>My Annotations</b> mode: drag a resource, or a tile of the <b>Custom Annotation</b> tab, into your timeline.</figcaption></figure>
+                <figure class="shot"><a class="shot" href="images/app/edit-annotations.webp"><img src="images/app/edit-annotations.webp" width="1600" height="900" alt="FrameTrail editor in the My Annotations mode: the list of the user's annotations beside the video, the annotation timeline below" loading="lazy"></a><figcaption>The <b>My Annotations</b> mode: your annotations as a list and on your timeline. The <b>Add</b> tab has the resources and tiles to add.</figcaption></figure>
               </div>
             </div>
 
@@ -220,6 +224,7 @@
                   <li><img src="images/app/edit-mode-annotations.webp" width="55" height="41" alt="My Annotations button" class="uiIcon"><b>My Annotations</b></li>
                 </ul>
                 <p>The title bar holds the <b>Hypervideo Settings</b> (the pencil next to the title), <b>Administration</b> (the gear, for admins), <b>Manage Resources</b> (the folder) and the user menu. On the overview, the sidebar offers <b>Create Hypervideo</b>, <b>Import</b> and <b>Export</b> instead.</p>
+                <p>Above every editing timeline, the filters <b>Types</b>, <b>Tags</b> and <b>Viewing as</b> thin out what it shows.</p>
                 <p class="mb-0">The step-by-step guide is <a href="tutorials-editing.html">Editing Hypervideos</a>.</p>
               </div>
               <div class="col-lg-7">
@@ -240,13 +245,13 @@
 
             <div class="row">
               <div class="col-md-4">
-                <p>FrameTrail lets you adjust the player layout to your project. In the <b>Layout Editor</b> you drag <b>content views</b> into the <b>Layout Areas</b> around the video. There are six types of views:</p>
+                <p>FrameTrail lets you adjust the player layout to your project. In the <b>Layout Editor</b> you drag <b>content views</b> into the <b>Layout Areas</b> around the video, and from one area to another. There are six types of views:</p>
                 <ul>
                   <li><b>Annotations</b>: a collection of annotations</li>
                   <li><b>Text Transcript</b>: the interactive transcript</li>
                   <li><b>Chapters</b>: as cards or as steps</li>
                   <li><b>Quiz Results</b>: the questions and what was answered</li>
-                  <li><b>Timelines</b>: the annotation timelines of all users</li>
+                  <li><b>Timelines</b>: the annotations as bars, a row per user, per type or per tag</li>
                   <li><b>Custom HTML</b></li>
                 </ul>
                 <p>Besides the areas at the <b>top</b>, <b>bottom</b>, <b>left</b> and <b>right</b>, annotations can form a <b>ring around the video</b>, and views can be sent to a <b>paired phone</b> (see <a href="tutorials-companion.html">Companion Screen</a>).</p>
@@ -258,7 +263,7 @@
 
             <div class="row" style="margin-top: 10px;">
               <div class="col-md-12">
-                <p>An Annotations view can be <b>dynamically filtered</b> by tags, types, users or title. As soon as someone adds a new annotation with a certain tag, it shows up in the respective area. Each view has a <b>size</b> (small, medium or large): depending on it, annotations are displayed as small tiles, thumbnail previews or in full size. Several views in one area become tabs.</p>
+                <p>An Annotations view can be <b>dynamically filtered</b> by tags, types, users or title. As soon as someone adds a new annotation with a certain tag, it shows up in the respective area. Each view has a <b>size</b> (small, medium or large): depending on it, annotations are displayed as small tiles (square or round), thumbnail previews or in full size. Several views in one area become tabs.</p>
                 <p>Every Layout Area is <b>synchronized with the video</b>, resulting in horizontally or vertically scrolling document timelines and transcripts. An area can also be set to open only while one of its annotations is active, so it appears with its content and goes away again. The details are in <a href="tutorials-editing.html#layout">Editing Hypervideos</a>.</p>
                 <p>Of course you can leave all areas empty and just go with a conventional full-size video player.</p>
               </div>
@@ -310,7 +315,7 @@
       <hr>
 
       <div class="row" id="tutorials">
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="installation.html" class="featureContent">
               <div class="featureContentTable">
@@ -319,7 +324,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle active">
             <a href="tutorials-gettingstarted.html" class="featureContent">
               <div class="featureContentTable">
@@ -328,7 +333,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-editing.html" class="featureContent">
               <div class="featureContentTable">
@@ -337,7 +342,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-overlays.html" class="featureContent">
               <div class="featureContentTable">
@@ -346,7 +351,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-chapters-transcripts.html" class="featureContent">
               <div class="featureContentTable">
@@ -355,7 +360,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-quizzes.html" class="featureContent">
               <div class="featureContentTable">
@@ -364,7 +369,16 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
+          <div class="featureCircle">
+            <a href="tutorials-variables.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Variables &amp; Conditions</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-companion.html" class="featureContent">
               <div class="featureContentTable">
@@ -373,7 +387,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-resourcemanager.html" class="featureContent">
               <div class="featureContentTable">
@@ -382,7 +396,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-managing-data.html" class="featureContent">
               <div class="featureContentTable">
@@ -391,7 +405,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-usermanagement.html" class="featureContent">
               <div class="featureContentTable">
@@ -400,7 +414,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-advanced.html" class="featureContent">
               <div class="featureContentTable">
@@ -409,7 +423,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-integration.html" class="featureContent">
               <div class="featureContentTable">

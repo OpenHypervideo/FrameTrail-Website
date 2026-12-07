@@ -54,6 +54,7 @@
                     <li><a class="dropdown-item" href="tutorials-overlays.html">Overlays &amp; Animation</a></li>
                     <li><a class="dropdown-item" href="tutorials-chapters-transcripts.html">Chapters &amp; Transcripts</a></li>
                     <li><a class="dropdown-item" href="tutorials-quizzes.html">Quizzes &amp; Interaction</a></li>
+                    <li><a class="dropdown-item" href="tutorials-variables.html">Variables &amp; Conditions</a></li>
                     <li><a class="dropdown-item" href="tutorials-companion.html">Companion Screen</a></li>
                     <li><hr class="dropdown-divider"></li>
                     <li><a class="dropdown-item" href="tutorials-resourcemanager.html">Managing Resources</a></li>
@@ -137,7 +138,7 @@
               </div>
               <div class="col-md-4">
                 <h4>Static Hosting / CDN</h4>
-                <p>A <code>_data/</code> folder can lie on any static web host. A page points FrameTrail at it with the <code>dataPath</code> option (<a href="tutorials-advanced.html#datapath">Advanced Use</a>). Viewers read from there; whoever edits, edits in memory and leaves with <b>Export</b>. The <a href="examples.html">examples</a> are published this way.</p>
+                <p>A <code>_data/</code> folder can lie on any static web host. A page points FrameTrail at it with the <code>dataPath</code> option (<a href="tutorials-advanced.html#datapath">Advanced Use</a>). Viewers read from there; whoever edits, edits in memory and leaves with <b>Export</b>. The folder's own <code>custom.css</code> is applied there too. The <a href="examples.html">examples</a> are published this way.</p>
               </div>
               <div class="col-md-4">
                 <h4>Guests on a Server</h4>
@@ -160,7 +161,7 @@
                 <p><b>Export</b> is in the sidebar while editing, in a hypervideo and in the overview, in every storage mode. It never moves your work: the page you are on stays as it is, and you get a copy. The dialog asks two things.</p>
                 <h4>What?</h4>
                 <ul>
-                  <li><b>This hypervideo</b>: the hypervideo you are in, with all users' annotations, its transcripts and the resources it uses.</li>
+                  <li><b>This hypervideo</b>: the hypervideo you are in, with all users' annotations, its transcripts, and the resources, tags and viewer variables it uses.</li>
                   <li><b>Whole project</b>: every hypervideo, the overview map, the tags, the playback settings and the global CSS. <b>Include resource library</b> also takes the library along, i.e. everything there is to choose from when editing. The hypervideos play without it.</li>
                   <li><b>Rewrite user annotations to their authors' names</b> (offered when annotations were made with accounts): without a server there are no accounts, only names. With this switch on, everyone can still edit their annotations in the exported copy by entering their name. Switch it off for an export that goes to another server.</li>
                 </ul>
@@ -191,28 +192,35 @@
           <div class="card card-body">
             <div class="row">
               <div class="col-md-6">
-                <p>The <b>Import</b> button is in the sidebar of the overview while editing (on a server, in a local folder and in a project file). It reads what Export writes:</p>
+                <p>The <b>Import</b> button is in the sidebar of the overview while editing (on a server, in a local folder and in a project file). Its dialog first asks for a source:</p>
                 <ul>
-                  <li>a page exported from FrameTrail (<code>.html</code>),</li>
-                  <li>a bundle (<code>.json</code>),</li>
-                  <li>a zip of a <code>_data</code> folder (<code>.zip</code>).</li>
+                  <li><b>Drop a file, a folder or a zip archive</b> onto the dialog, or use <b>Choose file</b> and <b>Choose folder</b>. It takes everything Export writes (the HTML page, the JSON bundle, the ZIP archive) and a <code>_data</code> folder as it is.</li>
+                  <li><b>Or import from a web address:</b> paste it and click <b>Find</b>. FrameTrail looks for its data there: an exported page, another FrameTrail (the address of one of its hypervideos, or of the whole installation), an IIIF manifest, or a page that offers annotations together with a video.</li>
                 </ul>
-                <p>The dialog shows what the file holds: the hypervideos with the number of their annotations, and the number of resources. Then:</p>
-                <ul class="mb-0">
-                  <li>Every hypervideo is added as a <b>new hypervideo that belongs to you</b>. Nothing existing is overwritten.</li>
-                  <li>Resources your instance already has are reused, the others are added.</li>
-                </ul>
+                <p class="mb-0">Nothing happens yet at this point: the dialog only reads the source and shows you what it found.</p>
               </div>
               <div class="col-md-6">
-                <figure class="shot"><a class="shot" href="images/app/import.webp"><img src="images/app/import.webp" width="680" height="386" alt="The Import dialog with a file chosen: one hypervideo with 20 annotations, 39 resources, and five switches" loading="lazy"></a><figcaption>The <b>Import</b> dialog.</figcaption></figure>
+                <figure class="shot"><a class="shot" href="images/app/import-source.webp"><img src="images/app/import-source.webp" width="760" height="430" alt="The Import dialog: a field to drop a file, a folder or a zip archive, the buttons Choose file and Choose folder, and a field for a web address with the button Find" loading="lazy"></a><figcaption><b>Import</b>: where does it come from?</figcaption></figure>
               </div>
             </div>
-            <p style="margin-top: 12px;">Five switches decide what else comes along:</p>
-            <ul class="mb-0">
-              <li><b>Import all annotations (into your own, keeping their authors)</b>: on by default.</li>
-              <li><b>Import code (global events, code snippets, custom CSS)</b>: off by default, because code from a file you did not write should be a decision. On a server, only admins can switch it on.</li>
-              <li><b>Overview map (replaces this instance's map)</b>, <b>Playback settings (theme, language, overview)</b> and <b>Global CSS (added to this instance's CSS; needs "Import code")</b>: for importing a whole project into a fresh instance. On a server, for admins only.</li>
-            </ul>
+            <div class="row" style="margin-top: 12px;">
+              <div class="col-md-6">
+                <figure class="shot"><a class="shot" href="images/app/import.webp"><img src="images/app/import.webp" width="760" height="722" alt="The Import dialog reviewing a bundle with one hypervideo: 20 annotations and 6 overlays, the switches Import the annotations and Copy 1 media file to this server, the code in this import, and the box Changes to this project with two switches" loading="lazy"></a><figcaption>The review: what is imported, the code in it, and what would change the project.</figcaption></figure>
+              </div>
+              <div class="col-md-6">
+                <h4>What is imported</h4>
+                <ul>
+                  <li>Every hypervideo is added as a <b>new hypervideo that belongs to you</b>. Nothing that is there is replaced. If the source is a project with several hypervideos, you tick the ones you want.</li>
+                  <li>Resources your instance already has are reused, the others are added, as are the tags and <a href="tutorials-variables.html">viewer variables</a> the hypervideos use.</li>
+                  <li><b>Import the annotations</b> (on by default): the annotations of all authors go into your own, each keeping its author.</li>
+                  <li><b>Copy … media files to this server</b> (or <b>into the folder</b>; off by default): copies the pictures, sounds and films the source refers to. Without it, the hypervideos play them from where they are now, and stop working when they are gone from there.</li>
+                </ul>
+                <h4>Code in this import</h4>
+                <p>Code runs in the browser of everyone who opens the hypervideos, so the dialog lists all of it: Custom HTML, event code, code snippets, CSS. What is part of the content comes with it; the rest only with <b>Import the code of the hypervideos (their events, code snippets and CSS)</b>, which is off by default. Import only from a source you trust.</p>
+                <h4>Changes to this project</h4>
+                <p class="mb-0">When the source is a whole project, three more switches appear in a box of their own: <b>Replace the overview map</b>, <b>Take over the playback settings</b> (the dialog lists each change) and <b>Add the global CSS</b>. They change the project for everyone, cannot be undone, and are always off until you switch them on. On a server only admins can use them. The button then reads <b>Import and change project</b>.</p>
+              </div>
+            </div>
           </div>
 
           <h3 id="html-file">The Portable HTML File, and Project Files</h3>
@@ -241,13 +249,13 @@
 <pre class="code">_data/
   config.json                    Settings of the instance
   users.json                     User accounts (server only)
-  tagdefinitions.json            Tags: label and description
+  tagdefinitions.json            Tags: label, description, group, colour
   custom.css                     Global CSS
   resources/
     _index.json                  The resource library
     …                            Uploaded files and their thumbnails
   hypervideos/
-    _index.json                  List of all hypervideos, and the overview map
+    _index.json                  List of all hypervideos, the overview map, viewer variables
     {id}/
       hypervideo.json            Title, settings, layout, video, overlays, chapters
       annotations/
@@ -262,7 +270,7 @@
 
           <h3 id="backup">Backup and Migration</h3>
           <div class="card card-body">
-            <p>To <b>back up</b> a project, copy the entire <code>_data/</code> folder: there is no database to dump. To <b>move</b> to another server, or to go on in a local folder, copy that folder across. See <a href="installation.html">Installation</a> for updates.</p>
+            <p>To <b>back up</b> a project, copy the entire <code>_data/</code> folder: there is no database to dump. To <b>move</b> to another server, or to go on in a local folder, copy that folder across. See <a href="installation.html#updates">Installation</a> for updates.</p>
             <p>Mind that a copy of <code>_data/</code> from a server contains the user accounts and, in <code>.auth/</code>, the secrets of the instance. Treat such backups accordingly.</p>
             <p class="mb-0">The other way to move things is <b>Export</b> and <b>Import</b>: export a hypervideo or the whole project as a ZIP archive with media files, and import it into the other FrameTrail. Unlike copying the folder, this adds to what is there.</p>
           </div>
@@ -270,7 +278,7 @@
           <h3 id="sharing">Sharing Hypervideos</h3>
           <div class="card card-body">
             <ul class="mb-0">
-              <li><b>Link:</b> copy the address from the browser, or take the link and the embed code from <b>Share / Embed</b> in the player controls. Anyone who can reach your FrameTrail can open it.</li>
+              <li><b>Link:</b> copy the address from the browser, or take the link and the embed code from <b>Share / Embed</b> in the player controls, where the link can also start at a certain time. Anyone who can reach your FrameTrail can open it.</li>
               <li><b>HTML file:</b> export one and send it to anyone. It opens in any browser, without a server.</li>
               <li><b>ZIP archive:</b> for someone who wants to import it into their own FrameTrail and continue editing.</li>
               <li><b>Copy the _data/ folder:</b> for moving a whole project between servers.</li>
@@ -284,7 +292,7 @@
       <hr>
 
       <div class="row" id="tutorials">
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="installation.html" class="featureContent">
               <div class="featureContentTable">
@@ -293,7 +301,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-gettingstarted.html" class="featureContent">
               <div class="featureContentTable">
@@ -302,7 +310,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-editing.html" class="featureContent">
               <div class="featureContentTable">
@@ -311,7 +319,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-overlays.html" class="featureContent">
               <div class="featureContentTable">
@@ -320,7 +328,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-chapters-transcripts.html" class="featureContent">
               <div class="featureContentTable">
@@ -329,7 +337,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-quizzes.html" class="featureContent">
               <div class="featureContentTable">
@@ -338,7 +346,16 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
+          <div class="featureCircle">
+            <a href="tutorials-variables.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Variables &amp; Conditions</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-companion.html" class="featureContent">
               <div class="featureContentTable">
@@ -347,7 +364,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-resourcemanager.html" class="featureContent">
               <div class="featureContentTable">
@@ -356,7 +373,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle active">
             <a href="tutorials-managing-data.html" class="featureContent">
               <div class="featureContentTable">
@@ -365,7 +382,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-usermanagement.html" class="featureContent">
               <div class="featureContentTable">
@@ -374,7 +391,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-advanced.html" class="featureContent">
               <div class="featureContentTable">
@@ -383,7 +400,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-integration.html" class="featureContent">
               <div class="featureContentTable">

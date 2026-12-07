@@ -54,6 +54,7 @@
                     <li><a class="dropdown-item" href="tutorials-overlays.html">Overlays &amp; Animation</a></li>
                     <li><a class="dropdown-item" href="tutorials-chapters-transcripts.html">Chapters &amp; Transcripts</a></li>
                     <li><a class="dropdown-item" href="tutorials-quizzes.html">Quizzes &amp; Interaction</a></li>
+                    <li><a class="dropdown-item" href="tutorials-variables.html">Variables &amp; Conditions</a></li>
                     <li><a class="dropdown-item" href="tutorials-companion.html">Companion Screen</a></li>
                     <li><hr class="dropdown-divider"></li>
                     <li><a class="dropdown-item" href="tutorials-resourcemanager.html">Managing Resources</a></li>
@@ -107,7 +108,7 @@
                   <li>Create hypervideos and fully edit <b>their own</b>: overlays, chapters, transcripts, layout</li>
                   <li>Add <b>their own annotations</b> to any hypervideo, and reuse those of others</li>
                   <li><b>Duplicate</b> any hypervideo to get a copy of their own</li>
-                  <li>Add resources to the library, and create tags while tagging</li>
+                  <li>Add resources to the library, create tags while tagging, and declare <a href="tutorials-variables.html#declare">viewer variables</a></li>
                   <li><b>Cannot</b> change other users' hypervideos</li>
                 </ul>
               </div>
@@ -200,11 +201,11 @@
           <div class="card card-body">
             <div class="row">
               <div class="col-md-7">
-                <p>Everyone with an account can change their own name, e-mail address, password and <b>User Color</b> under <b>My Settings</b> in the user menu. The colour marks you and your annotations.</p>
+                <p>Everyone with an account can change their own name, e-mail address, password and <b>User Color</b> under <b>My Settings</b> in the user menu, and confirm with <b>Change my Settings</b>. The colour marks you and your annotations.</p>
                 <p class="mb-0">Two more things appear here when the instance has switched them on (in its <code>config.json</code>, see <a href="tutorials-integration.html">Integration</a>): a <b>profile picture</b>, and <b>API tokens</b>, with which a script or another program can act on your behalf.</p>
               </div>
               <div class="col-md-5">
-                <figure class="shot"><a class="shot" href="images/app/my-settings.webp"><img src="images/app/my-settings.webp" width="640" height="680" alt="The dialog My Settings: name, e-mail address, user color, profile picture, new password, and a section for API tokens" loading="lazy"></a><figcaption><b>My Settings</b>, with profile picture and API tokens switched on.</figcaption></figure>
+                <figure class="shot"><a class="shot" href="images/app/my-settings.webp"><img src="images/app/my-settings.webp" width="640" height="680" alt="The dialog My Settings: name, e-mail address, user color, profile picture, new password, a section for API tokens, and the buttons Change my Settings and Cancel" loading="lazy"></a><figcaption><b>My Settings</b>, with profile picture and API tokens switched on.</figcaption></figure>
               </div>
             </div>
           </div>
@@ -216,12 +217,14 @@
                 <p>Tags label annotations, and the layout can show annotations by their tags. Everyone who annotates can create a tag on the fly: type a new name into the tag field of an annotation.</p>
                 <p>Admins keep them in order in <b>Manage Tags</b> (a button in Administration): every tag with its <b>Label</b>, <b>Description</b> and the number of its uses, a search, <b>New Tag</b>, and delete.</p>
                 <ul class="mb-0">
+                  <li>A tag can be a <b>group</b> with <b>values</b>: "Field Size" with "long shot", "medium shot", "closeup". The <b>+</b> on a tag adds a value to it, and the <b>Group</b> field of a tag puts it into a group. A group's values are either <b>Categories</b> or an <b>Ordered scale</b>, and <b>Rank</b> sets their order.</li>
+                  <li>Every tag can have a <b>Colour</b> (or take one from the palette). The colours show as dots next to tags and, in a <a href="tutorials-editing.html#layout">Timelines view</a> with a row per tag, as the colours of the bars, with a legend.</li>
                   <li>A tag has an <b>id that never changes</b>, also when you rename it. Annotation thumbnails carry it as a class name, so custom CSS can give a tag its own colour.</li>
                   <li>Deleting a tag does not touch the annotations: they keep it, shown as "Not defined", until their authors remove it or an admin defines it again.</li>
                 </ul>
               </div>
               <div class="col-md-5">
-                <figure class="shot"><a class="shot" href="images/app/manage-tags.webp"><img src="images/app/manage-tags.webp" width="680" height="580" alt="The dialog Manage Tags: a list of tags with labels, descriptions and usage counts" loading="lazy"></a><figcaption><b>Manage Tags</b>.</figcaption></figure>
+                <figure class="shot"><a class="shot" href="images/app/manage-tags.webp"><img src="images/app/manage-tags.webp" width="680" height="580" alt="The dialog Manage Tags: the group Field Size with 9 values on an ordered scale, and below it its values, each with a colour, its group and its rank" loading="lazy"></a><figcaption><b>Manage Tags</b>.</figcaption></figure>
               </div>
             </div>
           </div>
@@ -232,7 +235,7 @@
             <div class="row">
               <div class="col-md-6">
                 <figure class="shot"><a class="shot" href="images/app/admin-theme.webp"><img src="images/app/admin-theme.webp" width="940" height="640" alt="Administration, tab Color Theme: a grid of themes, each tile a small picture of a player in the theme&#x27;s colours" loading="lazy"></a><figcaption><b>Color Theme</b></figcaption></figure>
-                <p><b>Color Theme:</b> 45 themes, from Classic, Bright and Dark to Lagoon, Parchment or Neon. Each tile is a small picture of a player in the theme's colours. The theme applies to the whole instance, the overview and every hypervideo.</p>
+                <p><b>Color Theme:</b> 51 themes, from Classic, Bright, White and Dark to Lagoon, Parchment or Neon. Four of them (Starship, Blueprint, Amber and Radar) also bring their own lettering, frames and glow. Each tile is a small picture of a player in the theme's colours. The theme applies to the whole instance, the overview and every hypervideo.</p>
               </div>
               <div class="col-md-6">
                 <figure class="shot"><a class="shot" href="images/app/admin-overview.webp"><img src="images/app/admin-overview.webp" width="940" height="640" alt="Administration, tab Overview presentation: Overview title, Overview design as Grid or Map, Show search bar" loading="lazy"></a><figcaption><b>Overview presentation</b></figcaption></figure>
@@ -292,7 +295,7 @@
       <hr>
 
       <div class="row" id="tutorials">
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="installation.html" class="featureContent">
               <div class="featureContentTable">
@@ -301,7 +304,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-gettingstarted.html" class="featureContent">
               <div class="featureContentTable">
@@ -310,7 +313,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-editing.html" class="featureContent">
               <div class="featureContentTable">
@@ -319,7 +322,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-overlays.html" class="featureContent">
               <div class="featureContentTable">
@@ -328,7 +331,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-chapters-transcripts.html" class="featureContent">
               <div class="featureContentTable">
@@ -337,7 +340,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-quizzes.html" class="featureContent">
               <div class="featureContentTable">
@@ -346,7 +349,16 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
+          <div class="featureCircle">
+            <a href="tutorials-variables.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Variables &amp; Conditions</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-companion.html" class="featureContent">
               <div class="featureContentTable">
@@ -355,7 +367,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-resourcemanager.html" class="featureContent">
               <div class="featureContentTable">
@@ -364,7 +376,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-managing-data.html" class="featureContent">
               <div class="featureContentTable">
@@ -373,7 +385,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle active">
             <a href="tutorials-usermanagement.html" class="featureContent">
               <div class="featureContentTable">
@@ -382,7 +394,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-advanced.html" class="featureContent">
               <div class="featureContentTable">
@@ -391,7 +403,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-integration.html" class="featureContent">
               <div class="featureContentTable">

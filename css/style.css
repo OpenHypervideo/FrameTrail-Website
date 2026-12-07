@@ -567,16 +567,29 @@ pre.code {
   color: #fff;
 }
 
-/* Tutorial circles: twelve of them, six in a row from 768px */
+/* Tutorial circles (.tutorialCircle on their columns): thirteen of them. Three in a row on phones (col-4), five from 768px, seven from 992px */
+@media (min-width: 768px) {
+  .tutorialCircle {
+    flex: 0 0 auto;
+    width: 20%;
+  }
+}
+
+@media (min-width: 992px) {
+  .tutorialCircle {
+    width: 14.2857%;
+  }
+}
+
 @media (min-width: 768px) and (max-width: 991px) {
   .featureCircle .featureContent .featureContentTable .featureContentCell {
-    font-size: 13px;
+    font-size: 15px;
   }
 }
 
 @media (min-width: 992px) and (max-width: 1199px) {
   .featureCircle .featureContent .featureContentTable .featureContentCell {
-    font-size: 15px;
+    font-size: 13px;
   }
 }
 

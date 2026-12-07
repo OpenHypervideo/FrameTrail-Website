@@ -54,6 +54,7 @@
                     <li><a class="dropdown-item" href="tutorials-overlays.html">Overlays &amp; Animation</a></li>
                     <li><a class="dropdown-item active" href="tutorials-chapters-transcripts.html">Chapters &amp; Transcripts</a></li>
                     <li><a class="dropdown-item" href="tutorials-quizzes.html">Quizzes &amp; Interaction</a></li>
+                    <li><a class="dropdown-item" href="tutorials-variables.html">Variables &amp; Conditions</a></li>
                     <li><a class="dropdown-item" href="tutorials-companion.html">Companion Screen</a></li>
                     <li><hr class="dropdown-divider"></li>
                     <li><a class="dropdown-item" href="tutorials-resourcemanager.html">Managing Resources</a></li>
@@ -135,14 +136,14 @@
                 <p>Viewers meet the chapters in four places:</p>
                 <ul>
                   <li>as <b>markers on the timeline</b>;</li>
-                  <li>in the <b>chapter menu</b> of the player controls, which lists them and jumps to the one clicked;</li>
+                  <li>in the <b>chapter menu</b> of the player controls, which lists them with their time, title and description (and a picture of where each starts, if the video has preview pictures) and jumps to the one clicked;</li>
                   <li>in the <b>preview while scrubbing</b>, which names the chapter under the pointer;</li>
                   <li>in a <b>Chapters view</b>, if you place one with the Layout Editor.</li>
                 </ul>
                 <p class="mb-0">A Chapters view is displayed as <b>Cards</b> or as <b>Steps</b>: dots on a line with the titles next to them, the current one marked. <b>Show time</b> adds each chapter's start time. The picture on the <a href="tutorials-gettingstarted.html#layout-editor">Getting Started</a> page shows steps in the left area.</p>
               </div>
               <div class="col-md-7">
-                <figure class="shot"><a class="shot" href="images/app/player-chapters.webp"><img src="images/app/player-chapters.webp" width="1600" height="900" alt="The player with the chapter menu of the player controls open, listing eight chapters" loading="lazy"></a><figcaption>The chapter menu of the player controls.</figcaption></figure>
+                <figure class="shot"><a class="shot" href="images/app/player-chapters.webp"><img src="images/app/player-chapters.webp" width="1600" height="900" alt="The player with the chapter menu of the player controls open: a list headed Chapters with the time, title and description of each, the player dimmed behind it" loading="lazy"></a><figcaption>The chapter menu of the player controls.</figcaption></figure>
               </div>
             </div>
           </div>
@@ -153,7 +154,7 @@
             <div class="row">
               <div class="col-md-6">
                 <h4>Starting a transcript</h4>
-                <p>Switch to the <b>Transcripts</b> edit mode and choose <b>New transcript …</b>. Name its language (e.g. "English" or <code>en</code>), then choose how to start:</p>
+                <p>Switch to the <b>Transcripts</b> edit mode and choose <b>New transcript …</b>. First choose its <b>Language</b> from the list (type to search; for a language that is not in it, type its code, e.g. <code>pt-BR</code>), then how to start:</p>
                 <ul>
                   <li><b>Start empty</b> and type it yourself;</li>
                   <li><b>Upload a file (.vtt, .srt)</b>: WebVTT and SubRip files are both read. A file with errors is refused, with the line and the problem named;</li>
@@ -169,6 +170,7 @@
                   <li><b>Type while the video plays:</b> <b>Enter</b> ends the cue at the playhead and starts the next one, <b>Shift+Enter</b> breaks the line, <b>Esc</b> plays or pauses. That is the quickest way to transcribe by hand.</li>
                   <li>Cues are blocks in the <b>timeline</b>, too: drag them to adjust their times.</li>
                   <li>The editor marks cues that overlap the one before, or lie outside the video.</li>
+                  <li>A cue can have a condition (<b>Shown when</b>), so that a caption is shown only to some viewers: see <a href="tutorials-variables.html#shown-when">Variables &amp; Conditions</a>.</li>
                 </ul>
               </div>
             </div>
@@ -179,7 +181,7 @@
             <div class="row">
               <div class="col-md-6">
                 <h4>Captions</h4>
-                <p>Every transcript is available as captions: viewers switch them on with the <b>CC</b> button in the player controls and choose the language there. <b>Show captions from the start</b> switches them on for everyone from the beginning. Speaker names are shown with the text.</p>
+                <p>Every transcript is available as captions: viewers switch them on with the <b>CC</b> button in the player controls and choose the language in its menu, <b>Subtitles</b>. <b>Show captions from the start</b> switches them on for everyone from the beginning. Speaker names are shown with the text.</p>
               </div>
               <div class="col-md-6">
                 <h4>Transcript views</h4>
@@ -195,7 +197,7 @@
       <hr>
 
       <div class="row" id="tutorials">
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="installation.html" class="featureContent">
               <div class="featureContentTable">
@@ -204,7 +206,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-gettingstarted.html" class="featureContent">
               <div class="featureContentTable">
@@ -213,7 +215,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-editing.html" class="featureContent">
               <div class="featureContentTable">
@@ -222,7 +224,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-overlays.html" class="featureContent">
               <div class="featureContentTable">
@@ -231,7 +233,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle active">
             <a href="tutorials-chapters-transcripts.html" class="featureContent">
               <div class="featureContentTable">
@@ -240,7 +242,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-quizzes.html" class="featureContent">
               <div class="featureContentTable">
@@ -249,7 +251,16 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
+          <div class="featureCircle">
+            <a href="tutorials-variables.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Variables &amp; Conditions</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-companion.html" class="featureContent">
               <div class="featureContentTable">
@@ -258,7 +269,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-resourcemanager.html" class="featureContent">
               <div class="featureContentTable">
@@ -267,7 +278,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-managing-data.html" class="featureContent">
               <div class="featureContentTable">
@@ -276,7 +287,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-usermanagement.html" class="featureContent">
               <div class="featureContentTable">
@@ -285,7 +296,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-advanced.html" class="featureContent">
               <div class="featureContentTable">
@@ -294,7 +305,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-integration.html" class="featureContent">
               <div class="featureContentTable">

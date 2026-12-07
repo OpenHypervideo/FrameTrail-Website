@@ -54,6 +54,7 @@
                     <li><a class="dropdown-item active" href="tutorials-overlays.html">Overlays &amp; Animation</a></li>
                     <li><a class="dropdown-item" href="tutorials-chapters-transcripts.html">Chapters &amp; Transcripts</a></li>
                     <li><a class="dropdown-item" href="tutorials-quizzes.html">Quizzes &amp; Interaction</a></li>
+                    <li><a class="dropdown-item" href="tutorials-variables.html">Variables &amp; Conditions</a></li>
                     <li><a class="dropdown-item" href="tutorials-companion.html">Companion Screen</a></li>
                     <li><hr class="dropdown-divider"></li>
                     <li><a class="dropdown-item" href="tutorials-resourcemanager.html">Managing Resources</a></li>
@@ -130,7 +131,7 @@
                 <p class="mb-0">The second source, <b>Choose Resource</b>, lists your library: images, videos, audio, PDFs, web pages, Wikipedia articles, embedded posts and players. See <a href="tutorials-resourcemanager.html">Managing Resources</a> for all types.</p>
               </div>
               <div class="col-md-5">
-                <figure class="shot"><a class="shot" href="images/app/edit-overlay-gallery.webp"><img src="images/app/edit-overlay-gallery.webp" width="580" height="637" alt="The Custom Overlay gallery with its 23 tiles, from Hotspot / Link to Custom HTML" loading="lazy"></a><figcaption>All 23 tiles of the <b>Custom Overlay</b> gallery.</figcaption></figure>
+                <figure class="shot"><a class="shot" href="images/app/edit-overlay-gallery.webp"><img src="images/app/edit-overlay-gallery.webp" width="580" height="497" alt="The Custom Overlay gallery with its 23 tiles, from Hotspot / Link to Custom HTML" loading="lazy"></a><figcaption>All 23 tiles of the <b>Custom Overlay</b> gallery.</figcaption></figure>
               </div>
             </div>
           </div>
@@ -139,15 +140,17 @@
           <div class="card card-body">
             <p>Select an overlay (a click on it, in the video or in the timeline) and its properties appear beside the video:</p>
             <ul>
-              <li><b>Start</b> and <b>End</b>, and the <b>Pause</b> switch, which pauses the video when the overlay starts.</li>
+              <li><b>Start</b> and <b>End</b>, the <b>Pause</b> switch, which pauses the video when the overlay starts, and the <b>Shown when</b> button, which shows the overlay only to some viewers (<a href="tutorials-variables.html#shown-when">Variables &amp; Conditions</a>).</li>
               <li><b>Top</b>, <b>Left</b>, <b>Width</b>, <b>Height</b> (in percent of the video) and <b>Rotation</b>. You can also drag, resize and turn the overlay on the video itself. While dragging, it <b>snaps</b> to the video's edges and centre and to other overlays, with guide lines.</li>
               <li><b>Opacity</b>.</li>
+              <li><b>Colours</b> are chosen from a row of round swatches wherever an overlay has one: <b>Custom Color</b> opens the colour picker, <b>Theme Color</b>, <b>Theme Background</b> and <b>Theme Text Color</b> take a colour of the instance's theme, and <b>None</b> leaves it out. An overlay in theme colours changes with the theme, so it fits whichever one an admin chooses later.</li>
               <li><b>Arrange</b>: Bring to Front, Bring Forward, Send Backward, Send to Back. <b>Align</b>: left, centre, right, top, middle, bottom.</li>
-              <li><b>Hover Effect</b>: how the overlay reacts to the pointer, with its own opacity, <b>Scale</b>, <b>Border</b> and <b>Background</b>.</li>
+              <li><b>Hover Effect</b>: how the overlay reacts to the pointer, with its own opacity, <b>Scale</b>, <b>Border</b> and <b>Background</b>. A text in a shape is tinted and outlined in its shape.</li>
               <li>The tabs <b>Options</b> (what is special to its type) and <b>Animation</b>.</li>
               <li><b>Actions</b>: <b>onReady</b>, <b>onClick</b>, <b>onStart</b> and <b>onEnd</b>, for your own JavaScript. Most things need no code, though: see <a href="tutorials-quizzes.html">Quizzes &amp; Interaction</a>.</li>
             </ul>
-            <p class="mb-0">Image and video overlays keep their shape; <b>Fit box to media</b> brings a distorted box back to it. A selected overlay stays visible while the playhead is outside its time span, dimmed, so you can still see and change it.</p>
+            <p>Image and video overlays keep their shape; <b>Fit box to media</b> brings a distorted box back to it. What is inside an overlay fits its box: a quiz shrinks, a hotspot's label scales down, nothing hangs over the edge. A selected overlay stays visible while the playhead is outside its time span, dimmed, so you can still see and change it.</p>
+            <p class="mb-0"><b>Clicks go through what only shows something.</b> An image, a text, a counter, a chart or a cursor that has no click code and no hover effect does not take clicks: a click on it reaches the video (play or pause) or an overlay beneath it. Links inside a text stay clickable.</p>
           </div>
 
           <h3 id="text">Text and Shapes</h3>
@@ -165,7 +168,7 @@
                 <p class="mb-0">The shape tiles of the gallery (Speech Bubble, Cloud, Quote, Notification, …) are text overlays with these settings chosen for you. An empty shape without text works as a plain rectangle or circle, for example to cover or frame something.</p>
               </div>
               <div class="col-md-4">
-                <figure class="shot"><a class="shot" href="images/app/edit-overlay-text-panel.webp"><img src="images/app/edit-overlay-text-panel.webp" width="580" height="703" alt="The properties of a text overlay in full: title, shape, auto height, fill, outline, corner radius, padding, shadow, text color, opacity, arrange, align, hover effect" loading="lazy"></a><figcaption>The properties of a text overlay in full.</figcaption></figure>
+                <figure class="shot"><a class="shot" href="images/app/edit-overlay-text-panel.webp"><img src="images/app/edit-overlay-text-panel.webp" width="580" height="700" alt="The properties of a text overlay in full: title, shape, auto height, fill and outline as colour swatches, corner radius, padding, shadow, text color, opacity, arrange, align, hover effect" loading="lazy"></a><figcaption>The properties of a text overlay in full.</figcaption></figure>
               </div>
             </div>
           </div>
@@ -179,13 +182,15 @@
                 <ul>
                   <li><b>Shape</b>: Circle, Rectangle, Rounded Rectangle, Arrow, Underline or Freeform. An <b>Arrow</b> points in one of eight directions and is <b>Straight</b>, <b>Curved</b> or a <b>Swoop</b>.</li>
                   <li><b>Freeform</b>: <b>Draw shape</b> lets you click an outline point by point onto the video. Afterwards, drag the points, drag a + between two points to add one, double-click a point to switch between corner and smooth. Clicks only count inside the outline.</li>
-                  <li><b>Look</b>: <b>Fill</b>, <b>Outline</b> (<b>Line</b> for arrows and underlines) with its <b>Width (px)</b>, <b>Corner Radius (px)</b>, a <b>Pulse</b> ring, and a <b>Text</b> with its <b>Text Color</b>. With a fill and a text, a hotspot is a button.</li>
-                  <li><b>Action</b>: what a click does. <b>Open URL</b>, <b>Jump to Time</b>, <b>Jump to Hypervideo</b> (optionally at a time), or <b>None</b>. A hotspot without an action is a plain marker: it shows no hand cursor and no hover fill.</li>
+                  <li><b>Look</b>: <b>Fill</b>, <b>Outline</b> (<b>Line</b> for arrows and underlines) with its <b>Width (px)</b>, <b>Corner Radius (px)</b>, and a <b>Text</b> with its <b>Text Color</b>. With a fill and a text, a hotspot is a button.</li>
+                  <li><b>Drawing attention</b>: <b>Pulse</b> sends a thin ring out from the shape's edge, <b>Blink</b> lets the shape's area fade to a tint and back.</li>
+                  <li><b>Action</b>: what a click does. <b>Open URL</b>, <b>Jump to Time</b>, <b>Jump to Hypervideo</b> (optionally at a time), or <b>None</b>. A hotspot without an action is a plain marker: it shows no hand cursor and no hover fill, and clicks go through it.</li>
+                  <li><b>Set variable</b>: a click can also remember something about the viewer (<a href="tutorials-variables.html#set">Variables &amp; Conditions</a>).</li>
                 </ul>
                 <p class="mb-0">A new Hotspot / Link has <b>Pause</b> switched on: the video stops when it appears and waits for the viewer. Switch it off for hotspots that should pass by while the video plays. How hotspots connect several hypervideos is part of <a href="tutorials-quizzes.html#branching">Quizzes &amp; Interaction</a>.</p>
               </div>
               <div class="col-md-4">
-                <figure class="shot"><a class="shot" href="images/app/edit-overlay-hotspot-panel.webp"><img src="images/app/edit-overlay-hotspot-panel.webp" width="580" height="803" alt="The properties of a freeform hotspot in full: shape, Draw shape, fill, outline, width, pulse, text, action, opacity, arrange, align, hover effect" loading="lazy"></a><figcaption>The properties of a hotspot in full.</figcaption></figure>
+                <figure class="shot"><a class="shot" href="images/app/edit-overlay-hotspot-panel.webp"><img src="images/app/edit-overlay-hotspot-panel.webp" width="580" height="935" alt="The properties of a freeform hotspot in full: shape, Draw shape, fill, outline, width, Pulse and Blink, text, action, Set variable, opacity, arrange, align, hover effect" loading="lazy"></a><figcaption>The properties of a hotspot in full.</figcaption></figure>
               </div>
             </div>
           </div>
@@ -203,7 +208,7 @@
                 <h4>Charts</h4>
                 <p>A bar, line or donut chart, or a progress ring, that builds up when it appears. The <b>Data</b> is one entry per line, <code>Label: value</code>; a progress ring uses the first value. A <b>Unit</b>, the colours and a <b>Highlight</b> for one entry can be set.</p>
                 <h4>Location</h4>
-                <p class="mb-0">A map: type a <b>Place</b> to search for it, then set position and zoom on a small map. There are seven <b>Tile Styles</b> (Standard, Light, Dark, Soft colours, Sepia, Humanitarian, Terrain), a marker with its colour, and switches for zoom controls, panning and scroll wheel zoom. Locations work as annotations, too.</p>
+                <p class="mb-0">A map: type a <b>Place</b> to search for it, then set position and zoom on a small map. There are seven <b>Tile Styles</b> (Standard, Light, Dark, Soft colours, Sepia, Humanitarian, Terrain), a marker with its colour (the theme's, unless you choose another), and switches for zoom controls, panning and scroll wheel zoom. Locations work as annotations, too.</p>
               </div>
             </div>
           </div>
@@ -224,7 +229,7 @@
                 <p class="mb-0">Two things make the animations dependable. The entrance plays <i>before</i> the start time and the exit <i>after</i> the end time, so the overlay is fully visible and clickable for its whole time span. And animations follow the video's time, not a clock: pause or scrub, and you see exactly the frame that belongs there. Viewers who have asked their system for reduced motion get the overlays without the movement.</p>
               </div>
               <div class="col-md-4">
-                <figure class="shot"><a class="shot" href="images/app/edit-overlay-animation-panel.webp"><img src="images/app/edit-overlay-animation-panel.webp" width="580" height="496" alt="The Animation tab in full: Entrance Animation, While shown, Exit Animation, each with duration and easing, Text Reveal, and a Preview button" loading="lazy"></a><figcaption>The <b>Animation</b> tab in full.</figcaption></figure>
+                <figure class="shot"><a class="shot" href="images/app/edit-overlay-animation-panel.webp"><img src="images/app/edit-overlay-animation-panel.webp" width="580" height="484" alt="The Animation tab in full: Entrance Animation, While shown, Exit Animation, each with duration and easing, Text Reveal, and a Preview button" loading="lazy"></a><figcaption>The <b>Animation</b> tab in full.</figcaption></figure>
               </div>
             </div>
           </div>
@@ -248,7 +253,7 @@
       <hr>
 
       <div class="row" id="tutorials">
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="installation.html" class="featureContent">
               <div class="featureContentTable">
@@ -257,7 +262,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-gettingstarted.html" class="featureContent">
               <div class="featureContentTable">
@@ -266,7 +271,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-editing.html" class="featureContent">
               <div class="featureContentTable">
@@ -275,7 +280,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle active">
             <a href="tutorials-overlays.html" class="featureContent">
               <div class="featureContentTable">
@@ -284,7 +289,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-chapters-transcripts.html" class="featureContent">
               <div class="featureContentTable">
@@ -293,7 +298,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-quizzes.html" class="featureContent">
               <div class="featureContentTable">
@@ -302,7 +307,16 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
+          <div class="featureCircle">
+            <a href="tutorials-variables.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Variables &amp; Conditions</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-companion.html" class="featureContent">
               <div class="featureContentTable">
@@ -311,7 +325,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-resourcemanager.html" class="featureContent">
               <div class="featureContentTable">
@@ -320,7 +334,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-managing-data.html" class="featureContent">
               <div class="featureContentTable">
@@ -329,7 +343,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-usermanagement.html" class="featureContent">
               <div class="featureContentTable">
@@ -338,7 +352,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-advanced.html" class="featureContent">
               <div class="featureContentTable">
@@ -347,7 +361,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-integration.html" class="featureContent">
               <div class="featureContentTable">

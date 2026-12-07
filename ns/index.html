@@ -270,7 +270,8 @@
         <p>
             The context document declares the <code>frametrail</code> prefix and
             types the terms FrameTrail writes, in their prefixed form:
-            <code>frametrail:attributes</code>, <code>frametrail:events</code> and
+            <code>frametrail:attributes</code>, <code>frametrail:bindings</code>,
+            <code>frametrail:condition</code>, <code>frametrail:events</code> and
             <code>frametrail:keyframes</code> hold JSON and are typed
             <code>@json</code>, so a JSON-LD processor keeps their contents;
             <code>frametrail:uri</code> is an IRI; <code>frametrail:tags</code> is
@@ -283,6 +284,8 @@
     <span class="key">"@version"</span>: 1.1,
     <span class="key">"frametrail"</span>: <span class="string">"http://frametrail.org/ns/"</span>,
     <span class="key">"frametrail:attributes"</span>: { <span class="key">"@type"</span>: <span class="string">"@json"</span> },
+    <span class="key">"frametrail:bindings"</span>:   { <span class="key">"@type"</span>: <span class="string">"@json"</span> },
+    <span class="key">"frametrail:condition"</span>:  { <span class="key">"@type"</span>: <span class="string">"@json"</span> },
     <span class="key">"frametrail:events"</span>:     { <span class="key">"@type"</span>: <span class="string">"@json"</span> },
     <span class="key">"frametrail:keyframes"</span>:  { <span class="key">"@type"</span>: <span class="string">"@json"</span> },
     <span class="key">"frametrail:tags"</span>:       { <span class="key">"@container"</span>: <span class="string">"@set"</span> },
@@ -297,6 +300,8 @@
                 That is enough for FrameTrail, which does not read
                 <code>@context</code>, but a JSON-LD processor then drops the
                 contents of <code>frametrail:attributes</code>,
+                <code>frametrail:bindings</code>,
+                <code>frametrail:condition</code>,
                 <code>frametrail:events</code> and
                 <code>frametrail:keyframes</code>. To process such a file as
                 JSON-LD, replace its <code>@context</code> with the one above.
@@ -488,6 +493,60 @@
                         <code>soundwave</code> or <code>barchart</code>.
                     </td>
                 </tr>
+                <tr id="term-bindings">
+                    <td class="term-name">frametrail:bindings</td>
+                    <td class="term-iri">…ns/bindings</td>
+                    <td>Annotation (Overlay)</td>
+                    <td>JSON Object</td>
+                    <td>
+                        Values of viewer variables shown in an overlay: an
+                        object of attribute name (a key of
+                        <code>frametrail:attributes</code>, such as a
+                        counter's <code>to</code> or a chart's
+                        <code>data</code>) and the name of the variable whose
+                        value the attribute takes while the variable has one.
+                        The stored attribute is the fallback: what a viewer
+                        without the value sees, and what versions before
+                        variables show.
+                    </td>
+                </tr>
+                <tr id="term-condition">
+                    <td class="term-name">frametrail:condition</td>
+                    <td class="term-iri">…ns/condition</td>
+                    <td>Annotation (Overlay, Code Snippet, Annotation)</td>
+                    <td>JSON Object</td>
+                    <td>
+                        For which viewers the item is there, by their viewer
+                        variables (declared in
+                        <code>hypervideos/_index.json</code> →
+                        <code>variables</code>). An object of clauses, one per
+                        variable name, which must all hold. A clause is a
+                        value (the variable has this value),
+                        <code>null</code> (it has none), a list (it has one
+                        of these; <code>null</code> in the list: or none), or
+                        <code>{ "not": … }</code> with a value,
+                        <code>null</code> or a list. Values are compared as
+                        texts. Missing means the item is there for everyone;
+                        versions before variables ignore it.
+                    </td>
+                </tr>
+                <tr id="term-tagRelation">
+                    <td class="term-name">frametrail:tagRelation</td>
+                    <td class="term-iri">…ns/tagRelation</td>
+                    <td>Annotation (Annotation)</td>
+                    <td>String (<code>evolving</code>, <code>contrasting</code>)</td>
+                    <td>
+                        How two or more of the annotation's tags that are
+                        values of one group (<code>tagdefinitions.json</code>,
+                        <code>group</code>) relate, in their order in
+                        <code>frametrail:tags</code>.
+                        <code>evolving</code>: the value changes from the
+                        first to the last over the annotation's time span;
+                        <code>contrasting</code>: the values stand against
+                        each other at the same time. Missing or
+                        <code>null</code>: the values all hold at once.
+                    </td>
+                </tr>
             </tbody>
         </table>
 
@@ -615,6 +674,16 @@
             structure depends on the body-level
             <code>frametrail:type</code>:
         </p>
+        <p>
+            The table is an overview. Every attribute of every type, with its
+            description and default, is in the
+            <a href="/schemas/1/">JSON Schemas</a>
+            (<code>attributes/&lt;type&gt;.schema.json</code>), which are
+            published from each FrameTrail release. A colour attribute takes
+            any CSS colour, or one of the instance's theme colours:
+            <code>theme:accent</code>, <code>theme:background</code> or
+            <code>theme:text</code>.
+        </p>
 
         <table class="vocab-table">
             <thead>
@@ -637,13 +706,13 @@
                 </tr>
                 <tr>
                     <td class="term-name">quiz</td>
-                    <td class="term-values">questionType, question, answers (text, correct, action, actionTarget, actionTargetTime, feedback, default), onAnswered, ratingScale, countdown</td>
+                    <td class="term-values">questionType, question, answers (text, correct, action, actionTarget, actionTargetTime, set, feedback, default), onAnswered (with action and set), ratingScale, countdown</td>
                     <td>Multiple choice, multi-select, free text or rating, answered by the viewer or on paired phones; each multiple-choice answer says what happens when it is decided (<code>""</code> continue, <code>pause</code>, <code>openUrl</code>, <code>jumpToTime</code>, <code>jumpToHypervideo</code>), the other types say it in onAnswered. Older quizzes have onCorrectAnswer and onWrongAnswer instead</td>
                 </tr>
                 <tr>
                     <td class="term-name">hotspot</td>
-                    <td class="term-values">shape, color, borderWidth, borderRadius, backgroundColor, text, textColor, direction, curve, points, path, action, actionTarget, actionTargetTime</td>
-                    <td>A clickable shape or a drawn line (arrow, underline, freeform outline) and what a click does</td>
+                    <td class="term-values">shape, color, borderWidth, borderRadius, backgroundColor, pulse, blink, text, textColor, direction, curve, points, path, action, actionTarget, actionTargetTime, set</td>
+                    <td>A clickable shape or a drawn line (arrow, underline, freeform outline) and what a click does: its action, and the viewer variables it sets (<code>set</code>)</td>
                 </tr>
                 <tr>
                     <td class="term-name">cursor</td>
@@ -677,7 +746,7 @@
                 </tr>
                 <tr>
                     <td class="term-name">urlpreview</td>
-                    <td class="term-values">originalType, html, photoUrl, description</td>
+                    <td class="term-values">originalType, html, photoUrl, description, siteName, icon</td>
                     <td>A link card, or the platform's own embed for posts from Bluesky, X, TikTok, SlideShare, Reddit and Flickr</td>
                 </tr>
                 <tr>

@@ -54,6 +54,7 @@
                     <li><a class="dropdown-item" href="tutorials-overlays.html">Overlays &amp; Animation</a></li>
                     <li><a class="dropdown-item" href="tutorials-chapters-transcripts.html">Chapters &amp; Transcripts</a></li>
                     <li><a class="dropdown-item" href="tutorials-quizzes.html">Quizzes &amp; Interaction</a></li>
+                    <li><a class="dropdown-item" href="tutorials-variables.html">Variables &amp; Conditions</a></li>
                     <li><a class="dropdown-item active" href="tutorials-companion.html">Companion Screen</a></li>
                     <li><hr class="dropdown-divider"></li>
                     <li><a class="dropdown-item" href="tutorials-resourcemanager.html">Managing Resources</a></li>
@@ -147,7 +148,9 @@
                   <li>Without any views, the phone shows nothing (and says so). What appears on the phones is always set on purpose.</li>
                   <li>Several views become tabs; the phone opens on the first one.</li>
                   <li>A large <b>Annotations</b> view shows the annotations at full size, one after the other, following the playback. Viewers can swipe through them; <b>Play from here</b> on an annotation sends the player there. A strip of thumbnails below shows where they are.</li>
-                  <li>Text Transcript, Chapters and Quiz Results views work on the phone as well. Overlays stay on the video: they are not phone content.</li>
+                  <li>Text Transcript, Chapters and Quiz Results views work on the phone as well. A PDF is shown as a card with a button that opens it.</li>
+                  <li>Overlays stay on the video, with one exception: the question of a quiz overlay is asked on the phones.</li>
+                  <li>A view that is on the phones need not be on the big screen as well: in the Layout Editor, a view of the player can be set to <b>Hide when phone paired</b>.</li>
                 </ul>
               </div>
             </div>
@@ -157,7 +160,8 @@
           <div class="card card-body">
             <div class="row">
               <div class="col-md-9">
-                <p>A <b>quiz annotation</b> among the phones' views is asked on the phones. When playback reaches it, the player pauses, every phone shows the question, and the player shows the answers as they come in. Every paired phone may answer, also those that cannot control the video. The majority decides what happens next: go on, stay paused, jump to another part or another hypervideo.</p>
+                <p>A <b>quiz</b> is asked on the phones: a quiz overlay always, a quiz annotation when it is among the phones' views. When playback reaches it, the player pauses, every phone shows the question, and the player shows the answers as they come in. Every paired phone may answer, also those that cannot control the video. The majority decides what happens next: go on, stay paused, jump to another part or another hypervideo.</p>
+                <p>If the hypervideo uses <a href="tutorials-variables.html">viewer variables</a>, a vote can set one for the whole room, and every phone then shows what belongs to that choice.</p>
                 <p class="mb-0">A <b>Quiz Results</b> view among the phones' views shows every phone what the room has answered so far. How to set up such votes is described in <a href="tutorials-quizzes.html#votes">Quizzes &amp; Interaction</a>.</p>
               </div>
               <div class="col-md-3">
@@ -197,7 +201,7 @@ node scripts/pairing-lan.mjs --path /frametrail/     # FrameTrail and the broker
               <li><b>The network matters.</b> Player and phones connect to each other directly. On the same WiFi that works as it is, unless the network keeps its devices apart, as many school and guest networks do. Then, and for phones on mobile data, the broker has to name a STUN or TURN server (e.g. <a href="https://github.com/coturn/coturn" target="_blank">coturn</a>).</li>
               <li><b>https:</b> a player on an https page needs an https broker.</li>
               <li><b>Private instances:</b> pairing works there too. Everyone who scans the code sees what the phones show, for as long as pairing is on, so show the code only to those who should.</li>
-              <li><b>Same release on both sides:</b> the page for phones and the player have to come from the same FrameTrail release. With the default <code>companion.html</code> they always do.</li>
+              <li><b>Same release on both sides:</b> keep the page for phones and the player on the same FrameTrail release, so that the page knows everything the player sends. With the default <code>companion.html</code> they always match.</li>
               <li><b>Not in the overview:</b> a phone pairs with an open hypervideo.</li>
             </ul>
           </div>
@@ -208,7 +212,7 @@ node scripts/pairing-lan.mjs --path /frametrail/     # FrameTrail and the broker
       <hr>
 
       <div class="row" id="tutorials">
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="installation.html" class="featureContent">
               <div class="featureContentTable">
@@ -217,7 +221,7 @@ node scripts/pairing-lan.mjs --path /frametrail/     # FrameTrail and the broker
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-gettingstarted.html" class="featureContent">
               <div class="featureContentTable">
@@ -226,7 +230,7 @@ node scripts/pairing-lan.mjs --path /frametrail/     # FrameTrail and the broker
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-editing.html" class="featureContent">
               <div class="featureContentTable">
@@ -235,7 +239,7 @@ node scripts/pairing-lan.mjs --path /frametrail/     # FrameTrail and the broker
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-overlays.html" class="featureContent">
               <div class="featureContentTable">
@@ -244,7 +248,7 @@ node scripts/pairing-lan.mjs --path /frametrail/     # FrameTrail and the broker
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-chapters-transcripts.html" class="featureContent">
               <div class="featureContentTable">
@@ -253,7 +257,7 @@ node scripts/pairing-lan.mjs --path /frametrail/     # FrameTrail and the broker
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-quizzes.html" class="featureContent">
               <div class="featureContentTable">
@@ -262,7 +266,16 @@ node scripts/pairing-lan.mjs --path /frametrail/     # FrameTrail and the broker
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
+          <div class="featureCircle">
+            <a href="tutorials-variables.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Variables &amp; Conditions</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle active">
             <a href="tutorials-companion.html" class="featureContent">
               <div class="featureContentTable">
@@ -271,7 +284,7 @@ node scripts/pairing-lan.mjs --path /frametrail/     # FrameTrail and the broker
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-resourcemanager.html" class="featureContent">
               <div class="featureContentTable">
@@ -280,7 +293,7 @@ node scripts/pairing-lan.mjs --path /frametrail/     # FrameTrail and the broker
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-managing-data.html" class="featureContent">
               <div class="featureContentTable">
@@ -289,7 +302,7 @@ node scripts/pairing-lan.mjs --path /frametrail/     # FrameTrail and the broker
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-usermanagement.html" class="featureContent">
               <div class="featureContentTable">
@@ -298,7 +311,7 @@ node scripts/pairing-lan.mjs --path /frametrail/     # FrameTrail and the broker
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-advanced.html" class="featureContent">
               <div class="featureContentTable">
@@ -307,7 +320,7 @@ node scripts/pairing-lan.mjs --path /frametrail/     # FrameTrail and the broker
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-integration.html" class="featureContent">
               <div class="featureContentTable">

@@ -4,7 +4,7 @@ name: Update schemas
 #
 # - The latest release is npm's: FrameTrail publishes to npm last. Prereleases are left to a run by hand.
 # - Each FrameTrail version gets its own branch, frametrail/<git describe>. A run finds it there and stops, so it never overwrites what was pushed to it, nor reopens a pull request that was closed.
-# - dev/check-ns.mjs names frametrail: terms the schemas use that ns/index.html does not document; ns/ is written by hand, on the branch.
+# - dev/check-ns.mjs --fix adds what a release brings to the namespace: a row in ns/index.html for each frametrail: term the schemas use and the page lacks (in the schema's own words, a draft to read in the pull request), and the @json typing in ns/context.jsonld for terms that hold a JSON object. ns/ is committed with the schemas.
 # - The pull request is opened with GITHUB_TOKEN, which starts no workflows.
 
 on:
@@ -83,11 +83,13 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "branch=$branch" >> "$GITHUB_OUTPUT"
 
-      - name: Check the namespace page
+      - name: Bring the namespace page up to date
         id: ns
         if: steps.publish.outputs.branch
         continue-on-error: true
-        run: node dev/check-ns.mjs 2>&1 | tee "$RUNNER_TEMP/ns.log"
+        run: |
+          set -o pipefail
+          node dev/check-ns.mjs --fix 2>&1 | tee "$RUNNER_TEMP/ns.log"
 
       - name: Open the pull request
         if: steps.publish.outputs.branch
@@ -107,7 +109,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git switch -c "$BRANCH"
-          git add --all -- schemas/1
+          git add --all -- schemas/1 ns
           git commit -m "$title"
           git push origin "HEAD:refs/heads/$BRANCH"
 
@@ -117,12 +119,20 @@ jobs:
             echo
             echo "${release}[The schemas in FrameTrail](https://github.com/OpenHypervideo/FrameTrail/tree/$commit/schemas)"
             echo
+            if grep -q '^fixed: ' "$RUNNER_TEMP/ns.log"; then
+              echo '**Namespace:** this release brings new `frametrail:` terms. They were added on this branch, from the schemas:'
+              echo
+              grep '^fixed: ' "$RUNNER_TEMP/ns.log" | sed 's/^fixed: /- /'
+              echo
+              echo '- [ ] Read the new rows of `ns/index.html`: they are drafts in the words of the schemas.'
+              echo '- [ ] If `ns/context.jsonld` changed, bring section 2 of `ns/index.html`, which shows it, in line.'
+            fi
             if [ "$NS" = success ]; then
               echo "**Namespace:** \`ns/index.html\` documents every \`frametrail:\` term the schemas use."
             else
-              echo "**Namespace:** $(cat "$RUNNER_TEMP/ns.log")"
+              echo "**Namespace, still open:** $(grep -v '^fixed: ' "$RUNNER_TEMP/ns.log")"
               echo
-              echo '- [ ] Add a row for each to `ns/index.html` (and to `ns/context.jsonld` when the term needs typing) on this branch.'
+              echo '- [ ] Add what is named above to `ns/index.html` and `ns/context.jsonld` by hand, on this branch.'
             fi
             echo
             echo '```'

@@ -31,6 +31,9 @@ function pairing({ json }) {
     json('_data/config.json', (config) => { config.pairingBrokerURL = BROKER; config.pairingButtonVisible = true; });
 }
 
+// The same example in another of the instance's themes
+const theme = (name) => ({ json }) => json('_data/config.json', (config) => { config.theme = name; });
+
 // What the pictures of the pairing dialog show in its link: the page for phones on a made-up server (the local address would name this repository's folders) and the public broker the example names instead of the local stub. The phone opens the real link.
 const SHOWN_COMPANION = 'https://example.org/companion.html';
 const SHOWN_BROKER = 'https://pair.linked.video/';
@@ -48,7 +51,7 @@ function showPairingLink(page, link) {
     })()`);
 }
 
-// The hotspot of the home page's loop: a circle with the pulse ring, on the film while it stands at 01:10. It is not part of the example. Place, size, line and colour are those measured in the loop of March (images/frametrail-ui.mp4): its centre at 61.25 % and 59.01 % of the film, 12.68 % of the film's width across, a line of 5 to 6 pixels in the colour of the example's own hotspots.
+// The hotspot of the home page's loop: a circle with the pulse ring, on the film while it stands at 01:10. It is not part of the example. Place, size, line and colour are those measured in the loop of March (images/frametrail-ui.mp4): its centre at 61.25 % and 59.01 % of the film, 12.68 % of the film's width across, a line of 5 to 6 pixels in the colour of the example's own hotspots. The pulse itself is FrameTrail's: since v1.5.7 a thin ring that leaves the circle, spreads 12 pixels and fades, every 1.8 seconds.
 function pulsingHotspot({ json }) {
     json('_data/hypervideos/1/hypervideo.json', (hypervideo) => {
         hypervideo.contents.push({
@@ -83,6 +86,11 @@ export const SETS = {
     fieldtrip: { example: 'field-trip' },
     atlas:     { example: 'a-map-as-the-story' },
     dnaquiz:   { example: 'dna-quiz', films: [1], prepare: pairing, broker: true },
+    dnatheme:  { example: 'zoom-in-on-dna', films: [1], prepare: theme('starship') },
+    room:      { example: 'solar-system-quiz', films: [1], prepare: pairing, broker: true },
+    weather:   { example: 'weather-in-objects' },
+    film:      { example: 'film-analysis', films: [1] },
+    parliament: { example: 'parliament' },
     empty:     { example: null }
 };
 
@@ -141,7 +149,7 @@ export const SHOTS = [
     {
         // The two pictures of the editor that the site has had since March, taken again as they are.
         // frametrail-ui.png: the editor in Preview at 01:11, in a window of 1600 × 996.
-        // frametrail-ui.mp4: the loop on the home page, 1920 × 1080, two seconds. The same view at 01:10 without its title bar, in a window 1600 wide at 1.2 times the pixels (so the text is as large as in the loop of March), where a hotspot pulses on the standing film. The pulse takes two seconds too, so the loop has no seam; it starts at the moment of the pulse at which the loop of March starts.
+        // frametrail-ui.mp4: the loop on the home page, 1920 × 1080, 1.8 seconds. The same view at 01:10 without its title bar, in a window 1600 wide at 1.2 times the pixels (so the text is as large as in the loop of March), where a hotspot pulses on the standing film. The loop is as long as one pulse (PULSE, the duration of FrameTrail's hotspotPulseSpread and hotspotPulseFade animations), so it has no seam.
         id: 'frametrail-ui', set: 'dnaui', size: [1600, 996], scale: 1, format: 'png', shows: 'frametrail-ui.png and frametrail-ui.mp4: the editor in Preview, and the loop of it with a pulsing hotspot',
         async run(ft, page) {
             await ft.player(1, { time: 71 });
@@ -156,13 +164,15 @@ export const SHOTS = [
             await ft.seek(70);
             await page.waitForSelector('.hotspot-pulse');
             await ft.calm();
-            const fps = 30, frames = 2 * fps, start = 1684;
+            const PULSE = 1800, fps = 30, frames = PULSE / 1000 * fps;
+            const pulses = await page.evaluate(`document.getAnimations().filter(function(animation){ return /^hotspotPulse/.test(animation.animationName || ''); }).length`);
+            if (!pulses) { throw new Error('the hotspot has no pulse animation (hotspotPulse…): FrameTrail renamed it'); }
             await ft.film({
                 frames, fps, clip: { x: 0, y: bar.height, width: 1600, height: 900 },
                 // The pulse stands still and is put where it is at each frame's time
                 step: (n) => page.evaluate(`(function(){
                     document.getAnimations().forEach(function(animation){
-                        if (animation.animationName === 'hotspotPulse') { animation.pause(); animation.currentTime = (${start} + ${n} * 1000 / ${fps}) % 2000; }
+                        if (/^hotspotPulse/.test(animation.animationName || '')) { animation.pause(); animation.currentTime = (${n} * 1000 / ${fps}) % ${PULSE}; }
                     });
                     return new Promise(function(resolve){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ resolve(true); }); }); });
                 })()`)
@@ -336,11 +346,13 @@ export const SHOTS = [
     },
 
     {
-        id: 'edit-annotations', set: 'dna', shows: 'My Annotations: the resources to choose from and the annotation timeline',
+        id: 'edit-annotations', set: 'dna', shows: 'My Annotations: the list of annotations and the annotation timeline (edit-annotations), and the Add tab with the resources to choose from (edit-annotations-add)',
         async run(ft) {
             await ft.player(1, { time: 71 });
             await ft.edit('annotations');
             await ft.snap();
+            await ft.infoTab('add');
+            await ft.snap(null, { name: 'edit-annotations-add' });
         }
     },
 
@@ -555,7 +567,7 @@ export const SHOTS = [
     },
 
     {
-        id: 'import', set: 'dna', shows: 'The Import dialog with a file chosen: what it contains and what to take from it',
+        id: 'import', set: 'dna', shows: 'The Import dialog: where to give it a source (import-source), and the review of a file: what it contains and what to take from it (import)',
         async run(ft, page) {
             // Something to import: the project itself, exported as a bundle
             await ft.player(1, { started: false });
@@ -566,8 +578,9 @@ export const SHOTS = [
             await ft.edit();
             await page.click('.importButton');
             await ft.dialog();
+            await ft.snap(DIALOG, { name: 'import-source', pad: 20 });
             await page.setFiles(DIALOG + ' input[type="file"]', [file]);
-            await sleep(2000);
+            await sleep(2500);
             await ft.calm();
             await ft.snap(DIALOG, { pad: 20 });
         }
@@ -648,13 +661,180 @@ export const SHOTS = [
     },
 
     {
-        id: 'manage-tags', set: 'molecule', shows: 'Manage Tags',
+        // From the example whose tags are groups of values with colours
+        id: 'manage-tags', set: 'film', size: [1600, 1100], shows: 'Manage Tags: a group, its values and their colours',
         async run(ft) {
-            await ft.player(1, { time: 120 });
+            await ft.overview();
             await ft.edit();
             await ft.module('ManageTagsDialog', 'm.open()');
             await ft.dialog();
+            // The first tag that is a group of values, at the top of the list
+            await ft.scrollDialog('.tagListItem:has(.tagListValues)');
             await ft.snap(DIALOG, { pad: 20 });
+        }
+    },
+
+
+    // ---------------------------------------------------------------- sharing, themes, tags in timelines
+
+    {
+        // The addresses in the dialog are the local install's: the picture shows them on a made-up server
+        id: 'share', set: 'molecule', shows: 'Share / Embed: Start at, the link, the embed code and the link to the overview',
+        async run(ft, page) {
+            await ft.player(1, { time: 120 });
+            await page.click('.sharingWidget');
+            await ft.dialog();
+            await press(page, '#shareStartAt');
+            await sleep(500);
+            await page.evaluate(`(function(){
+                var base = ${JSON.stringify(ft.base)};
+                document.querySelectorAll('dialog[open] input, dialog[open] textarea').forEach(function(field){
+                    if (typeof field.value === 'string' && field.value.indexOf(base) > -1) { field.value = field.value.split(base).join('https://example.org/'); }
+                });
+                return true;
+            })()`);
+            await ft.calm();
+            await ft.snap(DIALOG, { pad: 20 });
+        }
+    },
+
+    {
+        id: 'player-theme', set: 'dnatheme', shows: 'The player in the theme Starship, one of the themes with a lettering and a glow of their own',
+        async run(ft) {
+            await ft.player(1, { time: 71 });
+            await ft.snap();
+        }
+    },
+
+    {
+        id: 'player-round', set: 'parliament', shows: 'The player in the theme White with round annotation thumbnails in a small view',
+        async run(ft) {
+            await ft.player(1, { time: 60 });
+            await ft.snap();
+        }
+    },
+
+    {
+        // Occupy Wall Street, the first film of the example (on Vimeo, fetched once)
+        id: 'timelines-tags', set: 'film', shows: 'A Timelines view with a row per tag: the values of a group in their colours, with a legend',
+        async run(ft, page) {
+            await ft.player(1, { time: 40 });
+            await sleep(1500);
+            await ft.calm();
+            // Not over a row of the timelines, which shows a preview of the bar under the mouse
+            await page.move(1300, 150);
+            await sleep(400);
+            await ft.snap();
+        }
+    },
+
+    // ---------------------------------------------------------------- viewer variables and conditions
+
+    {
+        // A new viewer each time: what a viewer chose is remembered in the browser's storage
+        id: 'variables', set: 'weather', shows: 'Viewer variables: the question that sets one (player-weather), the film for that answer (player-weather-region), Viewing as (variables-viewing-as), Shown when (variables-shown-when), the dialog Viewer variables (variables-manage), and an answer that sets a variable (variables-set)',
+        async run(ft, page) {
+            await ft.origin();
+            await page.evaluate('localStorage.clear(); true');
+            // The question at 5 s pauses the film for a viewer without a region
+            await ft.player(1, { started: false });
+            await page.click('.playButtonBig', { wait: false });
+            await page.waitFor(`window.myInstance.currentTime >= 5 && !!document.querySelector('.overlayElement.active .quizAnswer')`, { timeout: 30000, what: 'the question at 5 s' });
+            await sleep(1500);
+            await ft.calm();
+            await ft.snap(null, { name: 'player-weather' });
+            // The third answer (Harbour) sets the region; the film goes on for it
+            await page.click('.overlayElement.active .quizAnswer', { nth: 2 });
+            await page.waitFor('window.myInstance.currentTime > 14', { timeout: 30000, what: 'the film to play on after the answer' });
+            await page.evaluate('window.myInstance.pause(); true');
+            await sleep(1200);
+            await ft.calm();
+            await ft.snap(null, { name: 'player-weather-region' });
+
+            // The editor: what the timeline shows for one viewer
+            await ft.seek(3);
+            await ft.edit('overlays');
+            await press(page, '.timelineFilterButton[data-filter="viewer"]');
+            await page.waitForSelector('.timelineFilterPanel .viewerFilter');
+            // As a viewer in the harbour, and only what that viewer sees: the video and the timeline show one forecast instead of all four on top of each other
+            await page.evaluate(`(function(){
+                var panel = document.querySelector('.timelineFilterPanel'), region = panel.querySelector('.viewerFilterRow select'), only = panel.querySelector('.viewerFilterOnly input');
+                if (region) { region.value = 'harbour'; region.dispatchEvent(new Event('change', { bubbles: true })); }
+                if (only && !only.checked) { only.click(); }
+                return true;
+            })()`);
+            await sleep(900);
+            if (!(await page.exists('.timelineFilterPanel .viewerFilter'))) {
+                await press(page, '.timelineFilterButton[data-filter="viewer"]');
+                await page.waitForSelector('.timelineFilterPanel .viewerFilter');
+            }
+            await sleep(600);
+            await ft.calm();
+            await ft.snap(null, { name: 'variables-viewing-as' });
+            await page.press('Escape');
+            await sleep(400);
+
+            // The condition of a text that only viewers in the harbour see
+            const found = await page.evaluate(`(function(){
+                var overlays = window.__ft.module('HypervideoModel').overlays.filter(function(overlay){
+                    var data = overlay.data || {};
+                    return data.type === 'text' && data.condition && data.condition.region === 'harbour';
+                });
+                if (!overlays.length) { return false; }
+                window.__ft.module('OverlaysController').selectOverlay(overlays[0]);
+                return true;
+            })()`);
+            if (!found) { throw new Error('no text overlay with the condition region = harbour'); }
+            await sleep(900);
+            await press(page, '.editPropertiesContainer .shownWhenButton');
+            await ft.dialog('dialog[open].variablesDialog, .variablesDialog dialog[open], dialog[open]');
+            await ft.snap(await topDialog(page), { name: 'variables-shown-when', pad: 20 });
+            await page.press('Escape');
+            await sleep(600);
+
+            // The variables of the project
+            await ft.module('VariablesEditor', 'm.manage()');
+            await ft.dialog();
+            await ft.snap(await topDialog(page), { name: 'variables-manage', pad: 20 });
+            await page.press('Escape');
+            await sleep(600);
+
+            // The question: each answer sets the region
+            await ft.selectOverlay('quiz', 5.4);
+            await page.evaluate(`(function(){
+                var details = document.querySelector('.infoAreaRight .infoAreaRightTabContent.active details');
+                if (details) { details.open = true; }
+                return true;
+            })()`);
+            await sleep(500);
+            await wholePanel(ft, page, 'variables-set');
+        }
+    },
+
+    {
+        // A quiz overlay is asked on the paired phones too: the phone's question (phone-quiz-overlay) and the votes drawn into the overlay on the player (quiz-vote-overlay)
+        id: 'quiz-vote-overlay', set: 'room', shows: 'A quiz overlay voted on by a paired phone: the phone (phone-quiz-overlay) and the player (quiz-vote-overlay)',
+        async run(ft, page) {
+            await ft.player(1, { time: 40 });
+            await page.click('.pairingButton');
+            await ft.dialog();
+            const link = await page.waitFor(`(window.__ft.getState('pairing') || {}).link || null`, { what: 'the pairing link' });
+            const phone = await ft.page({ width: 390, height: 780, scale: 2, mobile: true });
+            await phone.goto(link);
+            await phone.waitFor(`!!(window.__ft && window.__ft.module('HypervideoModel') && document.querySelector('.companionPlayer'))`, { timeout: 40000, what: 'the phone to pair' });
+            await sleep(1500);
+            await page.press('Escape');
+            await sleep(600);
+            // The player plays into the question (48.9 s): the phone is asked, the overlay counts the votes
+            await ft.seek(47.6);
+            await page.evaluate('window.myInstance.play(); true');
+            await phone.waitForSelector('.quizSheetDialog .quizAnswer', { timeout: 20000 });
+            await sleep(900);
+            await ft.snap(null, { name: 'phone-quiz-overlay', of: phone });
+            await phone.click('.quizSheetDialog .quizAnswer', { nth: 1 });
+            await sleep(1200);
+            await ft.calm();
+            await ft.snap();
         }
     },
 

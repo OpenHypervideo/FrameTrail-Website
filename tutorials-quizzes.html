@@ -54,6 +54,7 @@
                     <li><a class="dropdown-item" href="tutorials-overlays.html">Overlays &amp; Animation</a></li>
                     <li><a class="dropdown-item" href="tutorials-chapters-transcripts.html">Chapters &amp; Transcripts</a></li>
                     <li><a class="dropdown-item active" href="tutorials-quizzes.html">Quizzes &amp; Interaction</a></li>
+                    <li><a class="dropdown-item" href="tutorials-variables.html">Variables &amp; Conditions</a></li>
                     <li><a class="dropdown-item" href="tutorials-companion.html">Companion Screen</a></li>
                     <li><hr class="dropdown-divider"></li>
                     <li><a class="dropdown-item" href="tutorials-resourcemanager.html">Managing Resources</a></li>
@@ -161,10 +162,11 @@
                   <li><b>Open URL</b></li>
                 </ul>
                 <p>…and a <b>text shown with the result</b>, for an explanation or a hint. The other question types have one action <b>After answering</b>.</p>
+                <p>Under each action there is a row <b>Set variable</b>: an answer can be remembered, and overlays, annotations and captions later in the film (or in another film of the project) can be shown only to those who gave it. That has a page of its own: <a href="tutorials-variables.html">Variables &amp; Conditions</a>.</p>
                 <p class="mb-0">A quiz that has been answered stays shown as answered until the playhead leaves it, and a small step back in time does not ask again.</p>
               </div>
               <div class="col-md-5">
-                <figure class="shot"><a class="shot" href="images/app/edit-overlay-quiz-panel.webp"><img src="images/app/edit-overlay-quiz-panel.webp" width="580" height="683" alt="The properties of a quiz: question type, question, three answers each with a switch for the correct answer and a line saying what follows" loading="lazy"></a><figcaption>A quiz in the editor: each answer says what follows.</figcaption></figure>
+                <figure class="shot"><a class="shot" href="images/app/edit-overlay-quiz-panel.webp"><img src="images/app/edit-overlay-quiz-panel.webp" width="580" height="773" alt="The properties of a quiz: question type, question, three answers each with a switch for the correct answer and a line saying what follows, and the time to answer" loading="lazy"></a><figcaption>A quiz in the editor: each answer says what follows.</figcaption></figure>
               </div>
             </div>
           </div>
@@ -179,24 +181,33 @@
             </ul>
           </div>
 
-          <h3 id="votes">Quiz Annotations: Votes with Phones</h3>
+          <h3 id="votes">Votes with Phones</h3>
           <div class="card card-body">
             <div class="row">
               <div class="col-md-8">
-                <figure class="shot"><a class="shot" href="images/app/quiz-vote.webp"><img src="images/app/quiz-vote.webp" width="1600" height="900" alt="A quiz annotation being voted on: the player shows the question over the video with a bar per answer and the decision, the same question in the view beside it" loading="lazy"></a><figcaption>A vote: the answers arrive on the player, which shows the decision.</figcaption></figure>
+                <figure class="shot"><a class="shot" href="images/app/quiz-vote.webp"><img src="images/app/quiz-vote.webp" width="1600" height="900" alt="A quiz annotation being voted on: the player shows the question over the video with a bar per answer and the decision, the same question in the view beside it" loading="lazy"></a><figcaption>A vote on a quiz annotation: the answers arrive on the player, which shows the decision.</figcaption></figure>
               </div>
               <div class="col-md-4">
                 <figure class="shot"><a class="shot" href="images/app/phone-quiz.webp"><img src="images/app/phone-quiz.webp" width="390" height="780" alt="A phone showing a question with three answers and a countdown" loading="lazy"></a><figcaption>The question on a phone.</figcaption></figure>
               </div>
             </div>
-            <p>A quiz can also be an <b>annotation</b>. It is then asked where annotations are shown: in an <b>Annotations</b> view beside the video, and on every <a href="tutorials-companion.html">paired phone</a>. That turns a quiz into a question for a whole room:</p>
+            <p>With <a href="tutorials-companion.html">paired phones</a>, a quiz becomes a question for a whole room. It works for both kinds of quiz:</p>
             <ul>
-              <li>When playback reaches the quiz, the video pauses, every phone shows the question, and the player shows the answers as they come in: a bar per answer, how many have answered, the time left.</li>
+              <li>A <b>quiz overlay</b> is asked on every paired phone as soon as at least one is connected. The overlay on the video then shows the votes as they come in, as a fill and a count in each answer. Without phones nothing changes: the person at the player answers on the video.</li>
+              <li>A quiz can also be an <b>annotation</b>. It is then asked where annotations are shown: in an <b>Annotations</b> view beside the video, and on the phones; the player shows the votes in a panel over the video.</li>
+              <li>When playback reaches the quiz, the video pauses, every phone shows the question, and the player shows the answers as they come in: how many chose each answer, how many have answered, the time left.</li>
               <li>The quiz is decided when everyone has answered or when the <b>Time to answer</b> is up (0 means: wait until everyone has answered). The answer with the most votes decides what happens, by its own <b>Then:</b>.</li>
               <li>One answer is marked to <b>decide on a tie, or when nobody answers</b>.</li>
-              <li>Without phones, the person at the player answers alone, in the view. A quiz annotation without <b>Pause</b> is a vote while the video plays, decided when the quiz ends.</li>
+              <li>Without phones, the person at the player answers alone. A quiz annotation without <b>Pause</b> is a vote while the video plays, decided when the quiz ends.</li>
             </ul>
-            <p class="mb-0">Try it with <a href="https://openhypervideo.github.io/FrameTrail-Examples/dna-quiz/" target="_blank">DNA Quiz</a>.</p>
+            <div class="row">
+              <div class="col-md-8">
+                <figure class="shot"><a class="shot" href="images/app/quiz-vote-overlay.webp"><img src="images/app/quiz-vote-overlay.webp" width="1600" height="900" alt="A quiz overlay after a vote from a paired phone: each answer shows its count, the decided answer is marked, with the text for the result and a button Continue now" loading="lazy"></a><figcaption>A quiz overlay voted on by a phone: the counts are drawn into the answers.</figcaption></figure>
+              </div>
+              <div class="col-md-4">
+                <p>Try it with <a href="https://openhypervideo.github.io/FrameTrail-Examples/dna-quiz/" target="_blank">DNA Quiz</a> (questions as annotations) or <a href="https://openhypervideo.github.io/FrameTrail-Examples/the-room-decides/" target="_blank">The Room Decides</a> (questions as overlays, each vote choosing the next scene).</p>
+              </div>
+            </div>
           </div>
 
           <h3 id="quiz-results">The Quiz Results View</h3>
@@ -219,12 +230,12 @@
               <li><b>On the hypervideo:</b> <a href="tutorials-editing.html#settings">Hypervideo Settings</a> → Advanced Options → <b>Events</b>: <b>onReady</b>, <b>onPlay</b>, <b>onPause</b> and <b>onEnded</b>.</li>
             </ul>
             <p>You don't have to write the code yourself. Each editor has an <b>Insert action …</b> menu with ready-made lines: <b>Pause Video</b>, <b>Play Video</b>, <b>Jump to Time</b>, <b>Jump to Hypervideo</b>, <b>Show Message</b>, <b>Open Layout Area</b> and <b>Close Layout Area</b>. <b>Test Code</b> runs what you have written.</p>
-            <p>The last two are worth knowing: an overlay's <b>onStart</b> can open the right-hand area exactly when the video gets to a certain point, and its <b>onEnd</b> can close it again.</p>
+            <p>The last two are worth knowing: an overlay's <b>onStart</b> can open the right-hand area exactly when the video gets to a certain point, and its <b>onEnd</b> can close it again. Code can also read and set <a href="tutorials-variables.html">viewer variables</a>.</p>
             <div class="codeSample">
               <pre class="code">hypervideo.openLayoutArea('right');</pre>
               <button class="copyBtn btn btn-outline-secondary btn-sm" type="button">copy</button>
             </div>
-            <p class="mb-0">More snippets, and what the code can use, are in <a href="tutorials-advanced.html#event-code">Advanced Use</a>. Looking for the old <b>Code Snippets</b> edit mode? See the <a href="faq.html#faq_codesnippets">FAQ</a>.</p>
+            <p class="mb-0">More snippets, and what the code can use, are in <a href="tutorials-advanced.html#event-code">Advanced Use</a>.</p>
           </div>
 
         </div>
@@ -233,7 +244,7 @@
       <hr>
 
       <div class="row" id="tutorials">
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="installation.html" class="featureContent">
               <div class="featureContentTable">
@@ -242,7 +253,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-gettingstarted.html" class="featureContent">
               <div class="featureContentTable">
@@ -251,7 +262,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-editing.html" class="featureContent">
               <div class="featureContentTable">
@@ -260,7 +271,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-overlays.html" class="featureContent">
               <div class="featureContentTable">
@@ -269,7 +280,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-chapters-transcripts.html" class="featureContent">
               <div class="featureContentTable">
@@ -278,7 +289,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle active">
             <a href="tutorials-quizzes.html" class="featureContent">
               <div class="featureContentTable">
@@ -287,7 +298,16 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
+          <div class="featureCircle">
+            <a href="tutorials-variables.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Variables &amp; Conditions</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-companion.html" class="featureContent">
               <div class="featureContentTable">
@@ -296,7 +316,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-resourcemanager.html" class="featureContent">
               <div class="featureContentTable">
@@ -305,7 +325,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-managing-data.html" class="featureContent">
               <div class="featureContentTable">
@@ -314,7 +334,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-usermanagement.html" class="featureContent">
               <div class="featureContentTable">
@@ -323,7 +343,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-advanced.html" class="featureContent">
               <div class="featureContentTable">
@@ -332,7 +352,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-integration.html" class="featureContent">
               <div class="featureContentTable">

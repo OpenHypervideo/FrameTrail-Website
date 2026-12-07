@@ -54,7 +54,7 @@
           "name": "What are the different ways to run FrameTrail?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "There are four — see the Installation guide for the full comparison table: Server — requires PHP 7.4+. Supports everything: saving, user accounts, working together, uploads, and media conversion and thumbnails (with FFmpeg). Local folder — requires Chrome or Edge. No PHP or server needed. Data is saved directly to a folder on your computer. Project file — the whole project in one HTML file that is saved in place (Chrome or Edge) and plays in any browser. You can even embed FrameTrail itself into the file, to get an offline standalone file without any dependencies. In memory — works in any modern browser. Nothing is saved; your work leaves through Export. In addition, a data folder can be put on any static web host or CDN and played from there."
+            "text": "There are four — see the Installation guide for the full comparison table: Server — requires PHP 7.4+ (with the extensions curl, mbstring and dom). Supports everything: saving, user accounts, working together, uploads, and media conversion and thumbnails (with FFmpeg). Local folder — requires Chrome or Edge. No PHP or server needed. Data is saved directly to a folder on your computer. Project file — the whole project in one HTML file that is saved in place (Chrome or Edge) and plays in any browser. You can even embed FrameTrail itself into the file, to get an offline standalone file without any dependencies. In memory — works in any modern browser. Nothing is saved; your work leaves through Export. In addition, a data folder can be put on any static web host or CDN and played from there."
           }
         },
         {
@@ -166,7 +166,15 @@
           "name": "What happens when I duplicate (\"fork\") a Hypervideo?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Hypervideos are managed by their authors: other users can add their own annotations to them, but cannot change the overlays, chapters, transcripts or layout. With Duplicate Hypervideo (a button on each hypervideo of the overview while editing) you create a copy for yourself that you completely own and are fully able to edit. This used to be called \"forking\", a term that stems from open source software development."
+            "text": "Hypervideos are managed by their authors: other users can add their own annotations to them, but cannot change the overlays, chapters, transcripts or layout. With Duplicate Hypervideo (a button on each hypervideo of the overview while editing) you create a copy for yourself that you completely own and are fully able to edit. The copy takes the annotations of the hypervideo's maker along, not those of other users. This is also known as \"forking\", a term that stems from open source software development."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can one hypervideo show different things to different viewers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. A quiz answer or a click on a hotspot can be remembered as a viewer variable (where someone is, which level they chose), and every overlay, annotation and caption can be given a condition, so that it is there only for viewers with a certain value. The film does not branch: the same timeline plays and shows what fits. No code is needed. See Variables & Conditions."
           }
         },
         {
@@ -190,7 +198,7 @@
           "name": "Can I export a Hypervideo / entire project?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes — Export (in the sidebar while editing) takes one hypervideo or the whole project and writes it into a local folder with its media files, or downloads it as an HTML file that plays in any browser, as JSON data, or as a ZIP archive. Import reads all of these into another FrameTrail. To move a whole server, you can also simply copy the _data folder. See the Managing Data tutorial for a complete walkthrough."
+            "text": "Yes — Export (in the sidebar while editing) takes one hypervideo or the whole project and writes it into a local folder with its media files, or downloads it as an HTML file that plays in any browser, as JSON data, or as a ZIP archive. Import reads all of these into another FrameTrail, and can also fetch a hypervideo from the web address of another FrameTrail. To move a whole server, you can also simply copy the _data folder. See the Managing Data tutorial for a complete walkthrough."
           }
         },
         {
@@ -199,14 +207,6 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "YouTube does not allow its player inside pages that are opened from the disk (addresses starting with file://). Put the HTML file on a web server, where it plays, or base the hypervideo on a video file. FrameTrail tells you about this when you choose a YouTube video as the source and when you export."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What happened to Code Snippets and to the custom CSS of a hypervideo?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The Code Snippets edit mode was removed in version 1.4.4. Most of what it was used for needs no code any more: hotspots and quiz answers have actions (open a link, jump to a time or to another hypervideo), and overlays have a Pause switch. Where code is needed, it goes into the events of an overlay (Actions: onReady, onClick, onStart, onEnd) or of the hypervideo (Hypervideo Settings → Advanced Options → Events). Snippets that are stored in your hypervideos still run. The same goes for a hypervideo's own CSS: it is still applied, but new CSS goes into Administration → Global CSS. See Quizzes & Interaction and Advanced Use."
           }
         },
         {
@@ -222,7 +222,7 @@
           "name": "Which other services does FrameTrail contact?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "FrameTrail itself runs on your server or your computer and sends no data to us or to anyone else. A viewer's browser contacts other services only for what a hypervideo shows or an editor uses: Embedded content: a YouTube or Vimeo video, a web page, a post or any other resource from the web is loaded from where it lives. Maps: the map pictures of locations come from OpenStreetMap, OpenStreetMap France or OpenTopoMap, depending on the map style; the place search in the editor asks OpenStreetMap's Nominatim service. Wikipedia: the preview of a Wikipedia article is fetched from Wikipedia. Image search in the editor asks Openverse. Exported HTML files load FrameTrail from the jsDelivr CDN, unless you embed FrameTrail into the file. Paired phones use the pairing service the admin has set up. Adding a resource by its address: a FrameTrail server looks at that address to get the title and a preview picture. A hypervideo made only of your own uploaded files, texts, hotspots and quizzes contacts nobody."
+            "text": "FrameTrail itself runs on your server or your computer and sends no data to us or to anyone else. A viewer's browser contacts other services only for what a hypervideo shows or an editor uses: Embedded content: a YouTube or Vimeo video, a web page, a post or any other resource from the web is loaded from where it lives. Maps: the map pictures of locations come from OpenStreetMap, OpenStreetMap France or OpenTopoMap, depending on the map style; the place search in the editor asks OpenStreetMap's Nominatim service. Wikipedia: the preview of a Wikipedia article is fetched from Wikipedia. Image search in the editor asks Openverse. Exported HTML files load FrameTrail from the jsDelivr CDN, unless you embed FrameTrail into the file. Paired phones use the pairing service the admin has set up. Adding a resource by its address: a FrameTrail server looks at that address once to get the title, a preview picture and the site's icon, and keeps them; viewers do not contact the site for these. For posts on Bluesky, Flickr, Reddit and SlideShare it asks the platform for the same. Importing from a web address reads that address, and \"Copy media files\" fetches the files the import names. A hypervideo made only of your own uploaded files, texts, hotspots and quizzes contacts nobody."
           }
         },
         {
@@ -260,6 +260,7 @@
                     <li><a class="dropdown-item" href="tutorials-overlays.html">Overlays &amp; Animation</a></li>
                     <li><a class="dropdown-item" href="tutorials-chapters-transcripts.html">Chapters &amp; Transcripts</a></li>
                     <li><a class="dropdown-item" href="tutorials-quizzes.html">Quizzes &amp; Interaction</a></li>
+                    <li><a class="dropdown-item" href="tutorials-variables.html">Variables &amp; Conditions</a></li>
                     <li><a class="dropdown-item" href="tutorials-companion.html">Companion Screen</a></li>
                     <li><hr class="dropdown-divider"></li>
                     <li><a class="dropdown-item" href="tutorials-resourcemanager.html">Managing Resources</a></li>
@@ -331,7 +332,7 @@
               <h5 class="card-title">What are the different ways to run FrameTrail?</h5>
               There are four — see the <a href="installation.html">Installation guide</a> for the full comparison table:
               <ul style="margin-top: 8px; margin-bottom: 0;">
-                <li><b>Server</b> — requires PHP 7.4+. Supports everything: saving, user accounts, working together, uploads, and media conversion and thumbnails (with FFmpeg).</li>
+                <li><b>Server</b> — requires PHP 7.4+ (with the extensions curl, mbstring and dom). Supports everything: saving, user accounts, working together, uploads, and media conversion and thumbnails (with FFmpeg).</li>
                 <li><b>Local folder</b> — requires Chrome or Edge. No PHP or server needed. Data is saved directly to a folder on your computer.</li>
                 <li><b>Project file</b> — the whole project in one HTML file that is saved in place (Chrome or Edge) and plays in any browser. You can even embed FrameTrail itself into the file, to get an offline standalone file without any dependencies.</li>
                 <li><b>In memory</b> — works in any modern browser. Nothing is saved; your work leaves through Export.</li>
@@ -447,7 +448,14 @@
           <div class="card mb-3" id="faq210">
             <div class="card-body">
               <h5 class="card-title">What happens when I duplicate ("fork") a Hypervideo?</h5>
-              Hypervideos are managed by their authors: other users can add their own annotations to them, but cannot change the overlays, chapters, transcripts or layout. With <b>Duplicate Hypervideo</b> (a button on each hypervideo of the overview while editing) you create a copy for yourself that you completely own and are fully able to edit. This used to be called "forking", a term that <a href="https://en.wikipedia.org/wiki/Fork_%28software_development%29" target="_blank">stems from open source software development</a>.
+              Hypervideos are managed by their authors: other users can add their own annotations to them, but cannot change the overlays, chapters, transcripts or layout. With <b>Duplicate Hypervideo</b> (a button on each hypervideo of the overview while editing) you create a copy for yourself that you completely own and are fully able to edit. The copy takes the annotations of the hypervideo's maker along, not those of other users. This is also known as "forking", a term that <a href="https://en.wikipedia.org/wiki/Fork_%28software_development%29" target="_blank">stems from open source software development</a>.
+            </div>
+          </div>
+
+          <div class="card mb-3" id="faq_variables">
+            <div class="card-body">
+              <h5 class="card-title">Can one hypervideo show different things to different viewers?</h5>
+              Yes. A quiz answer or a click on a hotspot can be remembered as a viewer variable (where someone is, which level they chose), and every overlay, annotation and caption can be given a condition, so that it is there only for viewers with a certain value. The film does not branch: the same timeline plays and shows what fits. No code is needed. See <a href="tutorials-variables.html">Variables &amp; Conditions</a>.
             </div>
           </div>
 
@@ -468,7 +476,7 @@
           <div class="card mb-3" id="faq29">
             <div class="card-body">
               <h5 class="card-title">Can I export a Hypervideo / entire project?</h5>
-              Yes — <b>Export</b> (in the sidebar while editing) takes one hypervideo or the whole project and writes it into a local folder with its media files, or downloads it as an HTML file that plays in any browser, as JSON data, or as a ZIP archive. <b>Import</b> reads all of these into another FrameTrail. To move a whole server, you can also simply copy the <code>_data</code> folder. See the <a href="tutorials-managing-data.html">Managing Data</a> tutorial for a complete walkthrough.
+              Yes — <b>Export</b> (in the sidebar while editing) takes one hypervideo or the whole project and writes it into a local folder with its media files, or downloads it as an HTML file that plays in any browser, as JSON data, or as a ZIP archive. <b>Import</b> reads all of these into another FrameTrail, and can also fetch a hypervideo from the web address of another FrameTrail. To move a whole server, you can also simply copy the <code>_data</code> folder. See the <a href="tutorials-managing-data.html">Managing Data</a> tutorial for a complete walkthrough.
             </div>
           </div>
 
@@ -476,13 +484,6 @@
             <div class="card-body">
               <h5 class="card-title">Why does the YouTube video not play in my exported HTML file?</h5>
               YouTube does not allow its player inside pages that are opened from the disk (addresses starting with <code>file://</code>). Put the HTML file on a web server, where it plays, or base the hypervideo on a video file. FrameTrail tells you about this when you choose a YouTube video as the source and when you export.
-            </div>
-          </div>
-
-          <div class="card mb-3" id="faq_codesnippets">
-            <div class="card-body">
-              <h5 class="card-title">What happened to Code Snippets and to the custom CSS of a hypervideo?</h5>
-              The <b>Code Snippets</b> edit mode was removed in version 1.4.4. Most of what it was used for needs no code any more: hotspots and quiz answers have actions (open a link, jump to a time or to another hypervideo), and overlays have a Pause switch. Where code is needed, it goes into the events of an overlay (<b>Actions</b>: onReady, onClick, onStart, onEnd) or of the hypervideo (Hypervideo Settings → Advanced Options → <b>Events</b>). Snippets that are stored in your hypervideos still run. The same goes for a hypervideo's own CSS: it is still applied, but new CSS goes into Administration → <b>Global CSS</b>. See <a href="tutorials-quizzes.html#event-code">Quizzes &amp; Interaction</a> and <a href="tutorials-advanced.html">Advanced Use</a>.
             </div>
           </div>
 
@@ -515,7 +516,8 @@
                 <li><b>Image search</b> in the editor asks Openverse.</li>
                 <li><b>Exported HTML files</b> load FrameTrail from the jsDelivr CDN, unless you embed FrameTrail into the file.</li>
                 <li><b>Paired phones</b> use the pairing service the admin has set up.</li>
-                <li><b>Adding a resource by its address:</b> a FrameTrail server looks at that address to get the title and a preview picture.</li>
+                <li><b>Adding a resource by its address:</b> a FrameTrail server looks at that address once to get the title, a preview picture and the site's icon, and keeps them; viewers do not contact the site for these. For posts on Bluesky, Flickr, Reddit and SlideShare it asks the platform for the same.</li>
+                <li><b>Importing from a web address</b> reads that address, and "Copy media files" fetches the files the import names.</li>
               </ul>
               A hypervideo made only of your own uploaded files, texts, hotspots and quizzes contacts nobody.
             </div>

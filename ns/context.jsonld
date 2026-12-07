@@ -4,6 +4,8 @@
     "frametrail": "http://frametrail.org/ns/",
 
     "frametrail:attributes": { "@type": "@json" },
+    "frametrail:bindings":   { "@type": "@json" },
+    "frametrail:condition":  { "@type": "@json" },
     "frametrail:events":     { "@type": "@json" },
     "frametrail:keyframes":  { "@type": "@json" },
     "frametrail:tags":       { "@container": "@set" },

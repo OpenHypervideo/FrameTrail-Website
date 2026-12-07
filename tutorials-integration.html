@@ -54,6 +54,7 @@
                     <li><a class="dropdown-item" href="tutorials-overlays.html">Overlays &amp; Animation</a></li>
                     <li><a class="dropdown-item" href="tutorials-chapters-transcripts.html">Chapters &amp; Transcripts</a></li>
                     <li><a class="dropdown-item" href="tutorials-quizzes.html">Quizzes &amp; Interaction</a></li>
+                    <li><a class="dropdown-item" href="tutorials-variables.html">Variables &amp; Conditions</a></li>
                     <li><a class="dropdown-item" href="tutorials-companion.html">Companion Screen</a></li>
                     <li><hr class="dropdown-divider"></li>
                     <li><a class="dropdown-item" href="tutorials-resourcemanager.html">Managing Resources</a></li>
@@ -197,7 +198,7 @@
 
           <h3 id="extensions">Extensions</h3>
           <div class="card card-body">
-            <p>An extension is code that plugs into FrameTrail from outside. Nothing in FrameTrail's own files changes, so updates stay simple. In the browser, an extension can take these places:</p>
+            <p>An extension is code that plugs into FrameTrail from outside. Nothing in FrameTrail's own files changes. In the browser, an extension can take these places:</p>
             <div class="table-responsive">
               <table class="table table-sm">
                 <thead><tr><th>Slot</th><th>What it adds</th></tr></thead>
@@ -242,11 +243,11 @@
               </div>
             </div>
             <ul>
-              <li>Inside, an extension has what FrameTrail's own modules have, including the <a href="tutorials-advanced.html#edit-api">Edit API</a> to read and change the open hypervideo.</li>
-              <li>An extension can bring a <b>server part</b>: a folder <code>_server/extensions/&lt;name&gt;/</code> that adds actions and routes to the PHP backend. Its secrets go into <code>_data/.auth/&lt;name&gt;.php</code>; the <code>settings</code> above are public.</li>
+              <li>Inside, an extension has what FrameTrail's own modules have, including the <a href="tutorials-advanced.html#edit-api">Edit API</a> to read and change the open hypervideo. It can set <a href="tutorials-advanced.html#variables">viewer variables</a>, which is how values from outside reach a film, and tell the viewer something in FrameTrail's own notices (<code>InterfaceModal.showNotice()</code>).</li>
+              <li>An extension can bring a <b>server part</b>: a folder <code>_server/extensions/&lt;name&gt;/</code> that adds actions and routes to the PHP backend. Its secrets go into <code>_data/.auth/&lt;name&gt;.php</code>; the <code>settings</code> above are public. Like FrameTrail's own, its actions answer POST requests only, and requests that come from another site are refused.</li>
               <li>An extension that fails to load is skipped with a note in the browser console; the player works without it.</li>
             </ul>
-            <p class="mb-0">A complete example is <a href="https://github.com/OpenHypervideo/FrameTrail/tree/main/examples/extension-hello" target="_blank">examples/extension-hello</a>. Some of the <a href="examples.html">examples</a> use extensions of their own, for instance to ask "How much time do you have?" before a film and play a shorter or longer version of it.</p>
+            <p class="mb-0">A complete example is <a href="https://github.com/OpenHypervideo/FrameTrail/tree/main/examples/extension-hello" target="_blank">examples/extension-hello</a>. Some of the <a href="examples.html">examples</a> use extensions of their own: one shows the infrared and X-ray pictures of a painting in a lens under the pointer, another asks a weather service for the viewer's place and feeds the answer into the film.</p>
           </div>
 
           <h3 id="data">Data Formats: JSON Schemas and the Namespace</h3>
@@ -255,6 +256,8 @@
             <ul class="mb-0">
               <li><b>JSON Schemas</b> for every file of the <code>_data/</code> folder, for each type of overlay and annotation, and for the bundles that Export writes, are published at <a href="schemas/1/">frametrail.org/schemas/1/</a>.</li>
               <li>Overlays and annotations are <b>W3C Web Annotations</b>. The terms FrameTrail adds to that model (<code>frametrail:type</code>, <code>frametrail:attributes</code>, …) are defined at <a href="ns/">frametrail.org/ns/</a>, with a JSON-LD context.</li>
+              <li><b>Viewer variables, conditions and groups of tags</b> are part of the same documented data: variables are declared in the index of the hypervideos, a condition is a property of an item.</li>
+              <li><b>Make your own pages importable.</b> FrameTrail's Import also reads from a web address. A page that links its data with <code>&lt;link rel="alternate" type="application/json" href="…"&gt;</code> (a bundle, a page in the portable format, or an IIIF manifest) can be imported by pasting the page's address.</li>
               <li>The <b>portable HTML file</b> carries its data in a block that can be read without running the page (<a href="https://github.com/OpenHypervideo/FrameTrail/blob/main/docs/HTML-FORMAT.md" target="_blank">docs/HTML-FORMAT.md</a>).</li>
               <li>How the files fit together, and every type with its attributes: <a href="https://github.com/OpenHypervideo/FrameTrail/blob/main/docs/DATA-MODEL.md" target="_blank">docs/DATA-MODEL.md</a> and <a href="https://github.com/OpenHypervideo/FrameTrail/blob/main/docs/TYPES.md" target="_blank">docs/TYPES.md</a>.</li>
               <li>For what happens in the player, a page listens to its <a href="tutorials-advanced.html#events">events</a>: FrameTrail reports, your platform collects.</li>
@@ -267,7 +270,7 @@
       <hr>
 
       <div class="row" id="tutorials">
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="installation.html" class="featureContent">
               <div class="featureContentTable">
@@ -276,7 +279,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-gettingstarted.html" class="featureContent">
               <div class="featureContentTable">
@@ -285,7 +288,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-editing.html" class="featureContent">
               <div class="featureContentTable">
@@ -294,7 +297,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-overlays.html" class="featureContent">
               <div class="featureContentTable">
@@ -303,7 +306,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-chapters-transcripts.html" class="featureContent">
               <div class="featureContentTable">
@@ -312,7 +315,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-quizzes.html" class="featureContent">
               <div class="featureContentTable">
@@ -321,7 +324,16 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
+          <div class="featureCircle">
+            <a href="tutorials-variables.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Variables &amp; Conditions</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-companion.html" class="featureContent">
               <div class="featureContentTable">
@@ -330,7 +342,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-resourcemanager.html" class="featureContent">
               <div class="featureContentTable">
@@ -339,7 +351,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-managing-data.html" class="featureContent">
               <div class="featureContentTable">
@@ -348,7 +360,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-usermanagement.html" class="featureContent">
               <div class="featureContentTable">
@@ -357,7 +369,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle">
             <a href="tutorials-advanced.html" class="featureContent">
               <div class="featureContentTable">
@@ -366,7 +378,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md-2">
+        <div class="col-4 tutorialCircle">
           <div class="featureCircle active">
             <a href="tutorials-integration.html" class="featureContent">
               <div class="featureContentTable">
