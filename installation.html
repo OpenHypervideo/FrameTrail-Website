@@ -6,19 +6,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="css/bootstrap.css" media="screen">
     <link rel="stylesheet" href="css/style.css" media="screen">
-    <meta name="description" content="Step-by-step installation guide for FrameTrail. Set up FrameTrail on a web server or run it locally — covering deployment modes, server setup, Docker, PHP, updates, and data backup.">
-    <meta name="keywords" content="FrameTrail installation, install hypervideo software, server setup, Docker, PHP, local setup, FrameTrail deployment">
+    <meta name="description" content="Installation guide for FrameTrail: the four ways to run it (server, local folder, project file, in memory), server setup with the setup wizard, Docker, npm and CDN, notes for production servers, updates and backup.">
+    <meta name="keywords" content="FrameTrail installation, install hypervideo software, server setup, Docker, PHP, nginx, Apache, local setup, npm, CDN, FrameTrail deployment">
     <link rel="canonical" href="https://frametrail.org/installation.html" />
     <meta property="og:title" content="FrameTrail - Installation Guide" />
     <meta property="og:url" content="https://frametrail.org/installation.html" />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://frametrail.org/images/frametrail-screenshot.png" />
-    <meta property="og:description" content="Step-by-step installation guide for FrameTrail. Set up FrameTrail on a web server or run it locally — covering deployment modes, server setup, updates, and data backup." />
+    <meta property="og:image" content="https://frametrail.org/images/app/og.png" />
+    <meta property="og:description" content="Installation guide for FrameTrail: the four ways to run it (server, local folder, project file, in memory), server setup with the setup wizard, Docker, npm and CDN, notes for production servers, updates and backup." />
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@FrameTrail">
     <meta name="twitter:title" content="FrameTrail - Installation Guide">
-    <meta name="twitter:description" content="Step-by-step installation guide for FrameTrail. Set up FrameTrail on a web server or run it locally — covering deployment modes, server setup, updates, and data backup.">
-    <meta name="twitter:image" content="https://frametrail.org/images/frametrail-screenshot.png">
+    <meta name="twitter:description" content="Installation guide for FrameTrail: the four ways to run it (server, local folder, project file, in memory), server setup with the setup wizard, Docker, npm and CDN, notes for production servers, updates and backup.">
+    <meta name="twitter:image" content="https://frametrail.org/images/app/og.png">
     <link rel="icon" type="image/png" href="favicon.png" />
     <script type="application/ld+json">
     {
@@ -51,11 +51,21 @@
                     <li><a class="dropdown-item" href="tutorials-gettingstarted.html">Getting Started</a></li>
                     <li><hr class="dropdown-divider"></li>
                     <li><a class="dropdown-item" href="tutorials-editing.html">Editing Hypervideos</a></li>
+                    <li><a class="dropdown-item" href="tutorials-overlays.html">Overlays &amp; Animation</a></li>
+                    <li><a class="dropdown-item" href="tutorials-chapters-transcripts.html">Chapters &amp; Transcripts</a></li>
+                    <li><a class="dropdown-item" href="tutorials-quizzes.html">Quizzes &amp; Interaction</a></li>
+                    <li><a class="dropdown-item" href="tutorials-companion.html">Companion Screen</a></li>
+                    <li><hr class="dropdown-divider"></li>
                     <li><a class="dropdown-item" href="tutorials-resourcemanager.html">Managing Resources</a></li>
                     <li><a class="dropdown-item" href="tutorials-managing-data.html">Managing Data</a></li>
-                    <li><a class="dropdown-item" href="tutorials-usermanagement.html">User Management</a></li>
+                    <li><a class="dropdown-item" href="tutorials-usermanagement.html">Users &amp; Administration</a></li>
+                    <li><hr class="dropdown-divider"></li>
                     <li><a class="dropdown-item" href="tutorials-advanced.html">Advanced Use</a></li>
+                    <li><a class="dropdown-item" href="tutorials-integration.html">Integration</a></li>
                   </ul>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="examples.html">Examples</a>
                 </li>
                 <li class="nav-item">
                   <a class="nav-link" href="faq.html">FAQ</a>
@@ -76,17 +86,18 @@
 
       <div class="row">
         <div class="col-md-9">
-          <h3>Deployment Modes</h3>
-          <p>FrameTrail supports three different deployment modes — choose the one that fits your use case:</p>
-          
+          <h3 id="ways-to-run">Four Ways to Run FrameTrail</h3>
+          <p>FrameTrail is the same application everywhere; what differs is where your data is kept. Choose what fits your use case:</p>
+
           <div class="table-responsive">
             <table class="table table-bordered table-sm">
               <thead class="table-dark">
                 <tr>
                   <th></th>
-                  <th>Server mode</th>
-                  <th>Local folder mode</th>
-                  <th>In-memory mode</th>
+                  <th>Server</th>
+                  <th>Local folder</th>
+                  <th>Project file</th>
+                  <th>In memory</th>
                 </tr>
               </thead>
               <tbody>
@@ -94,10 +105,12 @@
                   <td><b>Requirements</b></td>
                   <td>PHP 7.4+</td>
                   <td>Chrome or Edge</td>
+                  <td>Chrome or Edge to save; plays in any browser</td>
                   <td>Any modern browser</td>
                 </tr>
                 <tr>
-                  <td><b>Edit hypervideos</b> <br>(overlays, annotations, code snippets, layout, theme)</td>
+                  <td><b>Edit hypervideos</b> <br>(overlays, annotations, chapters, transcripts, layout)</td>
+                  <td>✅</td>
                   <td>✅</td>
                   <td>✅</td>
                   <td>✅</td>
@@ -106,10 +119,12 @@
                   <td><b>Persistent saves</b></td>
                   <td>✅</td>
                   <td>✅</td>
-                  <td>&#8212; (export via Save As)</td>
+                  <td>✅ (into the file)</td>
+                  <td>&#8212; (Export)</td>
                 </tr>
                 <tr>
                   <td><b>Manage hypervideos</b> <br>(add / delete)</td>
+                  <td>✅</td>
                   <td>✅</td>
                   <td>✅</td>
                   <td>&#8212;</td>
@@ -118,12 +133,14 @@
                   <td><b>Manage resources</b> <br>(add / delete)</td>
                   <td>✅</td>
                   <td>✅</td>
+                  <td>✅ (by address or file name, no uploads)</td>
                   <td>&#8212;</td>
                 </tr>
                 <tr>
-                  <td><b>Thumbnail generation</b></td>
+                  <td><b>Uploads with thumbnail generation</b></td>
                   <td>✅ (server-side)</td>
                   <td>✅ (client-side)</td>
+                  <td>&#8212;</td>
                   <td>&#8212;</td>
                 </tr>
                 <tr>
@@ -131,10 +148,12 @@
                   <td>✅</td>
                   <td>&#8212;</td>
                   <td>&#8212;</td>
+                  <td>&#8212;</td>
                 </tr>
                 <tr>
                   <td><b>Media transcoding</b></td>
-                  <td>✅</td>
+                  <td>✅ (with FFmpeg)</td>
+                  <td>&#8212;</td>
                   <td>&#8212;</td>
                   <td>&#8212;</td>
                 </tr>
@@ -143,51 +162,157 @@
                   <td>✅</td>
                   <td>&#8212;</td>
                   <td>&#8212;</td>
+                  <td>&#8212;</td>
                 </tr>
               </tbody>
             </table>
           </div>
+          <p>Besides these four, a <code>_data</code> folder can be put on any <b>static web host or CDN</b> and played from there: viewers read it, and whoever edits does so in memory. See <a href="tutorials-managing-data.html#storage-modes">Managing Data</a> for what each mode means for your data.</p>
 
-          <h3>Server Setup</h3>
+          <h3 id="server">Server Setup</h3>
           <div class="card card-body">
             <ol>
               <li><b><a href="https://github.com/OpenHypervideo/FrameTrail/releases/latest" target="_blank">Download the latest release</a></b> and extract it to any directory.</li>
               <li>In that directory, run: <code>php -S localhost:8080</code></li>
               <li>Open <code>http://localhost:8080</code> and follow the <b>Setup Wizard</b>.</li>
             </ol>
-            <p>For production use, Apache (with the included <code>.htaccess</code>) or nginx with PHP-FPM are recommended. No PHP installed? Use <a href="https://www.apachefriends.org/" target="_blank">XAMPP</a> (Windows) or <a href="https://www.mamp.info/" target="_blank">MAMP</a> (Mac/Windows).</p>
-            <p class="mb-0">The Setup Wizard will also let you configure: whether new user accounts require admin approval before login, whether login is required to view hypervideos, and whether regular users can upload files.</p>
+            <p>That is all it takes to try FrameTrail on your own computer. No PHP installed? Use <a href="https://www.apachefriends.org/" target="_blank">XAMPP</a> (Windows) or <a href="https://www.mamp.info/" target="_blank">MAMP</a> (Mac/Windows), or <a href="#docker">Docker</a>. For a public server, use Apache or nginx and read the <a href="#production">notes for production servers</a> below.</p>
+
+            <h4>The Setup Wizard</h4>
+            <p>The wizard has four steps and creates the <code>_data/</code> folder with your first account:</p>
+            <div class="row">
+              <div class="col-sm-6 col-lg-3">
+                <figure class="shot"><a class="shot" href="images/app/setup-1.webp"><img src="images/app/setup-1.webp" width="736" height="566" alt="Setup wizard, step 1, Environment: checks of the PHP version, the data directory, the upload limits and private instances" loading="lazy"></a><figcaption><b>1. Environment</b>: checks the PHP version, the data directory, the upload limits, and whether this server can protect a private instance.</figcaption></figure>
+              </div>
+              <div class="col-sm-6 col-lg-3">
+                <figure class="shot"><a class="shot" href="images/app/setup-2.webp"><img src="images/app/setup-2.webp" width="736" height="612" alt="Setup wizard, step 2, Admin Account: e-mail address, display name and password with a strength meter" loading="lazy"></a><figcaption><b>2. Admin Account</b>: your e-mail address, your name and a password.</figcaption></figure>
+              </div>
+              <div class="col-sm-6 col-lg-3">
+                <figure class="shot"><a class="shot" href="images/app/setup-3.webp"><img src="images/app/setup-3.webp" width="736" height="652" alt="Setup wizard, step 3, Configuration: overview as grid or map, private instance, interface language" loading="lazy"></a><figcaption><b>3. Configuration</b>: the overview as <b>Grid</b> or <b>Map</b>, <b>Private instance</b>, and the <b>Interface Language</b>.</figcaption></figure>
+              </div>
+              <div class="col-sm-6 col-lg-3">
+                <figure class="shot"><a class="shot" href="images/app/setup-4.webp"><img src="images/app/setup-4.webp" width="736" height="782" alt="Setup wizard, step 4, Theme: a grid of color themes to choose from" loading="lazy"></a><figcaption><b>4. Theme</b>: one of 45 color themes.</figcaption></figure>
+              </div>
+            </div>
+            <p class="mb-0">Everything the wizard asks can be changed later in <a href="tutorials-usermanagement.html#administration">Administration</a>, which is also where you decide whether new accounts need your approval and whether uploads are allowed.</p>
           </div>
 
-          <h3>Local Folder Setup</h3>
+          <h3 id="docker">Docker</h3>
+          <div class="card card-body">
+            <p>No PHP install needed. The image is built from source, so clone the repository instead of downloading the release:</p>
+            <div class="codeSample">
+              <pre class="code">git clone https://github.com/OpenHypervideo/FrameTrail.git
+cd FrameTrail
+docker compose up -d</pre>
+              <button class="copyBtn btn btn-outline-secondary btn-sm" type="button">copy</button>
+            </div>
+            <p>Open <code>http://localhost:8080</code> and follow the Setup Wizard. Your data lives in the named volume <code>frametrail_data</code> and survives restarts and upgrades of the container.</p>
+            <p class="mb-0">FFmpeg (for converting uploaded videos and making thumbnails and scrub previews) is left out by default, which keeps the image about 400 MB smaller. To include it, build with <code>docker compose build --build-arg WITH_FFMPEG=true</code>, or uncomment the <code>args:</code> block in <code>compose.yaml</code>.</p>
+          </div>
+
+          <h3 id="local-folder">Local Folder Setup</h3>
           <div class="card card-body">
             <ol>
               <li><b><a href="https://github.com/OpenHypervideo/FrameTrail/releases/latest" target="_blank">Download the latest release</a></b> and extract it anywhere on your computer.</li>
               <li>Open <code>index.html</code> in <b>Chrome or Edge</b>.</li>
-              <li>When prompted, select or create a <code>_data</code> folder on your computer.</li>
+              <li>In the dialog <b>Open a Project</b>, click <b>Select Folder</b> and choose a <code>_data</code> folder, or an empty folder for a new project.</li>
             </ol>
+            <p class="mb-0">All changes are saved directly to that folder. If another program changes the folder while you work (a script, a text editor, a second tab), FrameTrail notices and does not save over those changes.</p>
+          </div>
+
+          <h3 id="project-file">Project File Setup</h3>
+          <div class="card card-body">
+            <ol>
+              <li>Open <code>index.html</code> in <b>Chrome or Edge</b>, as for a local folder.</li>
+              <li>In the dialog, choose <b>New Project File</b> (or <b>Open Project File</b> for one you have).</li>
+              <li>Decide whether to embed FrameTrail into the file, and where to save it.</li>
+            </ol>
+            <p>The whole project is now <b>one HTML file</b>: every save writes it, and the file plays wherever it is opened. With FrameTrail embedded, it is an <b>offline, standalone file without any dependencies</b>: copy it to a USB stick, send it by e-mail, keep it in an archive.</p>
+            <p class="mb-0">A project file holds no media files. Use videos and images by their web address, or put them into a folder named <code>resources</code> next to the file and add them by name. More in <a href="tutorials-managing-data.html#html-file">Managing Data</a>.</p>
+          </div>
+
+          <h3 id="cdn">On Your Own Page: npm and CDN</h3>
+          <div class="card card-body">
+            <p>To put the player on a page of your own, you don't need to install anything. FrameTrail is published on npm as <code>@frametrail/frametrail</code>, and therefore on the jsDelivr CDN:</p>
+            <div class="codeSample">
+              <pre class="code">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@frametrail/frametrail@1.5.0/frametrail.min.css"&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/@frametrail/frametrail@1.5.0/frametrail.min.js"&gt;&lt;/script&gt;</pre>
+              <button class="copyBtn btn btn-outline-secondary btn-sm" type="button">copy</button>
+            </div>
+            <p class="mb-0">Replace <code>1.5.0</code> with the <a href="https://github.com/OpenHypervideo/FrameTrail/releases" target="_blank">release</a> you want. How to start the player on the page is described in <a href="tutorials-advanced.html#init">Advanced Use</a>.</p>
+          </div>
+
+          <h3 id="production">Notes for Production Servers</h3>
+          <div class="card card-body">
+            <ul>
+              <li><b>Permissions:</b> the web server's user needs to write to the installation directory (to create <code>_data/</code> during setup) and to <code>_data/</code> afterwards:
+                <pre class="code">chown -R www-data:www-data /var/www/html/frametrail/
+chmod -R 775 /var/www/html/frametrail/</pre>
+              </li>
+              <li><b>Apache</b> works as it is: the included <code>.htaccess</code> holds the security rules. It needs <code>mod_rewrite</code>, and <code>AllowOverride</code> must permit the rules; the Setup Wizard tells you when the server ignores or refuses them.</li>
+              <li><b>nginx</b> (with PHP-FPM) ignores <code>.htaccess</code>, so it needs the same rules in its own configuration:
+                <ul>
+                  <li>deny <code>_data/users.json</code> and every path inside <code>_data/</code> with a segment that starts with a dot (<code>.auth</code>, <code>.collab</code>, <code>.extensions</code>);</li>
+                  <li>run PHP only directly in <code>_server/</code>, nowhere else;</li>
+                  <li>send <code>.svg</code> files with the header <code>Content-Security-Policy: sandbox; default-src 'none'; style-src 'unsafe-inline'; img-src data:</code>;</li>
+                  <li>for a <a href="tutorials-usermanagement.html#private">private instance</a>: route everything in <code>_data/</code> through <code>_server/serve.php</code>.</li>
+                </ul>
+              </li>
+              <li><b>HTTPS:</b> use it, in particular for anything with accounts.</li>
+              <li><b>FFmpeg</b> is optional (<a href="faq.html#faq_ffmpeg">FAQ</a>).</li>
+            </ul>
+            <p class="mb-0">What these rules are for: files uploaded by users can never run as code, an uploaded SVG cannot run script on your site, and the private parts of <code>_data/</code> are never served. The details are in <a href="https://github.com/OpenHypervideo/FrameTrail/blob/main/docs/DEPLOYMENT.md" target="_blank">docs/DEPLOYMENT.md</a>. To run FrameTrail inside a learning platform or behind a single sign-on, see <a href="tutorials-integration.html">Integration</a>.</p>
+          </div>
+
+          <h3 id="updates">Updating from an Older Version</h3>
+          <div class="card card-body">
+            <p>To update, download the latest release and replace the files on your server. Do <b>not</b> overwrite the <code>_data/</code> folder: it contains all your accounts, hypervideos and project data. Extensions you have installed are not part of FrameTrail; copy their files back after replacing the code.</p>
+            <p>FrameTrail still reads the data of earlier versions. A few changes since spring 2026 are worth knowing when you update an existing installation:</p>
+            <ul>
+              <li><b>Code Snippets</b> (since v1.4.4): the Code Snippets edit mode is gone. Snippets stored in a hypervideo still run and are still exported and imported, but they can no longer be added or changed in the interface. New code goes into the events of overlays and of the hypervideo (<a href="tutorials-quizzes.html#event-code">Event code</a>).</li>
+              <li><b>Custom CSS per hypervideo</b> (since v1.4.4): still applied, no longer editable. New CSS goes into <b>Global CSS</b>. The color theme, too, now belongs to the instance, not to a hypervideo.</li>
+              <li><b>Hotspot outlines</b> (since v1.4.5): the outline width is now a number of pixels (0 to 40); it used to be a percentage. Outlines of older hotspots may come out thicker or thinner than before.</li>
+              <li><b>Themes</b> (since v1.4.9): the themes Green and Violet were removed. An instance that used one of them shows the Classic colours until you choose another theme.</li>
+              <li><b>Maps</b> (since v1.4.6): the CARTO map styles are gone. Locations that used them are shown as Light, Dark or Soft colours.</li>
+              <li><b>Paired phones</b> (since v1.4.6): the player and the page for phones have to come from the same release.</li>
+              <li><b>Don't go back:</b> an older FrameTrail does not keep everything a newer one has written. If you open current data with v1.4.3 or older and save, the ring layout, for example, is lost.</li>
+            </ul>
+            <p class="mb-0">All releases are listed on <a href="https://github.com/OpenHypervideo/FrameTrail/releases" target="_blank">GitHub</a>.</p>
           </div>
 
           <div class="card card-body">
-            <h4>That's it! You might want to read the <a href="tutorials-gettingstarted.html">Getting Started</a> Tutorial now.</h4>
+            <h4 class="mb-0">That's it! You might want to read the <a href="tutorials-gettingstarted.html">Getting Started</a> Tutorial now.</h4>
           </div>
 
         </div>
 
         <div class="col-md-3">
-          <h3>Updates</h3>
+          <h3>On this page</h3>
+          <div class="card card-body">
+            <ul class="mb-0">
+              <li><a href="#server">Server setup</a></li>
+              <li><a href="#docker">Docker</a></li>
+              <li><a href="#local-folder">Local folder</a></li>
+              <li><a href="#project-file">Project file</a></li>
+              <li><a href="#cdn">npm and CDN</a></li>
+              <li><a href="#production">Production servers</a></li>
+              <li><a href="#updates">Updates</a></li>
+            </ul>
+          </div>
+
+          <h3>Just want to look?</h3>
           <p class="card card-body">
-            To update your FrameTrail instance, download the latest release and copy / replace it on your server. Make sure you do <b>not</b> overwrite the <code>_data/</code> folder — it contains all your accounts, hypervideos, and project data.
+            The <a href="examples.html">examples</a> run in your browser as they are. You can even click <b>Edit</b> there and try the editor; nothing is saved.
           </p>
 
-          <h3>Data & Backup</h3>
+          <h3>Data &amp; Backup</h3>
           <p class="card card-body">
-            All data is stored as JSON files in the <code>_data/</code> directory — there is no database. To back up your project, simply copy the entire <code>_data/</code> folder. To migrate to a new server, copy it across — everything works immediately. See <a href="tutorials-managing-data.html">Managing Data</a> for export and sharing options.
+            All data is stored as JSON files in the <code>_data/</code> directory; there is no database. To back up your project, copy the entire <code>_data/</code> folder. On a server it also holds the accounts and the instance's secrets, so keep backups safe. To move to another server, copy the folder across, or use Export and Import. See <a href="tutorials-managing-data.html">Managing Data</a>.
           </p>
 
           <h3>Need help?</h3>
           <div class="card card-body">
-            <p>Found a bug or have a question? Open an issue on <a href="https://github.com/OpenHypervideo/FrameTrail/issues" target="_blank">GitHub</a>.</p>
+            <p class="mb-0">Found a bug or have a question? Open an issue on <a href="https://github.com/OpenHypervideo/FrameTrail/issues" target="_blank">GitHub</a>, or see the <a href="faq.html">FAQ</a>.</p>
           </div>
         </div>
       </div>
@@ -195,7 +320,7 @@
       <hr>
 
       <div class="row" id="tutorials">
-        <div class="col-4 col-md">
+        <div class="col-4 col-md-2">
           <div class="featureCircle active">
             <a href="installation.html" class="featureContent">
               <div class="featureContentTable">
@@ -204,7 +329,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md">
+        <div class="col-4 col-md-2">
           <div class="featureCircle">
             <a href="tutorials-gettingstarted.html" class="featureContent">
               <div class="featureContentTable">
@@ -213,7 +338,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md">
+        <div class="col-4 col-md-2">
           <div class="featureCircle">
             <a href="tutorials-editing.html" class="featureContent">
               <div class="featureContentTable">
@@ -222,7 +347,43 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md">
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-overlays.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Overlays &amp; Animation</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-chapters-transcripts.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Chapters &amp; Transcripts</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-quizzes.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Quizzes &amp; Interaction</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-companion.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Companion Screen</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
           <div class="featureCircle">
             <a href="tutorials-resourcemanager.html" class="featureContent">
               <div class="featureContentTable">
@@ -231,7 +392,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md">
+        <div class="col-4 col-md-2">
           <div class="featureCircle">
             <a href="tutorials-managing-data.html" class="featureContent">
               <div class="featureContentTable">
@@ -240,20 +401,29 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md">
+        <div class="col-4 col-md-2">
           <div class="featureCircle">
             <a href="tutorials-usermanagement.html" class="featureContent">
               <div class="featureContentTable">
-                <div class="featureContentCell">User Management</div>
+                <div class="featureContentCell">Users &amp; Administration</div>
               </div>
             </a>
           </div>
         </div>
-        <div class="col-4 col-md">
+        <div class="col-4 col-md-2">
           <div class="featureCircle">
             <a href="tutorials-advanced.html" class="featureContent">
               <div class="featureContentTable">
                 <div class="featureContentCell">Advanced Use</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-integration.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Integration</div>
               </div>
             </a>
           </div>

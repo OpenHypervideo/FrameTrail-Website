@@ -6,19 +6,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="css/bootstrap.css" media="screen">
     <link rel="stylesheet" href="css/style.css" media="screen">
-    <meta name="description" content="Advanced FrameTrail techniques: extend your hypervideos with JavaScript and CSS code snippets, and customise the player using initialization options.">
-    <meta name="keywords" content="FrameTrail advanced tutorial, JavaScript code snippets, CSS customization, player initialization, hypervideo customization">
+    <meta name="description" content="Advanced FrameTrail techniques: event code and global CSS with ready-to-copy snippets, embedding the player on your own page with its initialization options, and the Events, Export and Edit APIs.">
+    <meta name="keywords" content="FrameTrail advanced tutorial, JavaScript events, CSS customization, player initialization, embed interactive video, FrameTrail API, hypervideo customization">
     <link rel="canonical" href="https://frametrail.org/tutorials-advanced.html" />
     <meta property="og:title" content="FrameTrail - Advanced Use Tutorial" />
     <meta property="og:url" content="https://frametrail.org/tutorials-advanced.html" />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://frametrail.org/images/frametrail-screenshot.png" />
-    <meta property="og:description" content="Advanced FrameTrail techniques: extend your hypervideos with JavaScript and CSS code snippets, and customise the player using initialization options." />
+    <meta property="og:image" content="https://frametrail.org/images/app/og.png" />
+    <meta property="og:description" content="Advanced FrameTrail techniques: event code and global CSS with ready-to-copy snippets, embedding the player on your own page with its initialization options, and the Events, Export and Edit APIs." />
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@FrameTrail">
     <meta name="twitter:title" content="FrameTrail - Advanced Use Tutorial">
-    <meta name="twitter:description" content="Advanced FrameTrail techniques: extend your hypervideos with JavaScript and CSS code snippets, and customise the player using initialization options.">
-    <meta name="twitter:image" content="https://frametrail.org/images/frametrail-screenshot.png">
+    <meta name="twitter:description" content="Advanced FrameTrail techniques: event code and global CSS with ready-to-copy snippets, embedding the player on your own page with its initialization options, and the Events, Export and Edit APIs.">
+    <meta name="twitter:image" content="https://frametrail.org/images/app/og.png">
     <link rel="icon" type="image/png" href="favicon.png" />
     <script type="application/ld+json">
     {
@@ -51,11 +51,21 @@
                     <li><a class="dropdown-item" href="tutorials-gettingstarted.html">Getting Started</a></li>
                     <li><hr class="dropdown-divider"></li>
                     <li><a class="dropdown-item" href="tutorials-editing.html">Editing Hypervideos</a></li>
+                    <li><a class="dropdown-item" href="tutorials-overlays.html">Overlays &amp; Animation</a></li>
+                    <li><a class="dropdown-item" href="tutorials-chapters-transcripts.html">Chapters &amp; Transcripts</a></li>
+                    <li><a class="dropdown-item" href="tutorials-quizzes.html">Quizzes &amp; Interaction</a></li>
+                    <li><a class="dropdown-item" href="tutorials-companion.html">Companion Screen</a></li>
+                    <li><hr class="dropdown-divider"></li>
                     <li><a class="dropdown-item" href="tutorials-resourcemanager.html">Managing Resources</a></li>
                     <li><a class="dropdown-item" href="tutorials-managing-data.html">Managing Data</a></li>
-                    <li><a class="dropdown-item" href="tutorials-usermanagement.html">User Management</a></li>
+                    <li><a class="dropdown-item" href="tutorials-usermanagement.html">Users &amp; Administration</a></li>
+                    <li><hr class="dropdown-divider"></li>
                     <li><a class="dropdown-item active" href="tutorials-advanced.html">Advanced Use</a></li>
+                    <li><a class="dropdown-item" href="tutorials-integration.html">Integration</a></li>
                   </ul>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="examples.html">Examples</a>
                 </li>
                 <li class="nav-item">
                   <a class="nav-link" href="faq.html">FAQ</a>
@@ -75,102 +85,160 @@
       <h2 class="logoHeadline">Tutorials - Advanced Use</h2>
 
       <div class="row">
+        <div class="col-md-9">
+          <div class="card card-body">
+            <p class="mb-0">This page is for people who write code: a line of JavaScript on an overlay, some CSS for the whole instance, or a page of their own that embeds the player and talks to it. If you want interaction without code (clickable hotspots, quizzes, jumps between hypervideos), see <a href="tutorials-quizzes.html">Quizzes &amp; Interaction</a> first; most of what used to need a snippet is a setting now.</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card card-body">
+            <ul class="mb-0">
+              <li><a href="#event-code">Event code</a></li>
+              <li><a href="#css">CSS</a></li>
+              <li><a href="#init">Player initialization</a></li>
+              <li><a href="#options">Options reference</a></li>
+              <li><a href="#events">Events API</a></li>
+              <li><a href="#export-api">Export API</a></li>
+              <li><a href="#edit-api">Edit API</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
         <div class="col-md-6">
 
-          <h3>Javascript Code Snippets</h3>
+          <h3 id="event-code">JavaScript: Event Code</h3>
 
-          <div class="card card-body">Select, copy snippet and paste into the "<b>Actions</b>" fields (<b>onReady</b>, <b>onClick</b>, <b>onStart</b>, etc.)</div>
           <div class="card card-body">
-            <label>(Continue) playing current Hypervideo</label>
-            <div class="input-group">
-              <input class="form-control" type="text" value='FrameTrail.module("HypervideoController").play();' readonly/>
+            <p>JavaScript goes into <b>events</b>. There are three places for it:</p>
+            <ul>
+              <li><b>an overlay</b>: the <b>Actions</b> tabs of its properties, <b>onReady</b>, <b>onClick</b>, <b>onStart</b> and <b>onEnd</b>;</li>
+              <li><b>the hypervideo</b>: Hypervideo Settings → Advanced Options → <b>Events</b>, with <b>onReady</b>, <b>onPlay</b>, <b>onPause</b> and <b>onEnded</b>;</li>
+              <li><b>an Annotations view</b>: Edit Content View → Advanced Options, code that runs when one of its annotations is clicked.</li>
+            </ul>
+            <p class="mb-0">The code can use <code>hypervideo</code> (the playback) and <code>FrameTrail</code> (the player). In an overlay's events, <code>this</code> is the overlay; in a view's click code, it is the annotation. Each editor has an <b>Insert action …</b> menu that writes the most common lines for you, and a <b>Test Code</b> button.</p>
+          </div>
+          <div class="card card-body">
+            <label>(Continue) playing the hypervideo</label>
+            <div class="codeSample">
+              <pre class="code">hypervideo.play();</pre>
               <button class="copyBtn btn btn-outline-secondary btn-sm" type="button">copy</button>
             </div>
-            <hr>
-            <label>Pause current Hypervideo</label>
-            <div class="input-group">
-              <input class="form-control" type="text" value='FrameTrail.module("HypervideoController").pause();' readonly/>
+            <label>Pause the hypervideo</label>
+            <div class="codeSample">
+              <pre class="code">hypervideo.pause();</pre>
               <button class="copyBtn btn btn-outline-secondary btn-sm" type="button">copy</button>
             </div>
-            <hr>
-            <label>Jump to time 20 seconds (timing are always seconds)</label>
-            <div class="input-group">
-              <input class="form-control" type="text" value='FrameTrail.module("HypervideoController").currentTime = 20;' readonly/>
+            <label>Jump to second 20 (times are always seconds)</label>
+            <div class="codeSample">
+              <pre class="code">hypervideo.currentTime = 20;</pre>
               <button class="copyBtn btn btn-outline-secondary btn-sm" type="button">copy</button>
             </div>
-            <hr>
-            <label>Go to different Hypervideo (the ID, so here 3, of the Hypervideo is in the URL)</label>
-            <div class="input-group">
-              <input class="form-control" type="text" value='location = "#hypervideo=3";' readonly/>
+            <label>Go to another hypervideo (its ID, here 3, is in the address of the page)</label>
+            <div class="codeSample">
+              <pre class="code">window.location.hash = 'hypervideo=3';</pre>
               <button class="copyBtn btn btn-outline-secondary btn-sm" type="button">copy</button>
             </div>
-            <hr>
-            <label>Go to different Hypervideo and start at second 20 (the ID, so here 3, of the Hypervideo is in the URL)</label>
-            <div class="input-group">
-              <input class="form-control" type="text" value='location = "#hypervideo=3&t=20";' readonly/>
+            <label>Go to another hypervideo and start at second 20</label>
+            <div class="codeSample">
+              <pre class="code">window.location.hash = 'hypervideo=3&amp;t=20';</pre>
               <button class="copyBtn btn btn-outline-secondary btn-sm" type="button">copy</button>
             </div>
+            <label>Go to the overview</label>
+            <div class="codeSample">
+              <pre class="code">window.location.hash = 'overview';</pre>
+              <button class="copyBtn btn btn-outline-secondary btn-sm" type="button">copy</button>
+            </div>
+            <label>Open, close or toggle a layout area (<code>'top'</code>, <code>'bottom'</code>, <code>'left'</code>, <code>'right'</code>)</label>
+            <div class="codeSample">
+              <pre class="code">hypervideo.openLayoutArea('right');
+hypervideo.closeLayoutArea('right');
+hypervideo.toggleLayoutArea('bottom');</pre>
+              <button class="copyBtn btn btn-outline-secondary btn-sm" type="button">copy</button>
+            </div>
+            <ul class="mb-0">
+              <li>Snippets written for earlier versions keep working: <code>FrameTrail.module("HypervideoController")</code> is the same object as <code>hypervideo</code>.</li>
+              <li>A jump to another hypervideo uses the <a href="tutorials-quizzes.html#branching">transition</a> the instance has set.</li>
+              <li>To let a hypervideo start by itself, use its <b>Autoplay</b> setting, not <code>play()</code> in onReady. To pause at an overlay, use its <b>Pause</b> switch.</li>
+              <li>Opening and closing areas shows in <b>Preview</b> and for viewers, not in the other edit modes.</li>
+            </ul>
           </div>
 
         </div>
 
         <div class="col-md-6">
 
-          <h3>CSS Code Snippets</h3>
+          <h3 id="css">CSS: Global CSS</h3>
 
-          <div class="card card-body">Select, copy snippet and paste into the "<b>Custom CSS</b>" fields</div>
           <div class="card card-body">
-            <label>Animate overlays (optionally filtered by type) on mouseover</label>
-            <div class="input-group">
-              <textarea class="form-control" style="height: 130px;" readonly>
-.overlayElement .resourceDetail[data-type="image"]:hover {
-  cursor: pointer;
-  transform: scale(1.3);
-  transition-duration: 500ms;
-}</textarea>
+            <p class="mb-0">CSS goes into <b>Administration → Global CSS</b>. It applies to the whole instance and is saved as <code>_data/custom.css</code>. Every content view can be given a <b>CSS Class</b> in the Layout Editor, and annotation thumbnails carry the ids of their tags as classes, so single views and single tags can be styled.</p>
+          </div>
+          <div class="card card-body">
+            <label>Size of a layout area: a wider column for chapters as steps on the left</label>
+            <div class="codeSample">
+              <pre class="code">.layoutArea.areaLeftContainer[data-view-type="Chapters"][data-view-style="steps"][data-size="medium"] {
+  --view-size: 300px;
+}</pre>
               <button class="copyBtn btn btn-outline-secondary btn-sm" type="button">copy</button>
             </div>
-            <hr>
-            <label>Change size of right (or left) layout area to 50% width</label>
-            <div style="margin-bottom: 10px;">see <a href="tutorials-gettingstarted.html" class="featureContent">Getting Started</a> > Layout Areas</div>
-            <div class="input-group">
-              <textarea class="form-control" style="height: 110px;" readonly>
-.areaRightContainer[data-size="large"]:not(.closed) {
+            <p><code>--view-size</code> is the height of a view in the top and bottom areas and its width at the sides. Select the area by what it shows: <code>data-size</code>, <code>data-view-type</code> and <code>data-view-style</code>.</p>
+            <label>Right (or left) area at 50% width, top (or bottom) area at 25% height</label>
+            <div class="codeSample">
+              <pre class="code">.areaRightContainer[data-size="large"]:not(.closed) {
   flex: 0 0 50%;
   min-width: 50%;
-}</textarea>
-              <button class="copyBtn btn btn-outline-secondary btn-sm" type="button">copy</button>
-            </div>
-            <hr>
-            <label>Change size of top (or bottom) layout area to 25% height</label>
-            <div style="margin-bottom: 10px;">see <a href="tutorials-gettingstarted.html" class="featureContent">Getting Started</a> > Layout Areas</div>
-            <div class="input-group">
-              <textarea class="form-control" style="height: 110px;" readonly>
+}
 .areaTopContainer[data-size="large"]:not(.closed) {
   flex: 0 0 25%;
   min-height: 25%;
-}</textarea>
+}</pre>
               <button class="copyBtn btn btn-outline-secondary btn-sm" type="button">copy</button>
             </div>
-            <hr>
+            <label>A list of annotations at the side: lower rows, smaller pictures, shorter text cards (give the view the CSS Class <code>myList</code>)</label>
+            <div class="codeSample">
+              <pre class="code">.layoutArea .contentViewContainer.myList {
+  --row-height: 78px;
+  --row-picture: 112px;
+  --text-card-max: 180px;
+}</pre>
+              <button class="copyBtn btn btn-outline-secondary btn-sm" type="button">copy</button>
+            </div>
+            <label>A colour of its own for the tag with the id <code>source</code> (with "Show tags above the titles")</label>
+            <div class="codeSample">
+              <pre class="code">.layoutArea .collectionElement .resourceTags .resourceTag.source {
+  color: #e0a53a;
+}</pre>
+              <button class="copyBtn btn btn-outline-secondary btn-sm" type="button">copy</button>
+            </div>
+            <label>Animate image overlays on mouseover</label>
+            <div class="codeSample">
+              <pre class="code">.overlayElement .resourceDetail[data-type="image"]:hover {
+  cursor: pointer;
+  transform: scale(1.3);
+  transition-duration: 500ms;
+}</pre>
+              <button class="copyBtn btn btn-outline-secondary btn-sm" type="button">copy</button>
+            </div>
+            <p class="mb-0">For a single overlay, the built-in <b>Hover Effect</b> does this without CSS. In your own rules, use the theme's colours so they fit every theme: <code>var(--text-color)</code> for text, <code>var(--accent-color)</code> for what should stand out, <code>var(--on-accent-color)</code> for text on it. How to define a whole theme is described in <a href="https://github.com/OpenHypervideo/FrameTrail/blob/main/docs/EXTENDING.md#adding-a-custom-theme" target="_blank">docs/EXTENDING.md</a>.</p>
           </div>
 
         </div>
       </div>
-      <hr>
-    <div class="container">
 
-      <h3>Player Initialization</h3>
-      <p>The FrameTrail player can be initialized directly on your own page in several ways. See the <a href="https://github.com/OpenHypervideo/FrameTrail/tree/main/examples" target="_blank">examples folder on GitHub</a> for working implementations of all options below.</p>
+      <hr>
+
+      <h3 id="init">Player Initialization</h3>
+      <p>The FrameTrail player can run on any page of your own. Include the script and the stylesheet, from your installation or from the <a href="installation.html#cdn">CDN</a>, and start the player in one of the ways below. The <a href="https://github.com/OpenHypervideo/FrameTrail/tree/main/examples" target="_blank">examples folder on GitHub</a> has a working page for each of them.</p>
 
       <div class="row">
         <div class="col-md-12">
 
           <h4>Option 1: Adopt an existing <code>&lt;video&gt;</code> element</h4>
           <div class="card card-body">
-            <p>Point FrameTrail at a <code>&lt;video&gt;</code> tag already on your page. FrameTrail wraps it and takes control of playback.</p>
-            <div class="input-group">
-              <textarea class="form-control" style="height: 200px;" readonly>&lt;video id="my-video"
+            <p>Point FrameTrail at a <code>&lt;video&gt;</code> tag already on your page. FrameTrail wraps it and takes over; the player fills the space the video had.</p>
+            <div class="codeSample">
+              <pre class="code">&lt;video id="my-video"
        src="https://example.com/video.mp4"
        style="width: 900px; height: 600px; display: block;"
        playsinline=""&gt;
@@ -181,20 +249,19 @@ document.addEventListener('DOMContentLoaded', function() {
     FrameTrail.init({
         videoElement: '#my-video',
         annotations:  'annotations.json',
-        language:     'en-US',
-        config:       { autohideControls: true }
+        config:       { defaultLanguage: 'en', autohideControls: true }
     }, 'PlayerLauncher');
 });
-&lt;/script&gt;</textarea>
+&lt;/script&gt;</pre>
               <button class="copyBtn btn btn-outline-secondary btn-sm" type="button">copy</button>
             </div>
           </div>
 
-          <h4>Option 2: Explicit container with video URL</h4>
+          <h4>Option 2: A container and a video address</h4>
           <div class="card card-body">
-            <p>Provide an empty <code>&lt;div&gt;</code> container and pass the video URL directly as an init option.</p>
-            <div class="input-group">
-              <textarea class="form-control" style="height: 170px;" readonly>&lt;div id="player" style="width: 900px; height: 600px;"&gt;&lt;/div&gt;
+            <p>Provide an empty <code>&lt;div&gt;</code> and pass the video's address as an option.</p>
+            <div class="codeSample">
+              <pre class="code">&lt;div id="player" style="width: 900px; height: 600px;"&gt;&lt;/div&gt;
 
 &lt;script&gt;
 document.addEventListener('DOMContentLoaded', function() {
@@ -202,21 +269,21 @@ document.addEventListener('DOMContentLoaded', function() {
         target:      '#player',
         videoSource: 'https://example.com/video.mp4',
         annotations: 'annotations.json',
-        language:    'en-US'
+        config:      { defaultLanguage: 'en' }
     }, 'PlayerLauncher');
 });
-&lt;/script&gt;</textarea>
+&lt;/script&gt;</pre>
               <button class="copyBtn btn btn-outline-secondary btn-sm" type="button">copy</button>
             </div>
           </div>
 
-          <h4>Option 3: Data-attribute auto-init</h4>
+          <h4>Option 3: Data attributes</h4>
           <div class="card card-body">
-            <p>Decorate one or more <code>&lt;video&gt;</code> elements with <code>data-frametrail</code> attributes and call <code>FrameTrail.autoInit()</code> once. Useful when rendering multiple players on a single page.</p>
-            <div class="input-group">
-              <textarea class="form-control" style="height: 185px;" readonly>&lt;video data-frametrail
+            <p>Mark one or more <code>&lt;video&gt;</code> elements with <code>data-frametrail</code> and call <code>FrameTrail.autoInit()</code> once. Handy for several players on one page.</p>
+            <div class="codeSample">
+              <pre class="code">&lt;video data-frametrail
        data-frametrail-annotations="annotations.json"
-       data-frametrail-language="en-US"
+       data-frametrail-language="en"
        data-frametrail-config='{"autohideControls": true}'
        src="https://example.com/video.mp4"
        playsinline=""&gt;&lt;/video&gt;
@@ -224,71 +291,53 @@ document.addEventListener('DOMContentLoaded', function() {
 &lt;script&gt;
 document.addEventListener('DOMContentLoaded', function() {
     FrameTrail.autoInit();
-    // Scope to a specific element: FrameTrail.autoInit(document.getElementById('article'));
+    // Only inside one element: FrameTrail.autoInit(document.getElementById('article'));
 });
-&lt;/script&gt;</textarea>
+&lt;/script&gt;</pre>
               <button class="copyBtn btn btn-outline-secondary btn-sm" type="button">copy</button>
             </div>
             <p style="margin-top: 10px;">Supported data attributes:</p>
-            <ul>
-              <li><code>data-frametrail</code> — marks the element for auto-initialization</li>
-              <li><code>data-frametrail-annotations</code> — URL of a W3C annotations JSON file</li>
-              <li><code>data-frametrail-language</code> — language code, e.g. <code>en-US</code></li>
-              <li><code>data-frametrail-config</code> — inline JSON configuration object</li>
+            <ul class="mb-0">
+              <li><code>data-frametrail</code>: marks the element</li>
+              <li><code>data-frametrail-annotations</code>: address of a W3C annotations JSON file</li>
+              <li><code>data-frametrail-language</code>: <code>en</code>, <code>de</code> or <code>fr</code></li>
+              <li><code>data-frametrail-config</code>: a configuration object as JSON</li>
+              <li><code>data-frametrail-datapath</code>, <code>data-frametrail-server</code>: as the options of the same names below</li>
             </ul>
           </div>
 
-          <h3>Initialization Options Reference</h3>
+          <h4>Option 4: A whole installation, or one of its hypervideos</h4>
           <div class="card card-body">
-            <table class="table table-sm" style="margin-bottom: 0;">
-              <thead><tr><th>Option</th><th>Purpose</th></tr></thead>
-              <tbody>
-                <tr><td><code>target</code></td><td>Container selector or DOM element to render the player into</td></tr>
-                <tr><td><code>videoElement</code></td><td>Selector of an existing <code>&lt;video&gt;</code> element to adopt</td></tr>
-                <tr><td><code>videoSource</code></td><td>Direct video URL (MP4, HLS, YouTube, Vimeo, …)</td></tr>
-                <tr><td><code>annotations</code></td><td>URL string, array of URLs, or inline W3C annotation objects</td></tr>
-                <tr><td><code>language</code></td><td>Language code for the UI (e.g. <code>en-US</code>, <code>de-DE</code>)</td></tr>
-                <tr><td><code>config</code></td><td>Configuration object — theme, <code>autohideControls</code>, layout defaults, etc.</td></tr>
-                <tr><td><code>dataPath</code></td><td>Base URL for the <code>_data/</code> directory (e.g. <code>'../_data/'</code> or a CDN URL); auto-detected when omitted</td></tr>
-                <tr><td><code>server</code></td><td>Base URL for the <code>_server/</code> PHP backend; auto-detected when omitted (set <code>dataPath</code> without this to force static/CDN mode)</td></tr>
-                <tr><td><code>startID</code></td><td>ID of the hypervideo to open on load</td></tr>
-                <tr><td><code>contents</code></td><td>Array of inline hypervideo and annotation data (bypasses <code>_data/</code> entirely)</td></tr>
-                <tr><td><code>resources</code></td><td>Array of inline resource definitions</td></tr>
-              </tbody>
-            </table>
-          </div>
+            <p id="datapath">Without a video option, the player shows the hypervideos of a <code>_data/</code> folder: the overview, or the one named by <code>startID</code>. If your page is not in the folder of the FrameTrail installation, say where the data and the server are with <code>dataPath</code> and <code>server</code> (full addresses of the directories, with a trailing slash). <code>dataPath</code> without <code>server</code> means <b>static hosting</b>: the data is read from there, edits stay in memory and leave through Export.</p>
+            <div class="codeSample">
+              <pre class="code">// The page is one level below the FrameTrail installation:
+FrameTrail.init({ target: '#player', dataPath: '../_data/', server: '../_server/', startID: '3' }, 'PlayerLauncher');
 
-          <h4>Using <code>dataPath</code> and <code>server</code></h4>
-          <div class="card card-body">
-            <p>When the embedding page is in a subdirectory or on a different host than the FrameTrail installation, set <code>dataPath</code> and <code>server</code> explicitly so requests resolve correctly. If both are omitted, FrameTrail auto-detects by probing the default <code>_server/</code> path. Providing <code>dataPath</code> without <code>server</code> enables static/CDN mode — read-only access to data without a PHP backend.</p>
-            <div class="input-group">
-              <textarea class="form-control" style="height: 170px;" readonly>// Page is one level below the FrameTrail install:
-FrameTrail.init({ dataPath: '../_data/', server: '../_server/', startID: 'abc123' }, 'PlayerLauncher');
+// FrameTrail runs on another host (which has to send CORS headers):
+FrameTrail.init({ target: '#player', dataPath: 'https://frametrail.example.com/_data/', server: 'https://frametrail.example.com/_server/', startID: '3' }, 'PlayerLauncher');
 
-// FrameTrail is on a different host entirely:
-FrameTrail.init({ dataPath: 'https://frametrail.example.com/_data/', server: 'https://frametrail.example.com/_server/', startID: 'abc123' }, 'PlayerLauncher');
-
-// Static/CDN mode — no PHP backend, read-only (requires CORS: Access-Control-Allow-Origin: *):
-FrameTrail.init({ dataPath: 'https://cdn.example.com/project/_data/' }, 'PlayerLauncher');</textarea>
+// Static hosting, no PHP (the host has to send Access-Control-Allow-Origin for the JSON files):
+FrameTrail.init({ target: '#player', dataPath: 'https://cdn.example.com/project/_data/' }, 'PlayerLauncher');</pre>
               <button class="copyBtn btn btn-outline-secondary btn-sm" type="button">copy</button>
             </div>
+            <p class="mb-0">The address of the page decides what opens: <code>#hypervideo=3</code> opens that hypervideo (<code>&amp;t=20</code> at second 20), and <code>#overview</code> the overview. Both outrank <code>startID</code>.</p>
           </div>
 
-          <h4>Inline data — no server required</h4>
+          <h4>Option 5: All data inline, no server</h4>
           <div class="card card-body">
-            <p>Pass the complete hypervideo and resource data directly as init options. FrameTrail never touches the <code>_data/</code> directory, making this approach work in all four storage modes — including in-memory, local folder, and static/CDN mode. Useful for publishing a single self-contained hypervideo.</p>
-            <div class="input-group">
-              <textarea class="form-control" style="height: 310px;" readonly>FrameTrail.init({
+            <p>Pass the hypervideo and its resources as options. FrameTrail then reads no <code>_data/</code> folder at all and runs in memory; viewers can still edit and export.</p>
+            <div class="codeSample">
+              <pre class="code">FrameTrail.init({
     target:  '#container',
     startID: '0',
     config:  { theme: 'dark' },
     contents: [{
         hypervideo: {
-            meta:    { name: 'My Video', creator: 'Anonymous',
-                       creatorId: 'anon', created: Date.now(), lastchanged: Date.now() },
-            config:  { layoutArea: {}, hidden: false },
+            meta:    { name: 'My Video', creator: 'Anonymous', creatorId: 'anon',
+                       created: Date.now(), lastchanged: Date.now() },
+            config:  { layoutArea: {} },
             clips:   [{ resourceId: 'my-video', duration: 120, start: 0, end: 120 }],
-            contents: [], subtitles: {}, globalEvents: {}, customCSS: ''
+            contents: [], subtitles: [], globalEvents: {}, customCSS: ''
         },
         annotations: []
     }],
@@ -299,20 +348,138 @@ FrameTrail.init({ dataPath: 'https://cdn.example.com/project/_data/' }, 'PlayerL
             'my-video': { name: 'Main Video', type: 'youtube', src: 'dQw4w9WgXcQ' }
         }
     }]
-}, 'PlayerLauncher');</textarea>
+}, 'PlayerLauncher');</pre>
               <button class="copyBtn btn btn-outline-secondary btn-sm" type="button">copy</button>
             </div>
+            <p class="mb-0">You rarely need to write this by hand: <b>Export → JSON Data</b> gives you a hypervideo or a project as one <b>bundle</b>, which the <code>bundle</code> option takes as it is. And the HTML file that Export writes is a complete page of this kind, which starts itself with <code>FrameTrail.autoInit()</code> (<a href="tutorials-managing-data.html#html-file">Managing Data</a>).</p>
+          </div>
+
+          <h3 id="options">Initialization Options Reference</h3>
+          <div class="card card-body">
+            <div class="table-responsive">
+              <table class="table table-sm" style="margin-bottom: 0;">
+                <thead><tr><th>Option</th><th>Purpose</th></tr></thead>
+                <tbody>
+                  <tr><td><code>target</code></td><td>CSS selector of the element to render the player into (default: the page's <code>body</code>)</td></tr>
+                  <tr><td><code>videoElement</code></td><td>An existing <code>&lt;video&gt;</code> element to adopt (selector or element)</td></tr>
+                  <tr><td><code>videoSource</code></td><td>Address of a video (MP4, WebM, HLS, YouTube, Vimeo, …)</td></tr>
+                  <tr><td><code>annotations</code></td><td>An address, an array of addresses, or W3C annotation objects</td></tr>
+                  <tr><td><code>config</code></td><td>The configuration of the instance: <code>defaultLanguage</code> (<code>en</code>, <code>de</code>, <code>fr</code>), <code>theme</code>, <code>autohideControls</code>, <code>videoFit</code>, … An object given here is used <i>instead of</i> the installation's <code>config.json</code>, not merged with it; a string is the address of a config file</td></tr>
+                  <tr><td><code>dataPath</code></td><td>Address of the <code>_data/</code> directory (e.g. <code>'../_data/'</code> or a CDN address); found automatically when omitted</td></tr>
+                  <tr><td><code>server</code></td><td>Address of the <code>_server/</code> PHP backend; found automatically when omitted (<code>dataPath</code> without it means static hosting)</td></tr>
+                  <tr><td><code>startID</code></td><td>ID of the hypervideo to open instead of the overview</td></tr>
+                  <tr><td><code>contents</code></td><td>Array of hypervideos with their annotations, inline (no <code>_data/</code> folder is read)</td></tr>
+                  <tr><td><code>resources</code></td><td>Array of inline resource definitions</td></tr>
+                  <tr><td><code>bundle</code></td><td>A hypervideo or project bundle, as Export → JSON Data writes it</td></tr>
+                  <tr><td><code>tagdefinitions</code>, <code>users</code></td><td>Tag definitions and users as objects, instead of the files of the data folder</td></tr>
+                  <tr><td><code>events</code></td><td>Event handlers, see <a href="#events">Events API</a></td></tr>
+                  <tr><td><code>extensions</code></td><td>Extensions to load, see <a href="tutorials-integration.html#extensions">Integration</a></td></tr>
+                  <tr><td><code>fullPage</code></td><td>Whether the player may set the title of the page (default: only when it is the whole page)</td></tr>
+                  <tr><td><code>fullscreenTarget</code></td><td>Selector of the element that goes fullscreen instead of the player</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <h3 id="events">Events API</h3>
+          <div class="card card-body">
+            <p><code>FrameTrail.init()</code> returns the player instance. It tells your page what happens, for analytics, a learning platform or your own logic. FrameTrail only reports; what you do with it is up to your page.</p>
+            <div class="codeSample">
+              <pre class="code">var instance = FrameTrail.init({ /* … */ }, 'PlayerLauncher');
+
+instance.on('play', function(evt) { console.log('playing'); });
+instance.on('quizAnswered', function(evt) { console.log(evt.detail.question, evt.detail.answer, evt.detail.correct); });
+
+// or right away, as an option:
+FrameTrail.init({
+    // …
+    events: {
+        onEnded:        function()    { /* … */ },
+        onOverlayClick: function(evt) { /* evt.detail: { name, type, start, end } */ }
+    }
+}, 'PlayerLauncher');</pre>
+              <button class="copyBtn btn btn-outline-secondary btn-sm" type="button">copy</button>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-sm">
+                <thead><tr><th>Event</th><th>When</th></tr></thead>
+                <tbody>
+                  <tr><td><code>ready</code></td><td>The player has finished loading</td></tr>
+                  <tr><td><code>play</code>, <code>pause</code>, <code>ended</code></td><td>Playback changes</td></tr>
+                  <tr><td><code>timeupdate</code>, <code>seeking</code>, <code>seeked</code></td><td>The position changes (read <code>instance.currentTime</code>)</td></tr>
+                  <tr><td><code>overlayClick</code></td><td>A viewer clicked an overlay</td></tr>
+                  <tr><td><code>annotationOpened</code></td><td>A viewer opened an annotation</td></tr>
+                  <tr><td><code>quizAnswered</code></td><td>Someone answered a question, at the player or on a paired phone: <code>question</code>, <code>questionType</code>, <code>answer</code>, <code>correct</code>, <code>source</code></td></tr>
+                  <tr><td><code>quizDecided</code></td><td>A vote was decided: the answer, the counts, and what follows</td></tr>
+                  <tr><td><code>userAction</code></td><td>Logging in, jumping, adding or changing overlays and annotations, starting and ending editing, …</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mb-0">The instance also has <code>play()</code>, <code>pause()</code>, <code>currentTime</code> and <code>duration</code>, and read access to <code>overlays</code>, <code>annotations</code> and <code>subtitles</code>. With several players on one page, <code>FrameTrail.instances</code> lists them all. The full reference is <a href="https://github.com/OpenHypervideo/FrameTrail/blob/main/docs/EVENTS.md" target="_blank">docs/EVENTS.md</a>.</p>
+          </div>
+
+          <h3 id="export-api">Export API</h3>
+          <div class="card card-body">
+            <p>What the <a href="tutorials-managing-data.html#export">Export dialog</a> does, a script can do:</p>
+            <div class="codeSample">
+              <pre class="code">instance.export({
+    format:   'html',        // 'html' (default), 'json' or 'zip'
+    scope:    'project',     // 'hypervideo' (default: the open one) or 'project'
+    scripts:  'inline',      // html: embed FrameTrail into the file ('cdn' loads it from the web)
+    download: false          // resolve with { filename, type, data } instead of downloading
+}).then(function(file) { /* … */ });
+
+instance.saveAs();           // opens the Export dialog</pre>
+              <button class="copyBtn btn btn-outline-secondary btn-sm" type="button">copy</button>
+            </div>
+          </div>
+
+          <h3 id="edit-api">Edit API</h3>
+          <div class="card card-body">
+            <p><code>instance.edit</code> reads and changes the hypervideo that is open, in the format the files have. What a script changes this way are ordinary edits: they show at once, are saved with the next save, and can be undone.</p>
+            <div class="codeSample">
+              <pre class="code">var edit = instance.edit;
+
+var overlay = edit.add('overlays', {
+    body: {
+        'frametrail:type':       'text',
+        'frametrail:name':       'Welcome',
+        'frametrail:attributes': { text: '&lt;p&gt;Hello&lt;/p&gt;' }
+    },
+    target: { selector: { value: 't=12.5,20&amp;xywh=percent:10,10,40,20' } }
+});
+
+edit.update('overlays', overlay.created, { target: { selector: { value: 't=14,22&amp;xywh=percent:10,10,40,20' } } });
+edit.add('chapters', { start: 60, title: 'Part two' });
+edit.list('annotations', { from: 0, to: 30 });
+
+// Several changes as one undo step:
+edit.transaction('Add the chapters', function(tx) {
+    tx.add('chapters', { start: 0,  title: 'Introduction' });
+    tx.add('chapters', { start: 95, title: 'Method' });
+});</pre>
+              <button class="copyBtn btn btn-outline-secondary btn-sm" type="button">copy</button>
+            </div>
+            <ul class="mb-0">
+              <li>It knows <code>overlays</code>, <code>annotations</code>, <code>chapters</code>, <code>contentViews</code> (the layout, set per area with <code>setLayout()</code>) and <code>subtitles</code>.</li>
+              <li>Everything is checked against the <a href="schemas/1/">JSON Schemas</a> before it changes anything; what is not valid is refused with an error that says where.</li>
+              <li>A script has the rights of the person who is editing, no more: <code>edit.permission('overlays')</code> tells beforehand.</li>
+              <li>The reference is in <a href="https://github.com/OpenHypervideo/FrameTrail/blob/main/docs/EXTENDING.md#editing-the-hypervideo" target="_blank">docs/EXTENDING.md</a>; a page that runs through all of it is <a href="https://github.com/OpenHypervideo/FrameTrail/blob/main/examples/edit-api.html" target="_blank">examples/edit-api.html</a>.</li>
+            </ul>
+          </div>
+
+          <h3 id="more">Going Further</h3>
+          <div class="card card-body">
+            <p class="mb-0">Extensions that add panels, buttons and edit modes without changing FrameTrail, sign-in through your own platform, API tokens and the data formats are the subject of <a href="tutorials-integration.html">Integration</a>.</p>
           </div>
 
         </div>
       </div>
 
-    </div><!-- /container -->
-
       <hr>
 
       <div class="row" id="tutorials">
-        <div class="col-4 col-md">
+        <div class="col-4 col-md-2">
           <div class="featureCircle">
             <a href="installation.html" class="featureContent">
               <div class="featureContentTable">
@@ -321,7 +488,7 @@ FrameTrail.init({ dataPath: 'https://cdn.example.com/project/_data/' }, 'PlayerL
             </a>
           </div>
         </div>
-        <div class="col-4 col-md">
+        <div class="col-4 col-md-2">
           <div class="featureCircle">
             <a href="tutorials-gettingstarted.html" class="featureContent">
               <div class="featureContentTable">
@@ -330,7 +497,7 @@ FrameTrail.init({ dataPath: 'https://cdn.example.com/project/_data/' }, 'PlayerL
             </a>
           </div>
         </div>
-        <div class="col-4 col-md">
+        <div class="col-4 col-md-2">
           <div class="featureCircle">
             <a href="tutorials-editing.html" class="featureContent">
               <div class="featureContentTable">
@@ -339,7 +506,43 @@ FrameTrail.init({ dataPath: 'https://cdn.example.com/project/_data/' }, 'PlayerL
             </a>
           </div>
         </div>
-        <div class="col-4 col-md">
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-overlays.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Overlays &amp; Animation</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-chapters-transcripts.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Chapters &amp; Transcripts</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-quizzes.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Quizzes &amp; Interaction</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-companion.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Companion Screen</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
           <div class="featureCircle">
             <a href="tutorials-resourcemanager.html" class="featureContent">
               <div class="featureContentTable">
@@ -348,7 +551,7 @@ FrameTrail.init({ dataPath: 'https://cdn.example.com/project/_data/' }, 'PlayerL
             </a>
           </div>
         </div>
-        <div class="col-4 col-md">
+        <div class="col-4 col-md-2">
           <div class="featureCircle">
             <a href="tutorials-managing-data.html" class="featureContent">
               <div class="featureContentTable">
@@ -357,20 +560,29 @@ FrameTrail.init({ dataPath: 'https://cdn.example.com/project/_data/' }, 'PlayerL
             </a>
           </div>
         </div>
-        <div class="col-4 col-md">
+        <div class="col-4 col-md-2">
           <div class="featureCircle">
             <a href="tutorials-usermanagement.html" class="featureContent">
               <div class="featureContentTable">
-                <div class="featureContentCell">User Management</div>
+                <div class="featureContentCell">Users &amp; Administration</div>
               </div>
             </a>
           </div>
         </div>
-        <div class="col-4 col-md">
+        <div class="col-4 col-md-2">
           <div class="featureCircle active">
             <a href="tutorials-advanced.html" class="featureContent">
               <div class="featureContentTable">
                 <div class="featureContentCell">Advanced Use</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-integration.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Integration</div>
               </div>
             </a>
           </div>
@@ -387,15 +599,4 @@ FrameTrail.init({ dataPath: 'https://cdn.example.com/project/_data/' }, 'PlayerL
     </footer>
 
   </body>
-  <script type="text/javascript">
-    document.addEventListener('DOMContentLoaded', function() {
-      document.querySelectorAll('.copyBtn').forEach(function(btn) {
-        btn.addEventListener('click', function() {
-          var inputElem = btn.closest('.input-group').querySelector('input, textarea');
-          inputElem.select();
-          navigator.clipboard.writeText(inputElem.value);
-        });
-      });
-    });
-  </script>
 </html>

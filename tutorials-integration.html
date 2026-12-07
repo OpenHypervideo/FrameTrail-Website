@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>FrameTrail - Tutorials - Integration</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/bootstrap.css" media="screen">
+    <link rel="stylesheet" href="css/style.css" media="screen">
+    <meta name="description" content="Run FrameTrail inside a learning platform, portal or archive: single sign-on with OpenID Connect or signed tokens, settings managed by the platform, API tokens, client and server extensions, and the JSON Schemas of the data.">
+    <meta name="keywords" content="FrameTrail integration, LMS, single sign-on, SSO, OpenID Connect, Moodle, ILIAS, Keycloak, API tokens, extensions, JSON Schema, Web Annotation">
+    <link rel="canonical" href="https://frametrail.org/tutorials-integration.html" />
+    <meta property="og:title" content="FrameTrail - Integration Tutorial" />
+    <meta property="og:url" content="https://frametrail.org/tutorials-integration.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://frametrail.org/images/app/og.png" />
+    <meta property="og:description" content="Run FrameTrail inside a learning platform, portal or archive: single sign-on with OpenID Connect or signed tokens, settings managed by the platform, API tokens, client and server extensions, and the JSON Schemas of the data." />
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@FrameTrail">
+    <meta name="twitter:title" content="FrameTrail - Integration Tutorial">
+    <meta name="twitter:description" content="Run FrameTrail inside a learning platform, portal or archive: single sign-on with OpenID Connect or signed tokens, settings managed by the platform, API tokens, client and server extensions, and the JSON Schemas of the data.">
+    <meta name="twitter:image" content="https://frametrail.org/images/app/og.png">
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://frametrail.org/" },
+        { "@type": "ListItem", "position": 2, "name": "Integration", "item": "https://frametrail.org/tutorials-integration.html" }
+      ]
+    }
+    </script>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/custom.js"></script>
+    <script src="js/matomo.js"></script>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-md navbar-dark fixed-top">
+      <div class="container">
+        <a href="./" class="navbar-brand">FrameTrail</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-main" aria-controls="navbar-main" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbar-main">
+          <ul class="navbar-nav me-auto">
+                <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle active" data-bs-toggle="dropdown" href="#" role="button">Tutorials</a>
+                  <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="installation.html">Installation</a></li>
+                    <li><a class="dropdown-item" href="tutorials-gettingstarted.html">Getting Started</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="tutorials-editing.html">Editing Hypervideos</a></li>
+                    <li><a class="dropdown-item" href="tutorials-overlays.html">Overlays &amp; Animation</a></li>
+                    <li><a class="dropdown-item" href="tutorials-chapters-transcripts.html">Chapters &amp; Transcripts</a></li>
+                    <li><a class="dropdown-item" href="tutorials-quizzes.html">Quizzes &amp; Interaction</a></li>
+                    <li><a class="dropdown-item" href="tutorials-companion.html">Companion Screen</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="tutorials-resourcemanager.html">Managing Resources</a></li>
+                    <li><a class="dropdown-item" href="tutorials-managing-data.html">Managing Data</a></li>
+                    <li><a class="dropdown-item" href="tutorials-usermanagement.html">Users &amp; Administration</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="tutorials-advanced.html">Advanced Use</a></li>
+                    <li><a class="dropdown-item active" href="tutorials-integration.html">Integration</a></li>
+                  </ul>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="examples.html">Examples</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="faq.html">FAQ</a>
+                </li>
+          </ul>
+          <ul class="navbar-nav">
+                <li class="nav-item">
+                  <a class="nav-link" href="https://github.com/OpenHypervideo/FrameTrail" target="_blank">Documentation (Github)</a>
+                </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+
+    <div class="container">
+      <h2 class="logoHeadline">Tutorials - Integration</h2>
+
+      <div class="row">
+        <div class="col-md-9">
+
+          <h3>FrameTrail as Part of Something Bigger</h3>
+          <div class="card card-body">
+            <p>FrameTrail does not have to be a site of its own. It can be a component of a learning management system, a research portal, a media archive or your own platform: people sign in where they always sign in, the platform decides the settings, other programs read and write the data, and extensions add what your project needs, without changing FrameTrail itself.</p>
+            <p class="mb-0">This page gives the overview and names the settings. The full guides are in FrameTrail's repository: <a href="https://github.com/OpenHypervideo/FrameTrail/blob/main/docs/INTEGRATION.md" target="_blank">docs/INTEGRATION.md</a> and <a href="https://github.com/OpenHypervideo/FrameTrail/blob/main/docs/EXTENDING.md" target="_blank">docs/EXTENDING.md</a>. Getting the player onto a page is a separate matter: see <a href="tutorials-advanced.html#init">Advanced Use</a>.</p>
+          </div>
+
+        </div>
+
+        <div class="col-md-3">
+          <h3>On this page</h3>
+          <div class="card card-body">
+            <ul class="mb-0">
+              <li><a href="#sso">Single sign-on</a></li>
+              <li><a href="#external-settings">Settings by the platform</a></li>
+              <li><a href="#api-tokens">API tokens</a></li>
+              <li><a href="#avatars">Profile pictures</a></li>
+              <li><a href="#extensions">Extensions</a></li>
+              <li><a href="#data">Data formats</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12">
+
+          <h3 id="sso">Single Sign-On (LMS, SSO)</h3>
+          <div class="card card-body">
+            <p>On a server, FrameTrail can leave the question "who is this?" to another system instead of keeping its own passwords. There are two ways:</p>
+            <div class="row">
+              <div class="col-md-6">
+                <h4>You have an identity provider: OpenID Connect</h4>
+                <p>FrameTrail signs people in through your institution's provider. This works with any standards-compliant OpenID Connect provider, such as Keycloak, Microsoft Entra ID, Auth0, Authentik, or Shibboleth with an OIDC front end. Moodle and ILIAS can act as providers themselves, which makes this the shortest route into an LMS.</p>
+                <pre class="code">"externalAuth": {
+    "mode": "interactive",
+    "provider": "oidc",
+    "providerId": "keycloak",
+    "label": "University Login",
+    "loginUrl": "/_server/sso.php?a=start"
+}</pre>
+              </div>
+              <div class="col-md-6">
+                <h4>You are the platform: signed tokens</h4>
+                <p>A platform that already knows its visitor hands them over with a short-lived signed token: it sends the browser to FrameTrail's <code>_server/sso.php?token=…</code>, FrameTrail checks the signature and signs the person in. No second login.</p>
+                <pre class="code">"externalAuth": {
+    "mode": "transparent",
+    "provider": "token",
+    "providerId": "campus",
+    "label": "Campus",
+    "loginUrl": "https://platform.example.org/frametrail/login",
+    "issuer": "https://platform.example.org",
+    "audience": "https://video.example.org",
+    "publicKey": "-----BEGIN PUBLIC KEY-----\n…"
+}</pre>
+              </div>
+            </div>
+            <p>The <code>externalAuth</code> block lives in <code>_data/config.json</code>, which browsers can read. Secrets (a client secret, an HMAC key) go into <code>_data/.auth/config.php</code>, which is never served.</p>
+            <p><b>Two modes:</b> with <code>interactive</code>, FrameTrail shows a sign-in wall or box with a button, <b>Continue with …</b> and the name you gave as <code>label</code>. With <code>transparent</code>, there is nothing to ask: signing in leads straight to the platform.</p>
+            <p><b>What changes once it is on:</b></p>
+            <ul>
+              <li>Registration and password login in FrameTrail are switched off. Accounts are created when someone arrives for the first time; name, e-mail address and role come from the platform at every sign-in. Which claim makes someone an admin is part of the configuration.</li>
+              <li><b>My Settings</b> is reduced to the colour and the profile picture, and <b>Manage Users</b> leads to the platform's own user administration, if you name one.</li>
+              <li>Sessions follow the platform: they end after a time you set, and when the person signs out at the platform. If a session ends while someone is editing, FrameTrail asks before anything is lost and offers <b>Export</b>.</li>
+              <li>Existing accounts can be linked to platform identities, annotations and all.</li>
+            </ul>
+            <p class="mb-0"><b>Good to know:</b> this needs server mode and HTTPS. Renewing a session without the person noticing works only when FrameTrail is served from the same site as the platform, typically a subdomain of it. <b>LTI 1.3 is not implemented yet</b>; for platforms that speak only LTI, such as Canvas, use OpenID Connect against the institution's provider, or tokens.</p>
+          </div>
+
+          <h3 id="external-settings">Settings Managed by the Platform</h3>
+          <div class="card card-body">
+            <p>A platform that provides FrameTrail instances to its customers usually has to decide some settings itself: whether an instance may be private, whether uploads are allowed. With an <code>externalSettings</code> block in <code>config.json</code>, an instance hands <b>all</b> its settings to the platform:</p>
+            <pre class="code">"externalSettings": {
+    "providerId": "myplatform",
+    "label":      "My Platform",
+    "manageUrl":  "https://platform.example.org/projects/42"
+}</pre>
+            <p class="mb-0">The <b>Administration</b> dialog is then gone, and the server refuses changes to the settings and the global CSS. Admins find a link to <code>manageUrl</code> in their user menu instead, and the platform writes <code>config.json</code> and <code>custom.css</code> directly. Hypervideos, the overview map, tags and (without single sign-on) the accounts stay with the instance.</p>
+          </div>
+
+          <div class="row">
+            <div class="col-md-7">
+              <h3 id="api-tokens">Personal API Tokens</h3>
+              <div class="card card-body">
+                <p>A personal API token lets a program that is not a browser act as a user: a script that adds annotations, an integration, a tool that talks to a server extension. With <code>"apiTokens": true</code> in <code>config.json</code>, <b>My Settings</b> gets a section where everyone creates, lists and revokes their own tokens.</p>
+                <pre class="code">curl -H "Authorization: Bearer $FRAMETRAIL_TOKEN" \
+     -d a=userCheckLogin https://example.org/frametrail/_server/ajaxServer.php</pre>
+                <ul class="mb-0">
+                  <li>A token has the rights of its user, for that one request. It starts no session and cannot change the account itself.</li>
+                  <li>It is shown once, when it is created; the server keeps only a hash. It can expire after 30, 90 or 365 days, or never.</li>
+                  <li>Revoking it, or deactivating the user, stops it with the next request.</li>
+                  <li>With single sign-on, the platform hands out the tokens instead.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-md-5">
+              <h3 id="avatars">Profile Pictures</h3>
+              <div class="card card-body">
+                <p>Profile pictures are off by default: people are shown with their initials. <code>userAvatars</code> in <code>config.json</code> switches them on, and says where pictures may come from:</p>
+                <ul class="mb-0">
+                  <li><code>off</code>: initials only</li>
+                  <li><code>local</code>: only pictures stored in this instance</li>
+                  <li><code>cache</code>: a picture from the identity provider is fetched once by the server and stored here</li>
+                  <li><code>remote</code>: the visitor's browser loads the picture from the provider. Only this value makes browsers contact a third party.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <h3 id="extensions">Extensions</h3>
+          <div class="card card-body">
+            <p>An extension is code that plugs into FrameTrail from outside. Nothing in FrameTrail's own files changes, so updates stay simple. In the browser, an extension can take these places:</p>
+            <div class="table-responsive">
+              <table class="table table-sm">
+                <thead><tr><th>Slot</th><th>What it adds</th></tr></thead>
+                <tbody>
+                  <tr><td><code>sidePanel</code></td><td>A panel beside the player and the overview, opened from a button in the title bar</td></tr>
+                  <tr><td><code>titlebarAction</code></td><td>A button in the title bar</td></tr>
+                  <tr><td><code>editPanel</code></td><td>An edit mode of its own, with a button in the sidebar after the built-in modes</td></tr>
+                  <tr><td><code>transcriber</code></td><td><b>Generate transcript</b> in the Transcripts editor, for instance through a speech recognition service</td></tr>
+                  <tr><td><code>transition</code></td><td>A transition of its own between hypervideos</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="row">
+              <div class="col-md-6">
+                <p>An extension registers itself and is told what happens:</p>
+                <pre class="code">FrameTrail.registerExtension('hello', function(FrameTrail) {
+    return {
+        init:               function(settings) { },
+        onReady:            function() { },
+        onHypervideoChange: function(hypervideoID) { },
+        onChange: { editMode: function(mode) { } },
+        slots: {
+            titlebarAction: {
+                label:   'Say hello',
+                icon:    'icon-chat',
+                onClick: function() { /* … */ }
+            }
+        }
+    };
+});</pre>
+              </div>
+              <div class="col-md-6">
+                <p>It is switched on per instance in <code>config.json</code> (its files lie in <code>extensions/&lt;name&gt;/</code> next to <code>index.html</code>), or by the page that embeds the player, with the <code>extensions</code> option:</p>
+                <pre class="code">"extensions": [
+    {
+        "name": "hello",
+        "script": "extensions/hello/hello.js",
+        "style": "extensions/hello/hello.css",
+        "settings": { "greeting": "Hello there" }
+    }
+]</pre>
+              </div>
+            </div>
+            <ul>
+              <li>Inside, an extension has what FrameTrail's own modules have, including the <a href="tutorials-advanced.html#edit-api">Edit API</a> to read and change the open hypervideo.</li>
+              <li>An extension can bring a <b>server part</b>: a folder <code>_server/extensions/&lt;name&gt;/</code> that adds actions and routes to the PHP backend. Its secrets go into <code>_data/.auth/&lt;name&gt;.php</code>; the <code>settings</code> above are public.</li>
+              <li>An extension that fails to load is skipped with a note in the browser console; the player works without it.</li>
+            </ul>
+            <p class="mb-0">A complete example is <a href="https://github.com/OpenHypervideo/FrameTrail/tree/main/examples/extension-hello" target="_blank">examples/extension-hello</a>. Some of the <a href="examples.html">examples</a> use extensions of their own, for instance to ask "How much time do you have?" before a film and play a shorter or longer version of it.</p>
+          </div>
+
+          <h3 id="data">Data Formats: JSON Schemas and the Namespace</h3>
+          <div class="card card-body">
+            <p>Everything FrameTrail stores is JSON in a documented format, so other tools can read and write it: importers and exporters, platforms that set up instances, scripts that generate hypervideos.</p>
+            <ul class="mb-0">
+              <li><b>JSON Schemas</b> for every file of the <code>_data/</code> folder, for each type of overlay and annotation, and for the bundles that Export writes, are published at <a href="schemas/1/">frametrail.org/schemas/1/</a>.</li>
+              <li>Overlays and annotations are <b>W3C Web Annotations</b>. The terms FrameTrail adds to that model (<code>frametrail:type</code>, <code>frametrail:attributes</code>, …) are defined at <a href="ns/">frametrail.org/ns/</a>, with a JSON-LD context.</li>
+              <li>The <b>portable HTML file</b> carries its data in a block that can be read without running the page (<a href="https://github.com/OpenHypervideo/FrameTrail/blob/main/docs/HTML-FORMAT.md" target="_blank">docs/HTML-FORMAT.md</a>).</li>
+              <li>How the files fit together, and every type with its attributes: <a href="https://github.com/OpenHypervideo/FrameTrail/blob/main/docs/DATA-MODEL.md" target="_blank">docs/DATA-MODEL.md</a> and <a href="https://github.com/OpenHypervideo/FrameTrail/blob/main/docs/TYPES.md" target="_blank">docs/TYPES.md</a>.</li>
+              <li>For what happens in the player, a page listens to its <a href="tutorials-advanced.html#events">events</a>: FrameTrail reports, your platform collects.</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+
+      <hr>
+
+      <div class="row" id="tutorials">
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="installation.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Installation</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-gettingstarted.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Getting Started</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-editing.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Editing Hypervideos</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-overlays.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Overlays &amp; Animation</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-chapters-transcripts.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Chapters &amp; Transcripts</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-quizzes.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Quizzes &amp; Interaction</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-companion.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Companion Screen</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-resourcemanager.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Managing Resources</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-managing-data.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Managing Data</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-usermanagement.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Users &amp; Administration</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-advanced.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Advanced Use</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle active">
+            <a href="tutorials-integration.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Integration</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <footer class="siteFooter">
+      <div class="container">
+        <p>frametrail.org uses <a href="https://matomo.org" target="_blank">Matomo</a>, a privacy-friendly analytics tool running on our own server, without cookies. If you don't want this, <a href="privacy.html#opt-out">you can opt out here</a>.</p>
+        <p><a href="imprint.html">Imprint</a> · <a href="privacy.html">Privacy Policy</a></p>
+      </div>
+    </footer>
+
+  </body>
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>FrameTrail - Tutorials - Companion Screen</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/bootstrap.css" media="screen">
+    <link rel="stylesheet" href="css/style.css" media="screen">
+    <meta name="description" content="Pair phones with a FrameTrail player by QR code: the phones show the hypervideo&#x27;s annotations, transcripts and quizzes in step with the video. How to pair, what the phone shows, votes in a classroom, and the pairing broker.">
+    <meta name="keywords" content="FrameTrail companion screen, second screen, pair phone, QR code, audience response, classroom video, synchronized video, WebRTC">
+    <link rel="canonical" href="https://frametrail.org/tutorials-companion.html" />
+    <meta property="og:title" content="FrameTrail - Companion Screen Tutorial" />
+    <meta property="og:url" content="https://frametrail.org/tutorials-companion.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://frametrail.org/images/app/og.png" />
+    <meta property="og:description" content="Pair phones with a FrameTrail player by QR code: the phones show the hypervideo&#x27;s annotations, transcripts and quizzes in step with the video. How to pair, what the phone shows, votes in a classroom, and the pairing broker." />
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@FrameTrail">
+    <meta name="twitter:title" content="FrameTrail - Companion Screen Tutorial">
+    <meta name="twitter:description" content="Pair phones with a FrameTrail player by QR code: the phones show the hypervideo&#x27;s annotations, transcripts and quizzes in step with the video. How to pair, what the phone shows, votes in a classroom, and the pairing broker.">
+    <meta name="twitter:image" content="https://frametrail.org/images/app/og.png">
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://frametrail.org/" },
+        { "@type": "ListItem", "position": 2, "name": "Companion Screen", "item": "https://frametrail.org/tutorials-companion.html" }
+      ]
+    }
+    </script>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/custom.js"></script>
+    <script src="js/matomo.js"></script>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-md navbar-dark fixed-top">
+      <div class="container">
+        <a href="./" class="navbar-brand">FrameTrail</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-main" aria-controls="navbar-main" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbar-main">
+          <ul class="navbar-nav me-auto">
+                <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle active" data-bs-toggle="dropdown" href="#" role="button">Tutorials</a>
+                  <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="installation.html">Installation</a></li>
+                    <li><a class="dropdown-item" href="tutorials-gettingstarted.html">Getting Started</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="tutorials-editing.html">Editing Hypervideos</a></li>
+                    <li><a class="dropdown-item" href="tutorials-overlays.html">Overlays &amp; Animation</a></li>
+                    <li><a class="dropdown-item" href="tutorials-chapters-transcripts.html">Chapters &amp; Transcripts</a></li>
+                    <li><a class="dropdown-item" href="tutorials-quizzes.html">Quizzes &amp; Interaction</a></li>
+                    <li><a class="dropdown-item active" href="tutorials-companion.html">Companion Screen</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="tutorials-resourcemanager.html">Managing Resources</a></li>
+                    <li><a class="dropdown-item" href="tutorials-managing-data.html">Managing Data</a></li>
+                    <li><a class="dropdown-item" href="tutorials-usermanagement.html">Users &amp; Administration</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="tutorials-advanced.html">Advanced Use</a></li>
+                    <li><a class="dropdown-item" href="tutorials-integration.html">Integration</a></li>
+                  </ul>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="examples.html">Examples</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="faq.html">FAQ</a>
+                </li>
+          </ul>
+          <ul class="navbar-nav">
+                <li class="nav-item">
+                  <a class="nav-link" href="https://github.com/OpenHypervideo/FrameTrail" target="_blank">Documentation (Github)</a>
+                </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+
+    <div class="container">
+      <h2 class="logoHeadline">Tutorials - Companion Screen</h2>
+
+      <div class="row">
+        <div class="col-md-9">
+
+          <h3>The Video on the Big Screen, the Rest in Your Hand</h3>
+          <div class="card card-body">
+            <p>A phone pairs with a FrameTrail player by scanning a <b>QR code</b>. From then on the player shows the video, and the phone shows what belongs to it (annotations, the transcript, chapters, questions) <b>in step with the playback</b>. A whole classroom can pair with one player: up to 50 phones at once.</p>
+            <p class="mb-0">The phones need no app and no login. The hypervideo travels from the player to the phones directly, so pairing works in every storage mode and even shows edits that are not saved yet. To try it, open one of the examples <a href="https://openhypervideo.github.io/FrameTrail-Examples/companion-screen/" target="_blank">Companion Screen</a>, <a href="https://openhypervideo.github.io/FrameTrail-Examples/dna-quiz/" target="_blank">DNA Quiz</a> or <a href="https://openhypervideo.github.io/FrameTrail-Examples/fold-along/" target="_blank">Fold-Along</a> on a computer and click the phone button in the player controls.</p>
+          </div>
+
+        </div>
+
+        <div class="col-md-3">
+          <h3>On this page</h3>
+          <div class="card card-body">
+            <ul class="mb-0">
+              <li><a href="#pairing">Pairing</a></li>
+              <li><a href="#phone-views">What the phone shows</a></li>
+              <li><a href="#phone-quizzes">Questions on the phones</a></li>
+              <li><a href="#setup">Setting it up</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12">
+
+          <h3 id="pairing">Pairing</h3>
+          <div class="card card-body">
+            <div class="row">
+              <div class="col-md-6">
+                <figure class="shot"><a class="shot" href="images/app/pairing.webp"><img src="images/app/pairing.webp" width="660" height="390" alt="The dialog Pair phones with a QR code and a link, waiting for phones" loading="lazy"></a><figcaption><b>Pair phones</b>: the code can stay on the screen while a class joins.</figcaption></figure>
+                <figure class="shot"><a class="shot" href="images/app/pairing-connected.webp"><img src="images/app/pairing-connected.webp" width="660" height="408" alt="The dialog Pair phones with one phone paired, a switch for controlling the video and a button to disconnect it" loading="lazy"></a><figcaption>One phone is paired.</figcaption></figure>
+              </div>
+              <div class="col-md-6">
+                <ol>
+                  <li>Open a hypervideo and click the <b>phone button</b> in the player controls. The dialog <b>Pair phones</b> shows a QR code and a link.</li>
+                  <li>Scan the code with a phone's camera, or open the link on the phone.</li>
+                  <li>The phone connects and shows its views. Play the video: the phone follows.</li>
+                </ol>
+                <ul>
+                  <li>The <b>first phone</b> can also control the video: play, pause and seek. That is usually the presenter's. Every other phone only watches, until the switch beside it in the dialog (<b>Can control the video</b>) is turned on.</li>
+                  <li>The dialog lists the phones in the order they paired and can <b>disconnect</b> one. <b>Stop pairing</b> ends all connections; the code is then no longer valid.</li>
+                  <li>A phone that loses its connection reconnects by itself.</li>
+                  <li>The pairing button is offered on computers, not on phones and tablets. While editing, it is there only while a phone is paired.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <h3 id="phone-views">What the Phone Shows</h3>
+          <div class="card card-body">
+            <div class="row">
+              <div class="col-md-3">
+                <figure class="shot"><a class="shot" href="images/app/phone.webp"><img src="images/app/phone.webp" width="390" height="780" alt="A paired phone with two tabs, Progress and Background; the first lists the questions of the hypervideo and the score" loading="lazy"></a><figcaption>The paired phone: its views are tabs.</figcaption></figure>
+              </div>
+              <div class="col-md-9">
+                <p>What a phone shows is decided per hypervideo, in the <a href="tutorials-editing.html#layout">Layout Editor</a>. Next to the drawing of the player there is a phone: the <b>Paired phone</b> area. Drag content views into it as into any other area.</p>
+                <figure class="shot"><a class="shot" href="images/app/edit-layout-phone.webp"><img src="images/app/edit-layout-phone.webp" width="1440" height="810" alt="The Layout Editor with a phone beside the drawing of the player, holding the views for paired phones" loading="lazy"></a><figcaption>The Layout Editor with the <b>Paired phone</b> area.</figcaption></figure>
+                <ul>
+                  <li>Without any views, the phone shows nothing (and says so). What appears on the phones is always set on purpose.</li>
+                  <li>Several views become tabs; the phone opens on the first one.</li>
+                  <li>A large <b>Annotations</b> view shows the annotations at full size, one after the other, following the playback. Viewers can swipe through them; <b>Play from here</b> on an annotation sends the player there. A strip of thumbnails below shows where they are.</li>
+                  <li>Text Transcript, Chapters and Quiz Results views work on the phone as well. Overlays stay on the video: they are not phone content.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <h3 id="phone-quizzes">Questions on the Phones</h3>
+          <div class="card card-body">
+            <div class="row">
+              <div class="col-md-9">
+                <p>A <b>quiz annotation</b> among the phones' views is asked on the phones. When playback reaches it, the player pauses, every phone shows the question, and the player shows the answers as they come in. Every paired phone may answer, also those that cannot control the video. The majority decides what happens next: go on, stay paused, jump to another part or another hypervideo.</p>
+                <p class="mb-0">A <b>Quiz Results</b> view among the phones' views shows every phone what the room has answered so far. How to set up such votes is described in <a href="tutorials-quizzes.html#votes">Quizzes &amp; Interaction</a>.</p>
+              </div>
+              <div class="col-md-3">
+                <figure class="shot"><a class="shot" href="images/app/phone-quiz.webp"><img src="images/app/phone-quiz.webp" width="390" height="780" alt="A phone showing a question with three answers and a countdown" loading="lazy"></a><figcaption>A question with its countdown.</figcaption></figure>
+              </div>
+            </div>
+          </div>
+
+          <h3 id="setup">Setting It Up</h3>
+          <div class="card card-body">
+            <div class="row">
+              <div class="col-md-6">
+                <p>Pairing needs one thing FrameTrail does not bring along: a <b>pairing broker</b>. This is a small web service through which the phone and the player find each other. It only passes the connection setup on; the video's content never goes through it. An admin sets it under <a href="tutorials-usermanagement.html#administration">Administration</a> → <b>Advanced Settings</b>:</p>
+                <ul>
+                  <li><b>Pairing broker URL</b>: the address of the broker. Empty means no pairing.</li>
+                  <li><b>Show the pairing button in the player controls</b></li>
+                  <li><b>Page for phones</b>: the page a phone opens. Empty means <code>companion.html</code> next to the player page, which is part of every FrameTrail release. A player opened from a local folder or a file has to name a page on the web here.</li>
+                </ul>
+                <p class="mb-0">These settings travel with a project: a project file keeps them, and an exported project offers pairing with the same broker.</p>
+              </div>
+              <div class="col-md-6">
+                <figure class="shot"><a class="shot" href="images/app/admin-advanced.webp"><img src="images/app/admin-advanced.webp" width="940" height="640" alt="Administration, tab Advanced Settings, with the fields Pairing broker URL and Page for phones and the switch Show the pairing button in the player controls" loading="lazy"></a><figcaption><b>Administration</b> → <b>Advanced Settings</b>.</figcaption></figure>
+              </div>
+            </div>
+
+            <h4>The broker</h4>
+            <p>FrameTrail's repository ships a small broker for trying things out and for tests. It needs Node 20 or later and nothing else:</p>
+            <div class="codeSample">
+              <pre class="code">node scripts/pairing-broker.mjs                      # http://localhost:8787
+node scripts/pairing-lan.mjs --path /frametrail/     # FrameTrail and the broker on one https address a phone on the same WiFi can reach</pre>
+              <button class="copyBtn btn btn-outline-secondary btn-sm" type="button">copy</button>
+            </div>
+            <p>For production you run a broker of your own. What it has to do is a short HTTP contract ("contract v1") that is declared stable; it is described, with the security model, in <a href="https://github.com/OpenHypervideo/FrameTrail/blob/main/docs/PAIRING.md" target="_blank">docs/PAIRING.md</a>.</p>
+
+            <h4>Good to know</h4>
+            <ul class="mb-0">
+              <li><b>The network matters.</b> Player and phones connect to each other directly. On the same WiFi that works as it is, unless the network keeps its devices apart, as many school and guest networks do. Then, and for phones on mobile data, the broker has to name a STUN or TURN server (e.g. <a href="https://github.com/coturn/coturn" target="_blank">coturn</a>).</li>
+              <li><b>https:</b> a player on an https page needs an https broker.</li>
+              <li><b>Private instances:</b> pairing works there too. Everyone who scans the code sees what the phones show, for as long as pairing is on, so show the code only to those who should.</li>
+              <li><b>Same release on both sides:</b> the page for phones and the player have to come from the same FrameTrail release. With the default <code>companion.html</code> they always do.</li>
+              <li><b>Not in the overview:</b> a phone pairs with an open hypervideo.</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+
+      <hr>
+
+      <div class="row" id="tutorials">
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="installation.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Installation</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-gettingstarted.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Getting Started</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-editing.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Editing Hypervideos</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-overlays.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Overlays &amp; Animation</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-chapters-transcripts.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Chapters &amp; Transcripts</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-quizzes.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Quizzes &amp; Interaction</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle active">
+            <a href="tutorials-companion.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Companion Screen</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-resourcemanager.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Managing Resources</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-managing-data.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Managing Data</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-usermanagement.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Users &amp; Administration</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-advanced.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Advanced Use</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-integration.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Integration</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <footer class="siteFooter">
+      <div class="container">
+        <p>frametrail.org uses <a href="https://matomo.org" target="_blank">Matomo</a>, a privacy-friendly analytics tool running on our own server, without cookies. If you don't want this, <a href="privacy.html#opt-out">you can opt out here</a>.</p>
+        <p><a href="imprint.html">Imprint</a> · <a href="privacy.html">Privacy Policy</a></p>
+      </div>
+    </footer>
+
+  </body>
+</html>

@@ -2,23 +2,24 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <title>FrameTrail - FAQ</title>
+    <title>FrameTrail - Frequently Asked Questions (FAQ)</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="css/bootstrap.css" media="screen">
     <link rel="stylesheet" href="css/style.css" media="screen">
-    <meta name="description" content="Frequently asked questions about FrameTrail — the open source hypervideo tool. Find answers on installation, deployment modes, video formats, FFmpeg, user accounts, forking, and technical questions.">
-    <meta name="keywords" content="FrameTrail FAQ, hypervideo questions, interactive video help, FrameTrail support, video formats, WebVTT subtitles, FFmpeg, deployment modes">
+    <meta name="description" content="Frequently asked questions about FrameTrail, the open source hypervideo tool. Find answers on installation, offline use, file formats, user accounts, working together, export and technical questions.">
+    <meta name="keywords" content="FrameTrail FAQ, hypervideo questions, FrameTrail help, installation, video formats, subtitles, offline, export, single sign-on">
     <link rel="canonical" href="https://frametrail.org/faq.html" />
-    <meta property="og:title" content="FrameTrail - Frequently Asked Questions" />
+    <meta property="og:title" content="FrameTrail - Frequently Asked Questions (FAQ)" />
     <meta property="og:url" content="https://frametrail.org/faq.html" />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://frametrail.org/images/frametrail-screenshot.png" />
-    <meta property="og:description" content="Frequently asked questions about FrameTrail — the open source hypervideo tool. Find answers on installation, usage, file formats, user accounts, and technical questions." />
+    <meta property="og:image" content="https://frametrail.org/images/app/og.png" />
+    <meta property="og:description" content="Frequently asked questions about FrameTrail, the open source hypervideo tool. Find answers on installation, offline use, file formats, user accounts, working together, export and technical questions." />
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@FrameTrail">
-    <meta name="twitter:title" content="FrameTrail - Frequently Asked Questions">
-    <meta name="twitter:description" content="Frequently asked questions about FrameTrail — the open source hypervideo tool. Find answers on installation, usage, file formats, user accounts, and technical questions.">
-    <meta name="twitter:image" content="https://frametrail.org/images/frametrail-screenshot.png">
+    <meta name="twitter:title" content="FrameTrail - Frequently Asked Questions (FAQ)">
+    <meta name="twitter:description" content="Frequently asked questions about FrameTrail, the open source hypervideo tool. Find answers on installation, offline use, file formats, user accounts, working together, export and technical questions.">
+    <meta name="twitter:image" content="https://frametrail.org/images/app/og.png">
+    <link rel="icon" type="image/png" href="favicon.png" />
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -26,18 +27,42 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is a hypervideo?",
+          "name": "What is a \"hypervideo\"?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A hypervideo is an interactive video that enables hyperlinked, non-linear navigation between video fragments. With FrameTrail, we aim to create a hypervideo environment providing a filmic answer to functional intertextuality — think of a World-Wide-Web where interconnected text fragments are replaced by film."
+            "text": "A hypervideo is an interactive video format that enables hyperlinked, non-linear navigation between video fragments. With FrameTrail, we aim to create a hypervideo environment that provides a filmic answer to functional intertextuality — think of a World-Wide-Web where all the interconnected text fragments are replaced by film. Read more on the History and Definition of the hypervideo concept."
           }
         },
         {
           "@type": "Question",
-          "name": "What are the different deployment modes?",
+          "name": "Why \"FrameTrail\"?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "FrameTrail supports three deployment modes: Server mode (requires PHP 7.4+, supports all features including media transcoding and multi-user accounts), Local Folder mode (requires Chrome or Edge, no PHP needed, data saved to a local folder), and In-memory mode (any modern browser, no persistent saves — export via Save As)."
+            "text": "\"Frames\" are the most basic components of film (moving images). A \"Trail\" is in this context the path these frames take when composed to a film sequence (a \"trail of single frames\" if you wish). The term stems from Vannevar Bushs groundbreaking essay \"As We May Think\" (1945) and his description of associative trails in the \"memex\" concept (which laid the foundation for all future hypertext systems, including the World-Wide-Web). By choosing this name, we want to pay tribute to the original hypertext ideas (which contained many great concepts from which only the simplest made it into the WWW) and set the longterm goal to re-invent some of them for film-based hypermedia."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I try FrameTrail without installing it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The examples run in your browser as they are. You can even click Edit in one of them, enter a name and try the editor: your changes stay in your browser tab and are not saved anywhere."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the different ways to run FrameTrail?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There are four — see the Installation guide for the full comparison table: Server — requires PHP 7.4+. Supports everything: saving, user accounts, working together, uploads, and media conversion and thumbnails (with FFmpeg). Local folder — requires Chrome or Edge. No PHP or server needed. Data is saved directly to a folder on your computer. Project file — the whole project in one HTML file that is saved in place (Chrome or Edge) and plays in any browser. You can even embed FrameTrail itself into the file, to get an offline standalone file without any dependencies. In memory — works in any modern browser. Nothing is saved; your work leaves through Export. In addition, a data folder can be put on any static web host or CDN and played from there."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use FrameTrail offline, or give someone a hypervideo as a single file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes to both. Export writes a hypervideo, or a whole project, into one HTML file. With the switch Embed FrameTrail into the file, that file contains the player and editor as well and needs no internet connection and no installation: it opens in any browser, also from a USB stick. Only the media have to be reachable: videos from the web need a connection. For a hypervideo that works entirely offline, keep the video files in a folder named resources next to a project file, or export to a local folder, which takes the media files along. See Managing Data."
           }
         },
         {
@@ -45,63 +70,47 @@
           "name": "The Setup Wizard shows a permission error — what do I do?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The Setup Wizard checks that FrameTrail can write to its directory and the _data/ folder. If it reports a permission error, make the directory writable: chmod -R 755 /path/to/frametrail. On shared hosting, use your control panel or contact your provider."
+            "text": "The Setup Wizard checks that FrameTrail can write to its own directory and the _data/ folder. If it reports a permission error, give the directory to the web server's user and make it writable: chown -R www-data:www-data /path/to/frametrail chmod -R 775 /path/to/frametrail The user is often called www-data; on your server it may have another name. On shared hosting, you may need to set this via your hosting control panel or contact your provider."
           }
         },
         {
           "@type": "Question",
-          "name": "Why does Local Folder mode require Chrome or Edge?",
+          "name": "Why do local folders and project files require Chrome or Edge?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Local Folder mode uses the File System Access API to read and write files directly on your computer. This API is currently only supported by Chromium-based browsers (Chrome and Edge). Firefox does not support it. If you need Firefox support, use Server mode instead."
+            "text": "Saving to a folder or into a file on your computer uses the File System Access API, which is currently only supported by Chromium-based browsers (Chrome and Edge). Firefox and Safari do not support it. They still play project files, and let you edit them in memory and export the result. If you need to save in those browsers, use FrameTrail on a server."
           }
         },
         {
           "@type": "Question",
-          "name": "Does video upload require a specific format?",
+          "name": "Can I restrict who sees my hypervideos?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "In server mode with FFmpeg installed, FrameTrail transcodes uploaded videos automatically — you can upload most common formats. In local folder or in-memory mode, the browser plays the file directly, so MP4 with H.264 encoding is recommended for broadest compatibility."
+            "text": "Yes, on a server. With Private instance switched on (in the Setup Wizard, or later in Administration → Advanced Settings), visitors have to log in before they see anything, the uploaded media included, and nobody can edit as a guest. With Apache this works out of the box; nginx needs a rule of its own. FrameTrail checks whether your server enforces it and warns you if not. See Users & Administration."
           }
         },
         {
           "@type": "Question",
-          "name": "What images can I upload?",
+          "name": "Can people sign in with the account of our university, LMS or platform?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "You can upload files with the following extensions: jpg, jpeg, gif, and png."
+            "text": "Yes. A FrameTrail server can leave the sign-in to an OpenID Connect provider (Keycloak, Microsoft Entra ID, Shibboleth with an OIDC front end, Moodle, ILIAS and others), or accept visitors that your own platform hands over with a signed token. LTI 1.3 is not implemented yet. See Integration."
           }
         },
         {
           "@type": "Question",
-          "name": "What subtitle formats can I use?",
+          "name": "Which languages does the interface come in?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "FrameTrail supports the WebVTT (.vtt) subtitle format. You can convert existing SRT files using FFmpeg: ffmpeg -i input.srt output.vtt"
+            "text": "English, German and French. An admin chooses the language for the whole instance in Administration → Advanced Settings → Language. Your content can be in any language, and transcripts can exist in several languages side by side."
           }
         },
         {
           "@type": "Question",
-          "name": "Why can I not login?",
+          "name": "Why does [...] not work?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "If you see the message 'User is not active. Please contact an admin!', your account has been registered but needs to be activated by an administrator before you can login."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What happens when I fork a Hypervideo?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "By forking a hypervideo, you create a copy that you completely own and can fully edit. A reference to the original is kept, similar to forking in open source software development."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I export a Hypervideo or entire project?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes — use the built-in Save As feature to download hypervideos as JSON or ZIP, export a standalone HTML file that plays in any browser, use the server-side ZIP export endpoint, or simply copy the /_data folder to another FrameTrail instance."
+            "text": "FrameTrail has been developed as a simple tool requiring only little knowledge and effort to set up and extend. On the contrary, you as a user have to take care of web-ready data formats and a suitable technical environment (i.e. small images, correctly encoded video files and a modern browser). If you think you did everything right and still experience problems, please inform us of bugs or any other issues you have."
           }
         },
         {
@@ -109,7 +118,95 @@
           "name": "Why is everything so slow?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "You most likely added many webpage resources. Every webpage added as an annotation or overlay needs to be fully loaded in the browser, similar to opening multiple websites at once."
+            "text": "You most likely added many webpage resources. While there is generally no limit, please keep in mind that every webpage you add as annotation or overlay needs to be fully loaded in the browser. So if you add 30 webpage resources to your hypervideo, this is similar to opening 30 websites at once in one browser window. Some websites need more browser performance than others. Under extreme circumstances, a single website can be enough to crash the entire application. As we obviously don't have control over external webpages, just check if it gets better when you remove certain webpage resources from the hypervideo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does video upload require a specific format?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on how you run FrameTrail: Server with FFmpeg: FrameTrail converts uploaded videos on the server, so you can upload most common formats (MP4, WebM, MOV, AVI, MKV, etc.). It also makes the thumbnails and the small preview pictures shown while scrubbing. Server without FFmpeg, or a local folder: The browser plays the file as it is. Use MP4 with H.264 encoding for the broadest browser compatibility. Recommended settings: 720p, 25 fps, ~3 Mbit/s bitrate. Videos that are already on the web (a file, an HLS stream, YouTube, Vimeo and other platforms) are added by their address and need no upload at all."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What images can I upload?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can use files with the ending \"jpg\", \"jpeg\", \"gif\", \"png\", \"webp\", \"avif\" and \"svg\". Keep file sizes small for smooth playback — images should generally be under 500 KB."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What subtitle formats can I use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "WebVTT (.vtt) and SubRip (.srt) files are both read by the Transcripts editor; there is no need to convert anything. You can also start a transcript empty and type it while the video plays, or have it generated if your installation has an extension for that. See Chapters & Transcripts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where can I upload [Word (.docx), PowerPoint (.pptx), etc.] files?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "FrameTrail is a web application. This means you can only work with files which are \"web-ready\" / can be displayed in a browser. Please stick with the formats offered within the upload interface; documents and slides can be added as PDF."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why can I not login?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Did you login with the right credentials, but a message says: \"You are not activated. Please contact an admin!\"? This means that you have successfully been registered, but the instance requires that new accounts are activated by an administrator before they can log in. The same goes for an account an administrator has deactivated."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens when I duplicate (\"fork\") a Hypervideo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hypervideos are managed by their authors: other users can add their own annotations to them, but cannot change the overlays, chapters, transcripts or layout. With Duplicate Hypervideo (a button on each hypervideo of the overview while editing) you create a copy for yourself that you completely own and are fully able to edit. This used to be called \"forking\", a term that stems from open source software development."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can several people work on the same hypervideo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, on a server. Everyone has their own annotations, so any number of people can annotate the same hypervideo at the same time. The overlays, chapters, transcripts and layout are edited by one person at a time: FrameTrail shows who else is there, locks what someone is editing, tells you when something has changed, and never overwrites someone else's changes silently. See Working Together."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can an audience take part with their phones?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Phones pair with the player by scanning a QR code, without an app or a login. They then show what you chose for them (annotations, the transcript, chapters) in step with the video, and when the video reaches a question, everyone answers on their phone and the majority decides how it goes on. This needs a small pairing service set up by an admin. See Companion Screen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I export a Hypervideo / entire project?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes — Export (in the sidebar while editing) takes one hypervideo or the whole project and writes it into a local folder with its media files, or downloads it as an HTML file that plays in any browser, as JSON data, or as a ZIP archive. Import reads all of these into another FrameTrail. To move a whole server, you can also simply copy the _data folder. See the Managing Data tutorial for a complete walkthrough."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the YouTube video not play in my exported HTML file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "YouTube does not allow its player inside pages that are opened from the disk (addresses starting with file://). Put the HTML file on a web server, where it plays, or base the hypervideo on a video file. FrameTrail tells you about this when you choose a YouTube video as the source and when you export."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happened to Code Snippets and to the custom CSS of a hypervideo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Code Snippets edit mode was removed in version 1.4.4. Most of what it was used for needs no code any more: hotspots and quiz answers have actions (open a link, jump to a time or to another hypervideo), and overlays have a Pause switch. Where code is needed, it goes into the events of an overlay (Actions: onReady, onClick, onStart, onEnd) or of the hypervideo (Hypervideo Settings → Advanced Options → Events). Snippets that are stored in your hypervideos still run. The same goes for a hypervideo's own CSS: it is still applied, but new CSS goes into Administration → Global CSS. See Quizzes & Interaction and Advanced Use."
           }
         },
         {
@@ -117,14 +214,28 @@
           "name": "Is FFmpeg required, and how do I install it?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "FFmpeg is optional but required for server-side video transcoding and thumbnail generation in server mode. Without it, thumbnails are generated client-side instead. To check if it is installed, run 'ffmpeg -version' in a terminal. To install: on Debian/Ubuntu use 'sudo apt install ffmpeg', on macOS use 'brew install ffmpeg', or download from ffmpeg.org."
+            "text": "FFmpeg is optional. A server uses it to convert uploaded videos and audio files and to make thumbnails and the preview pictures for scrubbing. Without it, FrameTrail still works — uploaded videos just need to be browser-compatible (MP4/H.264) and thumbnails are made in the browser instead. Check if FFmpeg is installed: ffmpeg -version Install FFmpeg: Debian / Ubuntu: sudo apt install ffmpeg macOS (Homebrew): brew install ffmpeg Windows: Download from ffmpeg.org/download.html and add it to your PATH. Docker: build the image with --build-arg WITH_FFMPEG=true."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which other services does FrameTrail contact?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "FrameTrail itself runs on your server or your computer and sends no data to us or to anyone else. A viewer's browser contacts other services only for what a hypervideo shows or an editor uses: Embedded content: a YouTube or Vimeo video, a web page, a post or any other resource from the web is loaded from where it lives. Maps: the map pictures of locations come from OpenStreetMap, OpenStreetMap France or OpenTopoMap, depending on the map style; the place search in the editor asks OpenStreetMap's Nominatim service. Wikipedia: the preview of a Wikipedia article is fetched from Wikipedia. Image search in the editor asks Openverse. Exported HTML files load FrameTrail from the jsDelivr CDN, unless you embed FrameTrail into the file. Paired phones use the pairing service the admin has set up. Adding a resource by its address: a FrameTrail server looks at that address to get the title and a preview picture. A hypervideo made only of your own uploaded files, texts, hotspots and quizzes contacts nobody."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "In which format is my data stored, and can other programs use it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "As plain JSON files in one folder; there is no database. Overlays and annotations follow the W3C Web Annotation model, and every file has a JSON Schema, published at frametrail.org/schemas/1/. Scripts can also work with a running player through its Events, Export and Edit APIs. See Managing Data and Integration."
           }
         }
       ]
     }
     </script>
-
-    <link rel="icon" type="image/png" href="favicon.png" />
 
     <script src="js/bootstrap.bundle.min.js"></script>
     <script src="js/custom.js"></script>
@@ -146,11 +257,21 @@
                     <li><a class="dropdown-item" href="tutorials-gettingstarted.html">Getting Started</a></li>
                     <li><hr class="dropdown-divider"></li>
                     <li><a class="dropdown-item" href="tutorials-editing.html">Editing Hypervideos</a></li>
+                    <li><a class="dropdown-item" href="tutorials-overlays.html">Overlays &amp; Animation</a></li>
+                    <li><a class="dropdown-item" href="tutorials-chapters-transcripts.html">Chapters &amp; Transcripts</a></li>
+                    <li><a class="dropdown-item" href="tutorials-quizzes.html">Quizzes &amp; Interaction</a></li>
+                    <li><a class="dropdown-item" href="tutorials-companion.html">Companion Screen</a></li>
+                    <li><hr class="dropdown-divider"></li>
                     <li><a class="dropdown-item" href="tutorials-resourcemanager.html">Managing Resources</a></li>
                     <li><a class="dropdown-item" href="tutorials-managing-data.html">Managing Data</a></li>
-                    <li><a class="dropdown-item" href="tutorials-usermanagement.html">User Management</a></li>
+                    <li><a class="dropdown-item" href="tutorials-usermanagement.html">Users &amp; Administration</a></li>
+                    <li><hr class="dropdown-divider"></li>
                     <li><a class="dropdown-item" href="tutorials-advanced.html">Advanced Use</a></li>
+                    <li><a class="dropdown-item" href="tutorials-integration.html">Integration</a></li>
                   </ul>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="examples.html">Examples</a>
                 </li>
                 <li class="nav-item">
                   <a class="nav-link active" href="faq.html">FAQ</a>
@@ -195,34 +316,72 @@
             </div>
           </div>
 
+          <div class="card mb-3" id="faq_try">
+            <div class="card-body">
+              <h5 class="card-title">Can I try FrameTrail without installing it?</h5>
+              Yes. The <a href="examples.html">examples</a> run in your browser as they are. You can even click <b>Edit</b> in one of them, enter a name and try the editor: your changes stay in your browser tab and are not saved anywhere.
+            </div>
+          </div>
+
 
           <h3>Installation &amp; Setup</h3>
 
           <div class="card mb-3" id="faq_modes">
             <div class="card-body">
-              <h5 class="card-title">What are the different deployment modes?</h5>
-              FrameTrail supports three deployment modes — see the <a href="installation.html">Installation guide</a> for the full comparison table:
+              <h5 class="card-title">What are the different ways to run FrameTrail?</h5>
+              There are four — see the <a href="installation.html">Installation guide</a> for the full comparison table:
               <ul style="margin-top: 8px; margin-bottom: 0;">
-                <li><b>Server mode</b> — requires PHP 7.4+. Supports all features: persistent saves, multi-user accounts, media transcoding (with FFmpeg), and thumbnail generation.</li>
-                <li><b>Local Folder mode</b> — requires Chrome or Edge. No PHP or server needed. Data is saved directly to a folder on your computer.</li>
-                <li><b>In-memory mode</b> — works in any modern browser. No persistent saves (export via Save As). </li>
+                <li><b>Server</b> — requires PHP 7.4+. Supports everything: saving, user accounts, working together, uploads, and media conversion and thumbnails (with FFmpeg).</li>
+                <li><b>Local folder</b> — requires Chrome or Edge. No PHP or server needed. Data is saved directly to a folder on your computer.</li>
+                <li><b>Project file</b> — the whole project in one HTML file that is saved in place (Chrome or Edge) and plays in any browser. You can even embed FrameTrail itself into the file, to get an offline standalone file without any dependencies.</li>
+                <li><b>In memory</b> — works in any modern browser. Nothing is saved; your work leaves through Export.</li>
               </ul>
+              In addition, a data folder can be put on any static web host or CDN and played from there.
+            </div>
+          </div>
+
+          <div class="card mb-3" id="faq_offline">
+            <div class="card-body">
+              <h5 class="card-title">Can I use FrameTrail offline, or give someone a hypervideo as a single file?</h5>
+              Yes to both. <b>Export</b> writes a hypervideo, or a whole project, into one HTML file. With the switch <b>Embed FrameTrail into the file</b>, that file contains the player and editor as well and needs no internet connection and no installation: it opens in any browser, also from a USB stick. Only the media have to be reachable: videos from the web need a connection. For a hypervideo that works entirely offline, keep the video files in a folder named <code>resources</code> next to a project file, or export to a local folder, which takes the media files along. See <a href="tutorials-managing-data.html#html-file">Managing Data</a>.
             </div>
           </div>
 
           <div class="card mb-3" id="faq_permissions">
             <div class="card-body">
               <h5 class="card-title">The Setup Wizard shows a permission error — what do I do?</h5>
-              The Setup Wizard checks that FrameTrail can write to its own directory and the <code>_data/</code> folder. If it reports a permission error, make the directory writable by the web server:<br><br>
-              <code>chmod -R 755 /path/to/frametrail</code><br><br>
-              On shared hosting, you may need to set this via your hosting control panel or contact your provider.
+              The Setup Wizard checks that FrameTrail can write to its own directory and the <code>_data/</code> folder. If it reports a permission error, give the directory to the web server's user and make it writable:<br><br>
+              <code>chown -R www-data:www-data /path/to/frametrail</code><br>
+              <code>chmod -R 775 /path/to/frametrail</code><br><br>
+              The user is often called <code>www-data</code>; on your server it may have another name. On shared hosting, you may need to set this via your hosting control panel or contact your provider.
             </div>
           </div>
 
           <div class="card mb-3" id="faq_chrome">
             <div class="card-body">
-              <h5 class="card-title">Why does Local Folder mode require Chrome or Edge?</h5>
-              Local Folder mode uses the <a href="https://developer.mozilla.org/en-US/docs/Web/API/File_System_Access_API" target="_blank">File System Access API</a> to read and write files directly on your computer. This API is currently only supported by Chromium-based browsers (Chrome and Edge). Firefox does not support it. If you need Firefox support, use Server mode instead.
+              <h5 class="card-title">Why do local folders and project files require Chrome or Edge?</h5>
+              Saving to a folder or into a file on your computer uses the <a href="https://developer.mozilla.org/en-US/docs/Web/API/File_System_Access_API" target="_blank">File System Access API</a>, which is currently only supported by Chromium-based browsers (Chrome and Edge). Firefox and Safari do not support it. They still play project files, and let you edit them in memory and export the result. If you need to save in those browsers, use FrameTrail on a server.
+            </div>
+          </div>
+
+          <div class="card mb-3" id="faq_private">
+            <div class="card-body">
+              <h5 class="card-title">Can I restrict who sees my hypervideos?</h5>
+              Yes, on a server. With <b>Private instance</b> switched on (in the Setup Wizard, or later in Administration → Advanced Settings), visitors have to log in before they see anything, the uploaded media included, and nobody can edit as a guest. With Apache this works out of the box; nginx needs a rule of its own. FrameTrail checks whether your server enforces it and warns you if not. See <a href="tutorials-usermanagement.html#private">Users &amp; Administration</a>.
+            </div>
+          </div>
+
+          <div class="card mb-3" id="faq_sso">
+            <div class="card-body">
+              <h5 class="card-title">Can people sign in with the account of our university, LMS or platform?</h5>
+              Yes. A FrameTrail server can leave the sign-in to an OpenID Connect provider (Keycloak, Microsoft Entra ID, Shibboleth with an OIDC front end, Moodle, ILIAS and others), or accept visitors that your own platform hands over with a signed token. LTI 1.3 is not implemented yet. See <a href="tutorials-integration.html#sso">Integration</a>.
+            </div>
+          </div>
+
+          <div class="card mb-3" id="faq_languages">
+            <div class="card-body">
+              <h5 class="card-title">Which languages does the interface come in?</h5>
+              English, German and French. An admin chooses the language for the whole instance in Administration → Advanced Settings → <b>Language</b>. Your content can be in any language, and transcripts can exist in several languages side by side.
             </div>
           </div>
 
@@ -240,63 +399,90 @@
             <div class="card-body">
               <h5 class="card-title">Why is everything so slow?</h5>
               You most likely added many webpage resources. While there is generally no limit, please keep in mind that every webpage you add as annotation or overlay needs to be fully loaded in the browser. So if you add 30 webpage resources to your hypervideo, this is similar to opening 30 websites at once in one browser window. <br>
-              Some websites need more browser performance than others. Under extreme circumstances, a single website can be enough to crash the entire application. As we obviously don't have control over external webpages, just check if it get's better when you remove certain webpage resources from the hypervideo.
+              Some websites need more browser performance than others. Under extreme circumstances, a single website can be enough to crash the entire application. As we obviously don't have control over external webpages, just check if it gets better when you remove certain webpage resources from the hypervideo.
             </div>
           </div>
 
           <div class="card mb-3" id="faq23">
             <div class="card-body">
               <h5 class="card-title">Does video upload require a specific format?</h5>
-              It depends on which deployment mode you are using:
+              It depends on how you run FrameTrail:
               <ul style="margin-top: 8px; margin-bottom: 0;">
-                <li><b>Server mode with FFmpeg:</b> FrameTrail transcodes uploaded videos automatically on the server, so you can upload most common formats (MP4, MOV, AVI, MKV, etc.).</li>
-                <li><b>Local Folder or In-memory mode:</b> The browser plays the file directly — no transcoding happens. Use <b>MP4 with H.264 encoding</b> for the broadest browser compatibility. Recommended settings: 720p, 25 fps, ~3 Mbit/s bitrate.</li>
+                <li><b>Server with FFmpeg:</b> FrameTrail converts uploaded videos on the server, so you can upload most common formats (MP4, WebM, MOV, AVI, MKV, etc.). It also makes the thumbnails and the small preview pictures shown while scrubbing.</li>
+                <li><b>Server without FFmpeg, or a local folder:</b> The browser plays the file as it is. Use <b>MP4 with H.264 encoding</b> for the broadest browser compatibility. Recommended settings: 720p, 25 fps, ~3 Mbit/s bitrate.</li>
               </ul>
+              Videos that are already on the web (a file, an HLS stream, YouTube, Vimeo and other platforms) are added by their address and need no upload at all.
             </div>
           </div>
 
           <div class="card mb-3" id="faq26">
             <div class="card-body">
               <h5 class="card-title">What images can I upload?</h5>
-              You can use files with the ending: "jpg", "jpeg", "gif" and "png". Keep file sizes small for smooth playback — images should generally be under 500 KB.
+              You can use files with the ending "jpg", "jpeg", "gif", "png", "webp", "avif" and "svg". Keep file sizes small for smooth playback — images should generally be under 500 KB.
             </div>
           </div>
 
           <div class="card mb-3" id="faq211">
             <div class="card-body">
               <h5 class="card-title">What subtitle formats can I use?</h5>
-              For the subtitles, you have to use files in the <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Video_Text_Tracks_Format" target="_blank">"WebVTT"</a> (.vtt) format. You can convert existing SRT files using FFmpeg:<br>
-              <code>ffmpeg -i input.srt output.vtt</code><br><br>
-              Or use an online converter if you prefer a graphical tool.
+              <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Video_Text_Tracks_Format" target="_blank">WebVTT</a> (.vtt) and SubRip (.srt) files are both read by the <b>Transcripts</b> editor; there is no need to convert anything. You can also start a transcript empty and type it while the video plays, or have it generated if your installation has an extension for that. See <a href="tutorials-chapters-transcripts.html#transcripts">Chapters &amp; Transcripts</a>.
             </div>
           </div>
 
           <div class="card mb-3" id="faq27">
             <div class="card-body">
               <h5 class="card-title">Where can I upload [Word (.docx), PowerPoint (.pptx), etc.] files?</h5>
-              FrameTrail is a web application. This means you can only work with files which are "web-ready" / can be displayed in a browser. Please stick with the formats offered within the upload interface.
+              FrameTrail is a web application. This means you can only work with files which are "web-ready" / can be displayed in a browser. Please stick with the formats offered within the upload interface; documents and slides can be added as PDF.
             </div>
           </div>
 
           <div class="card mb-3" id="faq25">
             <div class="card-body">
               <h5 class="card-title">Why can I not login?</h5>
-              Did you login with the right credentials, but a warning message says: "User is not active. Please contact an admin!"?<br>
-              This means that you have successfully been registered, but a security setting requires that your account is activated by an administrator before you can actually login.
+              Did you login with the right credentials, but a message says: "You are not activated. Please contact an admin!"?<br>
+              This means that you have successfully been registered, but the instance requires that new accounts are activated by an administrator before they can log in. The same goes for an account an administrator has deactivated.
             </div>
           </div>
 
           <div class="card mb-3" id="faq210">
             <div class="card-body">
-              <h5 class="card-title">What happens when I "fork" a Hypervideo?</h5>
-              Hypervideos are managed by their authors, thus a normal user can only "annotate" them but cannot change Overlays or Video Links. By forking a hypervideo, you create a copy for yourself that you completely own and are fully able to edit. As a reference is still kept to the "origin", forking is more than just copying or cloning. The term <a href="https://en.wikipedia.org/wiki/Fork_%28software_development%29" target="_blank">stems from open source software development</a>.
+              <h5 class="card-title">What happens when I duplicate ("fork") a Hypervideo?</h5>
+              Hypervideos are managed by their authors: other users can add their own annotations to them, but cannot change the overlays, chapters, transcripts or layout. With <b>Duplicate Hypervideo</b> (a button on each hypervideo of the overview while editing) you create a copy for yourself that you completely own and are fully able to edit. This used to be called "forking", a term that <a href="https://en.wikipedia.org/wiki/Fork_%28software_development%29" target="_blank">stems from open source software development</a>.
+            </div>
+          </div>
+
+          <div class="card mb-3" id="faq_collab">
+            <div class="card-body">
+              <h5 class="card-title">Can several people work on the same hypervideo?</h5>
+              Yes, on a server. Everyone has their own annotations, so any number of people can annotate the same hypervideo at the same time. The overlays, chapters, transcripts and layout are edited by one person at a time: FrameTrail shows who else is there, locks what someone is editing, tells you when something has changed, and never overwrites someone else's changes silently. See <a href="tutorials-usermanagement.html#collaboration">Working Together</a>.
+            </div>
+          </div>
+
+          <div class="card mb-3" id="faq_phones">
+            <div class="card-body">
+              <h5 class="card-title">Can an audience take part with their phones?</h5>
+              Yes. Phones pair with the player by scanning a QR code, without an app or a login. They then show what you chose for them (annotations, the transcript, chapters) in step with the video, and when the video reaches a question, everyone answers on their phone and the majority decides how it goes on. This needs a small pairing service set up by an admin. See <a href="tutorials-companion.html">Companion Screen</a>.
             </div>
           </div>
 
           <div class="card mb-3" id="faq29">
             <div class="card-body">
               <h5 class="card-title">Can I export a Hypervideo / entire project?</h5>
-              Yes — use the built-in <b>Save As</b> feature to download hypervideos as JSON or ZIP, export a standalone HTML file, or simply copy the <code>/_data</code> folder to another FrameTrail instance. In server mode, a server-side ZIP export is also available. See the <a href="tutorials-managing-data.html">Managing Data</a> tutorial for a complete walkthrough.
+              Yes — <b>Export</b> (in the sidebar while editing) takes one hypervideo or the whole project and writes it into a local folder with its media files, or downloads it as an HTML file that plays in any browser, as JSON data, or as a ZIP archive. <b>Import</b> reads all of these into another FrameTrail. To move a whole server, you can also simply copy the <code>_data</code> folder. See the <a href="tutorials-managing-data.html">Managing Data</a> tutorial for a complete walkthrough.
+            </div>
+          </div>
+
+          <div class="card mb-3" id="faq_youtube">
+            <div class="card-body">
+              <h5 class="card-title">Why does the YouTube video not play in my exported HTML file?</h5>
+              YouTube does not allow its player inside pages that are opened from the disk (addresses starting with <code>file://</code>). Put the HTML file on a web server, where it plays, or base the hypervideo on a video file. FrameTrail tells you about this when you choose a YouTube video as the source and when you export.
+            </div>
+          </div>
+
+          <div class="card mb-3" id="faq_codesnippets">
+            <div class="card-body">
+              <h5 class="card-title">What happened to Code Snippets and to the custom CSS of a hypervideo?</h5>
+              The <b>Code Snippets</b> edit mode was removed in version 1.4.4. Most of what it was used for needs no code any more: hotspots and quiz answers have actions (open a link, jump to a time or to another hypervideo), and overlays have a Pause switch. Where code is needed, it goes into the events of an overlay (<b>Actions</b>: onReady, onClick, onStart, onEnd) or of the hypervideo (Hypervideo Settings → Advanced Options → <b>Events</b>). Snippets that are stored in your hypervideos still run. The same goes for a hypervideo's own CSS: it is still applied, but new CSS goes into Administration → <b>Global CSS</b>. See <a href="tutorials-quizzes.html#event-code">Quizzes &amp; Interaction</a> and <a href="tutorials-advanced.html">Advanced Use</a>.
             </div>
           </div>
 
@@ -305,7 +491,7 @@
           <div class="card mb-3" id="faq_ffmpeg">
             <div class="card-body">
               <h5 class="card-title">Is FFmpeg required, and how do I install it?</h5>
-              FFmpeg is <b>optional</b> but required for server-side video transcoding and thumbnail generation in server mode. Without it, FrameTrail still works — uploaded videos just need to be browser-compatible (MP4/H.264) and thumbnails will be generated client-side instead.<br><br>
+              FFmpeg is <b>optional</b>. A server uses it to convert uploaded videos and audio files and to make thumbnails and the preview pictures for scrubbing. Without it, FrameTrail still works — uploaded videos just need to be browser-compatible (MP4/H.264) and thumbnails are made in the browser instead.<br><br>
               <b>Check if FFmpeg is installed:</b><br>
               <code>ffmpeg -version</code><br><br>
               <b>Install FFmpeg:</b>
@@ -313,7 +499,32 @@
                 <li><b>Debian / Ubuntu:</b> <code>sudo apt install ffmpeg</code></li>
                 <li><b>macOS (Homebrew):</b> <code>brew install ffmpeg</code></li>
                 <li><b>Windows:</b> Download from <a href="https://ffmpeg.org/download.html" target="_blank">ffmpeg.org/download.html</a> and add it to your PATH.</li>
+                <li><b>Docker:</b> build the image with <code>--build-arg WITH_FFMPEG=true</code>.</li>
               </ul>
+            </div>
+          </div>
+
+          <div class="card mb-3" id="faq_services">
+            <div class="card-body">
+              <h5 class="card-title">Which other services does FrameTrail contact?</h5>
+              FrameTrail itself runs on your server or your computer and sends no data to us or to anyone else. A viewer's browser contacts other services only for what a hypervideo shows or an editor uses:
+              <ul style="margin-top: 8px; margin-bottom: 0;">
+                <li><b>Embedded content:</b> a YouTube or Vimeo video, a web page, a post or any other resource from the web is loaded from where it lives.</li>
+                <li><b>Maps:</b> the map pictures of locations come from OpenStreetMap, OpenStreetMap France or OpenTopoMap, depending on the map style; the place search in the editor asks OpenStreetMap's Nominatim service.</li>
+                <li><b>Wikipedia:</b> the preview of a Wikipedia article is fetched from Wikipedia.</li>
+                <li><b>Image search</b> in the editor asks Openverse.</li>
+                <li><b>Exported HTML files</b> load FrameTrail from the jsDelivr CDN, unless you embed FrameTrail into the file.</li>
+                <li><b>Paired phones</b> use the pairing service the admin has set up.</li>
+                <li><b>Adding a resource by its address:</b> a FrameTrail server looks at that address to get the title and a preview picture.</li>
+              </ul>
+              A hypervideo made only of your own uploaded files, texts, hotspots and quizzes contacts nobody.
+            </div>
+          </div>
+
+          <div class="card mb-3" id="faq_formats">
+            <div class="card-body">
+              <h5 class="card-title">In which format is my data stored, and can other programs use it?</h5>
+              As plain JSON files in one folder; there is no database. Overlays and annotations follow the W3C Web Annotation model, and every file has a JSON Schema, published at <a href="schemas/1/">frametrail.org/schemas/1/</a>. Scripts can also work with a running player through its Events, Export and Edit APIs. See <a href="tutorials-managing-data.html#data-folder">Managing Data</a> and <a href="tutorials-integration.html#data">Integration</a>.
             </div>
           </div>
 
@@ -321,7 +532,7 @@
 
         <div class="col-md-3">
           <h3>What if my question is not answered here?</h3>
-          <p>Open an issue on <a href="https://github.com/OpenHypervideo/FrameTrail" target="_blank">GitHub</a>.</p>
+          <p>Have a look at the <a href="tutorials-gettingstarted.html">tutorials</a>, or open an issue on <a href="https://github.com/OpenHypervideo/FrameTrail" target="_blank">GitHub</a>.</p>
         </div>
 
       </div>

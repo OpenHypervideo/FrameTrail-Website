@@ -6,19 +6,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="css/bootstrap.css" media="screen">
     <link rel="stylesheet" href="css/style.css" media="screen">
-    <meta name="description" content="Learn how to edit hypervideos in FrameTrail: enter edit mode, create new hypervideos, manage edit modes, and add overlays, annotations, and video links step by step.">
-    <meta name="keywords" content="FrameTrail editing tutorial, create hypervideo, edit mode, overlays, video links, interactive video editing">
+    <meta name="description" content="Learn how to edit hypervideos in FrameTrail: create a hypervideo, add overlays and annotations, arrange the layout, set up the overview map, and save, undo and preview your work.">
+    <meta name="keywords" content="FrameTrail editing tutorial, create hypervideo, edit mode, overlays, annotations, layout editor, overview map, autosave, interactive video editing">
     <link rel="canonical" href="https://frametrail.org/tutorials-editing.html" />
     <meta property="og:title" content="FrameTrail - Editing Hypervideos Tutorial" />
     <meta property="og:url" content="https://frametrail.org/tutorials-editing.html" />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://frametrail.org/images/frametrail-screenshot.png" />
-    <meta property="og:description" content="Learn how to edit hypervideos in FrameTrail: enter edit mode, create new hypervideos, manage edit modes, and add overlays, annotations, and video links step by step." />
+    <meta property="og:image" content="https://frametrail.org/images/app/og.png" />
+    <meta property="og:description" content="Learn how to edit hypervideos in FrameTrail: create a hypervideo, add overlays and annotations, arrange the layout, set up the overview map, and save, undo and preview your work." />
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@FrameTrail">
     <meta name="twitter:title" content="FrameTrail - Editing Hypervideos Tutorial">
-    <meta name="twitter:description" content="Learn how to edit hypervideos in FrameTrail: enter edit mode, create new hypervideos, manage edit modes, and add overlays, annotations, and video links step by step.">
-    <meta name="twitter:image" content="https://frametrail.org/images/frametrail-screenshot.png">
+    <meta name="twitter:description" content="Learn how to edit hypervideos in FrameTrail: create a hypervideo, add overlays and annotations, arrange the layout, set up the overview map, and save, undo and preview your work.">
+    <meta name="twitter:image" content="https://frametrail.org/images/app/og.png">
     <link rel="icon" type="image/png" href="favicon.png" />
     <script type="application/ld+json">
     {
@@ -51,11 +51,21 @@
                     <li><a class="dropdown-item" href="tutorials-gettingstarted.html">Getting Started</a></li>
                     <li><hr class="dropdown-divider"></li>
                     <li><a class="dropdown-item active" href="tutorials-editing.html">Editing Hypervideos</a></li>
+                    <li><a class="dropdown-item" href="tutorials-overlays.html">Overlays &amp; Animation</a></li>
+                    <li><a class="dropdown-item" href="tutorials-chapters-transcripts.html">Chapters &amp; Transcripts</a></li>
+                    <li><a class="dropdown-item" href="tutorials-quizzes.html">Quizzes &amp; Interaction</a></li>
+                    <li><a class="dropdown-item" href="tutorials-companion.html">Companion Screen</a></li>
+                    <li><hr class="dropdown-divider"></li>
                     <li><a class="dropdown-item" href="tutorials-resourcemanager.html">Managing Resources</a></li>
                     <li><a class="dropdown-item" href="tutorials-managing-data.html">Managing Data</a></li>
-                    <li><a class="dropdown-item" href="tutorials-usermanagement.html">User Management</a></li>
+                    <li><a class="dropdown-item" href="tutorials-usermanagement.html">Users &amp; Administration</a></li>
+                    <li><hr class="dropdown-divider"></li>
                     <li><a class="dropdown-item" href="tutorials-advanced.html">Advanced Use</a></li>
+                    <li><a class="dropdown-item" href="tutorials-integration.html">Integration</a></li>
                   </ul>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="examples.html">Examples</a>
                 </li>
                 <li class="nav-item">
                   <a class="nav-link" href="faq.html">FAQ</a>
@@ -75,103 +85,210 @@
       <h2 class="logoHeadline">Tutorials - Editing Hypervideos</h2>
 
       <div class="row">
-        <div class="col-md-12">
+        <div class="col-md-9">
 
           <h3>Entering Edit Mode</h3>
           <div class="card card-body">
-            To start editing, click the <b>Edit</b> button in the top-right corner of the player. How you authenticate depends on the deployment mode — see <a href="tutorials-usermanagement.html#logging-in">Logging In</a> for details. Once authenticated, a sidebar opens with the different edit modes.
+            <p>To start editing, click the <b>Edit</b> button in the top-right corner of the player. How you identify yourself depends on how FrameTrail runs: on a server you log in or continue as a guest, everywhere else you enter a name. See <a href="tutorials-usermanagement.html#logging-in">Logging In</a> for details.</p>
+            <p class="mb-0">The player then becomes the editor: a sidebar appears on the left with <b>Save</b>, <b>Export</b>, <b>Undo</b>, <b>Redo</b> and the edit modes, and the title bar gets the buttons for settings and resources. The same button, now a check mark, leaves edit mode again (<b>Leave Edit Mode</b>).</p>
           </div>
 
+        </div>
+
+        <div class="col-md-3">
+          <h3>On this page</h3>
+          <div class="card card-body">
+            <ul class="mb-0">
+              <li><a href="#create">Creating a hypervideo</a></li>
+              <li><a href="#edit-modes">Edit modes</a></li>
+              <li><a href="#overlays">Overlays</a></li>
+              <li><a href="#annotations">Annotations</a></li>
+              <li><a href="#layout">Layout</a></li>
+              <li><a href="#overview-map">Overview map</a></li>
+              <li><a href="#saving">Saving, undo, sharing</a></li>
+            </ul>
+          </div>
         </div>
       </div>
 
       <div class="row">
         <div class="col-md-12">
 
-          <h3>Creating a New Hypervideo</h3>
+          <h3 id="create">Creating a New Hypervideo</h3>
           <div class="card card-body">
-            <div class="row align-items-center">
+            <div class="row">
               <div class="col-md-6">
                 <ol>
-                  <li>In edit mode, click <b>"New Hypervideo"</b> in the titlebar.</li>
-                  <li>Give your hypervideo a title and description.</li>
-                  <li>Choose a <b>video source</b>. FrameTrail supports:
+                  <li>In edit mode, go to the <b>overview</b> (the button at the top of the sidebar).</li>
+                  <li>Click <b>Create Hypervideo</b> in the sidebar, or the dashed <b>Create Hypervideo</b> tile at the end of the grid.</li>
+                  <li>Give your hypervideo a <b>Title</b>.</li>
+                  <li>Choose what it is based on:
                     <ul>
-                      <li><b>HTML5 video</b> — upload a file or link to a direct video URL (MP4, HLS)</li>
-                      <li><b>YouTube</b> — paste a YouTube URL</li>
-                      <li><b>Vimeo</b> — paste a Vimeo URL</li>
-                      <li><b>Time-based container</b> — a virtual video with a set duration but no video source, useful for purely annotation-driven content</li>
+                      <li><b>Choose Video Source</b>: one of the videos of your resource library: uploaded video files (MP4, WebM), links to video files and HLS streams, YouTube and Vimeo videos. <b>Add new video</b> uploads a video file on the spot; a video from the web is added to the library first, with <b>Paste URL</b> (see <a href="tutorials-resourcemanager.html">Managing Resources</a>).</li>
+                      <li><b>No Source / Empty Video</b>: just a duration (at least 4 seconds) and no video at all, for purely time-based content such as presentations.</li>
                     </ul>
                   </li>
-                  <li>Click <b>Create</b>. FrameTrail will open the new hypervideo in the editor.</li>
+                  <li>Click <b>Create Hypervideo</b>.</li>
                 </ol>
+                <p class="mb-0"><em>Note: a hypervideo based on a YouTube video does not play from an exported HTML file that is opened from the disk; YouTube prevents that. From a web server it works.</em></p>
               </div>
               <div class="col-md-6">
-                <img class="full-width" src="images/frametrail-create-hypervideo.png"/>
+                <figure class="shot"><a class="shot" href="images/app/create-hypervideo.webp"><img src="images/app/create-hypervideo.webp" width="870" height="640" alt="The dialog of Create Hypervideo: a title field, the tabs Choose Video Source and No Source / Empty Video, the videos of the library" loading="lazy"></a><figcaption>The dialog of <b>Create Hypervideo</b>.</figcaption></figure>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6">
+                <figure class="shot"><a class="shot" href="images/app/overview-edit.webp"><img src="images/app/overview-edit.webp" width="1600" height="900" alt="The overview in edit mode: Create Hypervideo, Import and Export in the sidebar, buttons for settings, duplicating and deleting on every hypervideo, and a dashed Create Hypervideo tile" loading="lazy"></a><figcaption>The overview in edit mode.</figcaption></figure>
+              </div>
+              <div class="col-md-6">
+                <p>While editing, every hypervideo in the overview has three buttons:</p>
+                <ul>
+                  <li>the pencil opens its <b>Hypervideo Settings</b>;</li>
+                  <li><b>Duplicate Hypervideo</b> makes a copy that belongs to you (<a href="faq.html#faq210">what does that mean?</a>);</li>
+                  <li>the bin deletes it, after you have typed its title once more.</li>
+                </ul>
+                <p class="mb-0">Next to <b>Create Hypervideo</b>, the sidebar has <b>Import</b> and <b>Export</b>: see <a href="tutorials-managing-data.html">Managing Data</a>. Creating and deleting hypervideos needs a place to save them: a server account, a local folder or a project file. A guest on a server edits what is there.</p>
               </div>
             </div>
           </div>
 
-          <h3>Edit Modes</h3>
+          <h3 id="settings">Hypervideo Settings</h3>
           <div class="card card-body">
-            <p>The sidebar exposes three edit modes — <b>Overlays</b>, <b>Annotations</b>, and <b>Code Snippets</b> — each with its own timeline. Switch between them using the tabs at the top of the sidebar. For a conceptual overview of the differences, see <a href="tutorials-gettingstarted.html">Getting Started</a>.</p>
+            <div class="row">
+              <div class="col-md-6">
+                <p>The pencil next to the title opens the <b>Hypervideo Settings</b>. Here you change the <b>Title</b> and the <b>video source</b> (when the new video is shorter, FrameTrail tells you which overlays will be cut or dropped). <b>Advanced Options</b> holds the rest:</p>
+                <ul>
+                  <li><b>Auto-hide controls when inactive</b></li>
+                  <li><b>Autoplay</b>: the hypervideo starts by itself when a viewer gets to it from the overview or from another hypervideo. A freshly loaded page still waits for the play button.</li>
+                  <li><b>Poster Frame</b>: an image of your library that is shown before playback starts.</li>
+                  <li><b>Events</b>: JavaScript that runs when the hypervideo is ready, plays, pauses or ends. See <a href="tutorials-quizzes.html#event-code">Quizzes &amp; Interaction</a>.</li>
+                </ul>
+                <p class="mb-0">Subtitles, the layout and the color theme are not in this dialog: transcripts have <a href="tutorials-chapters-transcripts.html">their own editor</a>, the layout has the <a href="#layout">Layout Editor</a>, and the theme is the same for the whole instance (<a href="tutorials-usermanagement.html#administration">Administration</a>).</p>
+              </div>
+              <div class="col-md-6">
+                <figure class="shot"><a class="shot" href="images/app/hypervideo-settings.webp"><img src="images/app/hypervideo-settings.webp" width="870" height="640" alt="Hypervideo Settings: the title, the tabs Choose Video Source and No Source / Empty Video, the videos of the library, and Advanced Options" loading="lazy"></a><figcaption><b>Hypervideo Settings</b>.</figcaption></figure>
+                <figure class="shot"><a class="shot" href="images/app/hypervideo-settings-advanced.webp"><img src="images/app/hypervideo-settings-advanced.webp" width="870" height="640" alt="Hypervideo Settings with its Advanced Options: Auto-hide controls, Autoplay, Poster Frame and Events" loading="lazy"></a><figcaption><b>Hypervideo Settings</b> → <b>Advanced Options</b>.</figcaption></figure>
+              </div>
+            </div>
           </div>
 
-          <h3>Overlays Edit Mode</h3>
+          <h3 id="edit-modes">Edit Modes</h3>
           <div class="card card-body">
-            <p>Overlays are placed <b>on top of the video</b> and are visible to all users. Only <a href="tutorials-usermanagement.html#user-roles">admin users</a> can add or edit overlays.</p>
-
-            <h4>Adding an Overlay</h4>
-            <ol>
-              <li>Switch to the <b>Overlays</b> edit mode.</li>
-              <li>Drag a resource from the Resource Panel onto the overlay timeline, or click <b>"Add Overlay"</b> and select a resource.</li>
-              <li>Set the <b>start time</b> and <b>duration</b> by dragging the item's edges on the timeline.</li>
-              <li>In the video area, drag the overlay to its <b>position</b> and resize it as needed.</li>
-            </ol>
-
-            <h4>Custom HTML Overlays</h4>
-            <p>In the "Custom HTML" tab, you can create overlays containing any HTML markup — useful for styled text, buttons, or embedded content not covered by built-in resource types.</p>
-
-            <h4>Hotspot / Link</h4>
-            <p>The <b>Hotspot / Link</b> overlay type defines a clickable area on the video that links to a point of time in another hypervideo. This allows you to build branching narratives.</p>
+            <p>The buttons in the lower part of the sidebar switch between six edit modes: <b>Preview</b>, <b>Layout Editor</b>, <b>Overlays</b>, <b>Chapters</b>, <b>Transcripts</b> and <b>My Annotations</b>. Extensions can add modes of their own. For what each kind of content is, see <a href="tutorials-gettingstarted.html#content-kinds">Getting Started</a>.</p>
+            <p>The timeline editors work alike:</p>
+            <ul class="mb-0">
+              <li>A <b>click</b> selects an item and shows its properties, without moving the playhead. A <b>double-click</b> jumps to the item. <b>Esc</b> deselects.</li>
+              <li>Drag an item in the timeline to move it in time, and drag its edges to change when it starts and ends. <b>Start</b> and <b>End</b> can also be typed.</li>
+              <li>Next to Start and End, the <b>Pause</b> switch makes the video pause when the item starts. New quizzes and hotspots have it switched on.</li>
+              <li>The buttons above the timeline zoom it (<b>Fit</b>, 2x, 4x, 8x).</li>
+            </ul>
           </div>
 
-          <h3>Annotations Edit Mode</h3>
+          <h3 id="overlays">Adding Overlays</h3>
           <div class="card card-body">
-            <p>Annotations are user-specific supporting materials displayed <b>outside the video area</b> in the Layout Areas. Every user manages their own set of annotations independently.</p>
-            <ol>
-              <li>Switch to the <b>Annotations</b> edit mode.</li>
-              <li>Drag a resource from the Resource Panel onto the annotations timeline, or click <b>"Add Annotation"</b>.</li>
-              <li>Set the start time and duration on the timeline.</li>
-            </ol>
-            <p>You can also browse and reuse annotations created by other users: open the <b>"Annotations of other Users"</b> tab for an overview of all annotation sets for the current hypervideo.</p>
+            <div class="row">
+              <div class="col-md-5">
+                <p>Overlays are placed <b>on top of the video</b> and are the same for all viewers. They can be edited by the hypervideo's creator and by <a href="tutorials-usermanagement.html#user-roles">admins</a>.</p>
+                <ol>
+                  <li>Switch to the <b>Overlays</b> edit mode.</li>
+                  <li>The <b>Add</b> tab has two sources: <b>Choose Resource</b> (your library) and <b>Custom Overlay</b> (a gallery of ready-made texts, shapes, hotspots, quizzes, charts and more).</li>
+                  <li><b>Drag a tile into the video</b>, to where the overlay should be.</li>
+                  <li>Drag and resize it on the video; set its time in the timeline.</li>
+                  <li>Its properties appear in the panel beside the video: look, action, animation.</li>
+                </ol>
+                <p class="mb-0">All of this in detail: <a href="tutorials-overlays.html">Overlays &amp; Animation</a>.</p>
+              </div>
+              <div class="col-md-7">
+                <figure class="shot"><a class="shot" href="images/app/edit-overlays.webp"><img src="images/app/edit-overlays.webp" width="1600" height="900" alt="The Overlays edit mode: a painting with outlined hotspots and labels, the Custom Overlay gallery beside it and the overlay timeline below" loading="lazy"></a><figcaption>The <b>Overlays</b> mode with the <b>Custom Overlay</b> gallery.</figcaption></figure>
+              </div>
+            </div>
           </div>
 
-          <h3>Code Snippets Edit Mode</h3>
+          <h3 id="annotations">Adding Annotations</h3>
           <div class="card card-body">
-            <p>Code Snippets let you define <b>JavaScript code</b> that is executed automatically at a specific point in the video. Switch to the <b>Code Snippets</b> edit mode, then:</p>
-            <ol>
-              <li>Click <b>"Add Code Snippet"</b> and set the timestamp at which it should fire.</li>
-              <li>Write your JavaScript in the built-in code editor.</li>
-            </ol>
-            <p>Code Snippets are shared across all users and can only be added or edited by <a href="tutorials-usermanagement.html#user-roles">admin users</a>. See <a href="tutorials-advanced.html">Advanced Use</a> for ready-to-use code snippet examples.</p>
+            <div class="row">
+              <div class="col-md-5">
+                <p>Annotations are supporting materials displayed <b>outside the video</b>, in the views of the layout. Every user has their own set and edits only that.</p>
+                <ol>
+                  <li>Switch to <b>My Annotations</b>.</li>
+                  <li>Drag a resource from <b>Choose Resource</b>, or a tile from <b>Custom Annotation</b> (Text, Custom HTML, Quiz, Location), <b>into your timeline</b>.</li>
+                  <li>Set its start and end in the timeline.</li>
+                  <li>Select it to give it <b>Tags</b>. Type a new name to create a tag on the spot.</li>
+                </ol>
+                <p>The <b>Display</b> tab of an annotation shows a small drawing of the layout with the areas and views that will show it. If no view shows it (because the layout has no Annotations view yet, or its filters leave the annotation out), FrameTrail says so there.</p>
+                <p class="mb-0">Below your own timeline you see the annotations of other users. Drag one into your timeline to get a copy of your own.</p>
+              </div>
+              <div class="col-md-7">
+                <figure class="shot"><a class="shot" href="images/app/edit-annotation.webp"><img src="images/app/edit-annotation.webp" width="1600" height="900" alt="A selected annotation in My Annotations: start and end time, the Pause switch, tags, and the Display tab with a drawing of the layout" loading="lazy"></a><figcaption>A selected annotation: times, tags, and where it will be shown.</figcaption></figure>
+              </div>
+            </div>
           </div>
 
-          <h3>Subtitles</h3>
+          <h3 id="layout">Arranging the Layout</h3>
           <div class="card card-body">
-            <p>FrameTrail supports subtitle tracks in <b>WebVTT (.vtt)</b> format, synchronized with the video. See the <a href="faq.html#faq211">FAQ on subtitle formats</a> for converters from SRT and other formats.</p>
-            <ol>
-              <li>Open the <b>Edit Hypervideo</b> dialog.</li>
-              <li>Under subtitles, upload a <code>.vtt</code> file and specify the language.</li>
-              <li>The subtitle track will appear in the player and be rendered as an interactive transcript in the Layout Area if configured.</li>
-            </ol>
+            <p>In the <b>Layout Editor</b>, drag a content view from the palette into an area: top, bottom, left, right, the ring around the video, or the paired phone (see <a href="tutorials-gettingstarted.html#layout-editor">Getting Started</a> for the idea). The pencil on a view opens <b>Edit Content View</b>:</p>
+            <div class="row">
+              <div class="col-md-6">
+                <figure class="shot"><a class="shot" href="images/app/edit-layout-view.webp"><img src="images/app/edit-layout-view.webp" width="900" height="640" alt="The dialog Edit Content View: title, icon, CSS class, Start collapsed, the type of the view and its size" loading="lazy"></a><figcaption><b>Edit Content View</b>: title, type and size.</figcaption></figure>
+              </div>
+              <div class="col-md-6">
+                <figure class="shot"><a class="shot" href="images/app/edit-layout-view-2.webp"><img src="images/app/edit-layout-view-2.webp" width="900" height="640" alt="The dialog Edit Content View further down: filters by tags, types, users and title, the number of annotations in the view, Show tags above the titles, and Open the area only while an annotation is active" loading="lazy"></a><figcaption>The settings of an <b>Annotations</b> view.</figcaption></figure>
+              </div>
+            </div>
+            <ul>
+              <li>Every view has a <b>Title</b>, an <b>Icon</b>, a <b>CSS Class</b>, <b>Start collapsed</b>, a <b>Type</b> and a <b>Size</b>: Small, Medium or Large. Which sizes there are depends on the type and the area.</li>
+              <li>An <b>Annotations</b> view shows all annotations by all users, unless you filter it: <b>by tags</b> (an annotation needs only one of them), <b>by types</b>, <b>by users</b> or <b>by title</b>. The dialog says how many annotations the view will show. <b>Show tags above the titles</b> adds each annotation's tags to its tile.</li>
+              <li><b>Open the area only while an annotation is active</b> makes the area appear with its content and go away again; <b>Stay open across gaps up to (seconds)</b> keeps it from closing during short pauses between annotations.</li>
+              <li>A <b>Text Transcript</b> view has a <b>Transcript Source</b> (the language) and can <b>Show search field</b>. A <b>Chapters</b> view is displayed as <b>Cards</b> or <b>Steps</b>, with or without the time. For <b>Quiz Results</b>, see <a href="tutorials-quizzes.html#quiz-results">Quizzes &amp; Interaction</a>.</li>
+              <li>The <b>ring around the video</b> takes one Annotations view, small or medium. Its thumbnails run clockwise in time, with a <b>Gap (px)</b> to the video and a progress line around it.</li>
+              <li>The <b>paired phone</b> takes the views a phone shows once it has scanned the player's QR code: see <a href="tutorials-companion.html">Companion Screen</a>.</li>
+            </ul>
+            <p class="mb-0"><b>What viewers get:</b> a click on an annotation opens a preview that grows out of its thumbnail (from small views and the ring, it opens on the video). The video pauses while a preview is open and goes on when it is closed. Text annotations in a medium view at the side are shown as cards with their whole text.</p>
           </div>
 
-          <h3>Saving and Sharing</h3>
+          <h3 id="chapters-transcripts">Chapters, Transcripts, Quizzes</h3>
           <div class="card card-body">
-            <p>In <b>Server</b> and <b>Local Folder</b> mode, click <b>Save</b> in the sidebar to persist your changes. In <b>In-Memory</b> mode, the Save button is disabled — use <b>Save As</b> to export your work instead.</p>
-            <p>You can share a hypervideo by copying its <b>direct URL</b> from the browser, or use Save As to export it as a standalone HTML file, JSON, or ZIP archive.</p>
-            <p>See <a href="tutorials-managing-data.html">Managing Data</a> for a detailed guide on all storage modes, export formats, backup, and sharing options.</p>
+            <p class="mb-0">These have pages of their own: <a href="tutorials-chapters-transcripts.html">Chapters &amp; Transcripts</a> covers the two editors and how captions and transcripts are shown; <a href="tutorials-quizzes.html">Quizzes &amp; Interaction</a> covers questions, clickable hotspots, branching between hypervideos and code.</p>
+          </div>
+
+          <h3 id="overview-map">The Overview Map</h3>
+          <div class="card card-body">
+            <p>When an admin has set the <b>Overview design</b> to <b>Map</b> (<a href="tutorials-usermanagement.html#administration">Administration</a> → Overview presentation), the overview shows a background image with a pin for every hypervideo you place on it.</p>
+            <div class="row">
+              <div class="col-md-7">
+                <figure class="shot"><a class="shot" href="images/app/overview-map-edit.webp"><img src="images/app/overview-map-edit.webp" width="1600" height="900" alt="The overview map in Edit map: a world map with a round pin and a name for every hypervideo" loading="lazy"></a><figcaption><b>Edit map</b>: drag the pins to their places.</figcaption></figure>
+              </div>
+              <div class="col-md-5">
+                <ol>
+                  <li>In edit mode, go to the overview and click <b>Edit map</b> in the sidebar.</li>
+                  <li>Open <b>Map settings</b> and choose a <b>Background image</b> from your resources.</li>
+                  <li><b>Place hypervideo on map</b> adds a pin; drag it to its place. A hypervideo can be placed more than once, and <b>Remove from map</b> takes a pin away.</li>
+                  <li>Click <b>Done</b>.</li>
+                </ol>
+                <p class="mb-0">Changes to the map are saved as you make them. While you edit it, the map is locked for others. A guest can edit the map too; the changes then leave with <b>Export</b>.</p>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6">
+                <figure class="shot"><a class="shot" href="images/app/overview-map-settings.webp"><img src="images/app/overview-map-settings.webp" width="940" height="800" alt="Map settings, tab Background: background image, background scaling, padding around the image, background color" loading="lazy"></a><figcaption><b>Map settings</b> → <b>Background</b>: image, <b>Background scaling</b> (contain or cover), <b>Padding around the image</b>, <b>Background color</b>.</figcaption></figure>
+              </div>
+              <div class="col-md-6">
+                <figure class="shot"><a class="shot" href="images/app/overview-map-settings-pins.webp"><img src="images/app/overview-map-settings-pins.webp" width="940" height="800" alt="Map settings, tab Pins: pin content, pin animation and preview shape" loading="lazy"></a><figcaption><b>Map settings</b> → <b>Pins</b>: <b>Pin content</b> (the hypervideo's thumbnail or an icon), <b>Pin animation</b> (None, Ripple, Pulse, Scale, Wobble, Glow), <b>Preview shape</b> (Rectangle or Circle).</figcaption></figure>
+              </div>
+            </div>
+          </div>
+
+          <h3 id="saving">Saving, Undo and Preview</h3>
+          <div class="card card-body">
+            <ul>
+              <li><b>Autosave:</b> wherever FrameTrail can save (on a server, in a local folder, in a project file), it saves by itself 10 seconds after your last change. <b>Save</b> in the sidebar, or <b>Ctrl+S</b> (<b>Cmd+S</b> on a Mac), saves at once. In a page opened from the disk the button reads <b>Save to this file</b>.</li>
+              <li><b>Nowhere to save?</b> As a guest on a server, in in-memory mode and on static hosting, the Save button is disabled and your changes live in the browser tab. Use <b>Export</b> to take them along; Ctrl+S opens the Export dialog there.</li>
+              <li><b>Undo</b> and <b>Redo</b> are in the sidebar (Ctrl+Z, Ctrl+Y).</li>
+              <li><b>Unsaved changes:</b> when you leave a hypervideo or edit mode with unsaved changes, FrameTrail asks whether to save or discard them (or to export them, where nothing can be saved).</li>
+              <li><b>Conflicts:</b> FrameTrail never saves over someone else's changes. If the hypervideo was changed elsewhere while you were editing (by a colleague, in another tab, by another program in your folder), you get a notice with <b>Refresh</b>, and saving shows a conflict dialog instead of overwriting. See <a href="tutorials-usermanagement.html#collaboration">Working Together</a>.</li>
+              <li><b>Preview</b> (the eye in the sidebar) shows the hypervideo as viewers see it, without leaving edit mode.</li>
+            </ul>
+            <p class="mb-0"><b>Sharing:</b> copy the address from the browser, or use <b>Share / Embed</b> in the player controls for a link and an embed code. <b>Export</b> writes the hypervideo, or the whole project, into one HTML file that plays anywhere. See <a href="tutorials-managing-data.html">Managing Data</a> for all storage modes, export formats, backup and sharing options.</p>
           </div>
 
         </div>
@@ -180,7 +297,7 @@
       <hr>
 
       <div class="row" id="tutorials">
-        <div class="col-4 col-md">
+        <div class="col-4 col-md-2">
           <div class="featureCircle">
             <a href="installation.html" class="featureContent">
               <div class="featureContentTable">
@@ -189,7 +306,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md">
+        <div class="col-4 col-md-2">
           <div class="featureCircle">
             <a href="tutorials-gettingstarted.html" class="featureContent">
               <div class="featureContentTable">
@@ -198,7 +315,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md">
+        <div class="col-4 col-md-2">
           <div class="featureCircle active">
             <a href="tutorials-editing.html" class="featureContent">
               <div class="featureContentTable">
@@ -207,7 +324,43 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md">
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-overlays.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Overlays &amp; Animation</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-chapters-transcripts.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Chapters &amp; Transcripts</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-quizzes.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Quizzes &amp; Interaction</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-companion.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Companion Screen</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
           <div class="featureCircle">
             <a href="tutorials-resourcemanager.html" class="featureContent">
               <div class="featureContentTable">
@@ -216,7 +369,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md">
+        <div class="col-4 col-md-2">
           <div class="featureCircle">
             <a href="tutorials-managing-data.html" class="featureContent">
               <div class="featureContentTable">
@@ -225,20 +378,29 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md">
+        <div class="col-4 col-md-2">
           <div class="featureCircle">
             <a href="tutorials-usermanagement.html" class="featureContent">
               <div class="featureContentTable">
-                <div class="featureContentCell">User Management</div>
+                <div class="featureContentCell">Users &amp; Administration</div>
               </div>
             </a>
           </div>
         </div>
-        <div class="col-4 col-md">
+        <div class="col-4 col-md-2">
           <div class="featureCircle">
             <a href="tutorials-advanced.html" class="featureContent">
               <div class="featureContentTable">
                 <div class="featureContentCell">Advanced Use</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-integration.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Integration</div>
               </div>
             </a>
           </div>

@@ -6,19 +6,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="css/bootstrap.css" media="screen">
     <link rel="stylesheet" href="css/style.css" media="screen">
-    <meta name="description" content="Learn how FrameTrail stores, saves, exports, and shares hypervideo data across its four storage modes: server, local folder, in-memory, and static/CDN.">
-    <meta name="keywords" content="FrameTrail data management, save hypervideo, export data, Save As, ZIP download, standalone HTML, data backup, storage modes">
+    <meta name="description" content="Learn how FrameTrail stores, saves, exports, imports and shares hypervideo data: server, local folder, project file, in-memory and static hosting, the Export and Import dialogs, the portable HTML file and the _data folder.">
+    <meta name="keywords" content="FrameTrail data management, save hypervideo, export, import, portable HTML file, project file, ZIP download, data backup, storage modes, JSON">
     <link rel="canonical" href="https://frametrail.org/tutorials-managing-data.html" />
     <meta property="og:title" content="FrameTrail - Managing Data Tutorial" />
     <meta property="og:url" content="https://frametrail.org/tutorials-managing-data.html" />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://frametrail.org/images/frametrail-screenshot.png" />
-    <meta property="og:description" content="Learn how FrameTrail stores, saves, exports, and shares hypervideo data across its four storage modes: server, local folder, in-memory, and static/CDN." />
+    <meta property="og:image" content="https://frametrail.org/images/app/og.png" />
+    <meta property="og:description" content="Learn how FrameTrail stores, saves, exports, imports and shares hypervideo data: server, local folder, project file, in-memory and static hosting, the Export and Import dialogs, the portable HTML file and the _data folder." />
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@FrameTrail">
     <meta name="twitter:title" content="FrameTrail - Managing Data Tutorial">
-    <meta name="twitter:description" content="Learn how FrameTrail stores, saves, exports, and shares hypervideo data across its four storage modes: server, local folder, in-memory, and static/CDN.">
-    <meta name="twitter:image" content="https://frametrail.org/images/frametrail-screenshot.png">
+    <meta name="twitter:description" content="Learn how FrameTrail stores, saves, exports, imports and shares hypervideo data: server, local folder, project file, in-memory and static hosting, the Export and Import dialogs, the portable HTML file and the _data folder.">
+    <meta name="twitter:image" content="https://frametrail.org/images/app/og.png">
     <link rel="icon" type="image/png" href="favicon.png" />
     <script type="application/ld+json">
     {
@@ -51,11 +51,21 @@
                     <li><a class="dropdown-item" href="tutorials-gettingstarted.html">Getting Started</a></li>
                     <li><hr class="dropdown-divider"></li>
                     <li><a class="dropdown-item" href="tutorials-editing.html">Editing Hypervideos</a></li>
+                    <li><a class="dropdown-item" href="tutorials-overlays.html">Overlays &amp; Animation</a></li>
+                    <li><a class="dropdown-item" href="tutorials-chapters-transcripts.html">Chapters &amp; Transcripts</a></li>
+                    <li><a class="dropdown-item" href="tutorials-quizzes.html">Quizzes &amp; Interaction</a></li>
+                    <li><a class="dropdown-item" href="tutorials-companion.html">Companion Screen</a></li>
+                    <li><hr class="dropdown-divider"></li>
                     <li><a class="dropdown-item" href="tutorials-resourcemanager.html">Managing Resources</a></li>
                     <li><a class="dropdown-item active" href="tutorials-managing-data.html">Managing Data</a></li>
-                    <li><a class="dropdown-item" href="tutorials-usermanagement.html">User Management</a></li>
+                    <li><a class="dropdown-item" href="tutorials-usermanagement.html">Users &amp; Administration</a></li>
+                    <li><hr class="dropdown-divider"></li>
                     <li><a class="dropdown-item" href="tutorials-advanced.html">Advanced Use</a></li>
+                    <li><a class="dropdown-item" href="tutorials-integration.html">Integration</a></li>
                   </ul>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="examples.html">Examples</a>
                 </li>
                 <li class="nav-item">
                   <a class="nav-link" href="faq.html">FAQ</a>
@@ -79,8 +89,8 @@
 
           <h3>How FrameTrail Stores Data</h3>
           <div class="card card-body">
-            <p>FrameTrail stores all project data as <b>portable JSON files</b> — there is no database. Hypervideos, annotations, resources, user accounts, and configuration all live in a structured <code>_data/</code> directory. This makes it easy to back up, migrate, and share entire projects by simply copying files.</p>
-            <p>How and where data is persisted depends on which <b>storage mode</b> FrameTrail is running in. Each mode determines whether saves are persistent, whether export is needed, and which additional capabilities (like file upload or multi-user accounts) are available.</p>
+            <p>FrameTrail stores all project data as <b>portable JSON files</b>: there is no database. Hypervideos, annotations, the resource library, user accounts and the configuration live in one structured <code>_data/</code> folder, or, in a project file, inside a single HTML file. That makes it easy to back up, move and share whole projects.</p>
+            <p class="mb-0">Where the data is kept depends on how FrameTrail runs: its <b>storage mode</b>. The mode decides whether saving is possible, and what else is there (uploads, accounts, working together).</p>
           </div>
 
         </div>
@@ -88,10 +98,12 @@
         <div class="col-md-3">
           <h3>Quick Links</h3>
           <div class="card card-body">
-            <ul>
-              <li><a href="installation.html">Deployment Modes</a></li>
-              <li><a href="tutorials-editing.html">Editing Hypervideos</a></li>
-              <li><a href="tutorials-usermanagement.html">User Management</a></li>
+            <ul class="mb-0">
+              <li><a href="#export">Export</a></li>
+              <li><a href="#import">Import</a></li>
+              <li><a href="#html-file">The portable HTML file</a></li>
+              <li><a href="#data-folder">The _data folder</a></li>
+              <li><a href="installation.html">Ways to run FrameTrail</a></li>
             </ul>
           </div>
         </div>
@@ -100,103 +112,169 @@
       <div class="row">
         <div class="col-md-12">
 
-          <h3>Storage Modes</h3>
+          <h3 id="storage-modes">Storage Modes</h3>
           <div class="card card-body">
-            <p>FrameTrail automatically selects the appropriate storage mode based on how it is deployed. See the <a href="installation.html">Installation</a> page for a full comparison table.</p>
+            <p>FrameTrail chooses the storage mode by itself, from where it runs and what your browser can do. The <a href="installation.html">Installation</a> page compares them in a table.</p>
 
             <div class="row" style="margin-top: 10px;">
               <div class="col-md-4">
-                <h4>Server Mode</h4>
-                <p>When FrameTrail is served with its PHP backend, all reads and writes go through the server. The <b>Save</b> button writes changes directly to the <code>_data/</code> directory on the server. This mode supports persistent saves, file uploads, user authentication, and media transcoding.</p>
+                <h4>Server</h4>
+                <p>When FrameTrail is served with its PHP backend, all reads and writes go through the server, and saving writes to the <code>_data/</code> folder there. Only this mode has user accounts, uploads with media conversion, and several people working at the same time.</p>
               </div>
               <div class="col-md-4">
-                <h4>Local Folder Mode</h4>
-                <p>In Chrome or Edge, FrameTrail can use the <a href="https://developer.mozilla.org/en-US/docs/Web/API/File_System_Access_API" target="_blank">File System Access API</a> to read and write directly to a folder on your computer. The <b>Save</b> button writes changes to disk immediately. If you pick an empty folder, FrameTrail creates the project structure for you automatically.</p>
+                <h4>Local Folder</h4>
+                <p>In Chrome or Edge, FrameTrail can read and write a folder on your computer (through the <a href="https://developer.mozilla.org/en-US/docs/Web/API/File_System_Access_API" target="_blank">File System Access API</a>). Saving writes straight to the disk. Pick an empty folder and FrameTrail creates the project structure in it.</p>
               </div>
               <div class="col-md-4">
-                <h4>In-Memory Mode</h4>
-                <p>When no server or local folder is available (e.g. in Firefox or Safari without a PHP backend), FrameTrail keeps all data <b>in memory only</b>. Edits are not persisted automatically — if you close the browser tab, changes are lost. The <b>Save</b> button is disabled; use <b>Save As</b> to export your work.</p>
+                <h4>Project File</h4>
+                <p>The whole project in <b>one HTML file</b> that is edited and saved in place (Chrome or Edge). The file is a web page: it plays wherever it is opened, in any browser, also from the disk. Media are linked by their address, or lie in a <code>resources</code> folder next to the file. See <a href="#html-file">below</a>.</p>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-4">
+                <h4>In Memory</h4>
+                <p>Without a server and without access to a folder or file (e.g. in Firefox or Safari), FrameTrail keeps everything <b>in memory only</b>. You can edit, but nothing is saved: closing the tab loses the changes. The <b>Save</b> button is disabled; <b>Export</b> takes your work along.</p>
+              </div>
+              <div class="col-md-4">
+                <h4>Static Hosting / CDN</h4>
+                <p>A <code>_data/</code> folder can lie on any static web host. A page points FrameTrail at it with the <code>dataPath</code> option (<a href="tutorials-advanced.html#datapath">Advanced Use</a>). Viewers read from there; whoever edits, edits in memory and leaves with <b>Export</b>. The <a href="examples.html">examples</a> are published this way.</p>
+              </div>
+              <div class="col-md-4">
+                <h4>Guests on a Server</h4>
+                <p>Someone who edits a public server instance as a guest, without an account, works in memory as well: the server is not changed, and the changes leave with <b>Export</b>.</p>
               </div>
             </div>
           </div>
 
-          <h3>Saving your Work</h3>
+          <h3 id="saving">Saving your Work</h3>
           <div class="card card-body">
-            <p>The <b>Save</b> button in the editor sidebar persists all changes to the current hypervideo — including overlays, annotations, code snippets, layout configuration, custom CSS, and subtitles.</p>
-            <p>In <b>Server</b> and <b>Local Folder</b> mode, Save writes directly to the <code>_data/</code> directory (on the server or on your disk, respectively). Each user's annotations are stored in a separate file (<code>annotations/{userID}.json</code>), enabling parallel contributions without conflicts.</p>
-            <p>In <b>In-Memory</b> mode, the Save button is disabled because there is no persistent storage backend. Use <b>Save As</b> to export your work as a downloadable file (see below).</p>
+            <p>On a server, in a local folder and in a project file, FrameTrail <b>saves by itself</b>, 10 seconds after your last change. The <b>Save</b> button in the sidebar (or Ctrl+S) saves at once. A save covers everything about the hypervideo: overlays, your annotations, chapters, transcripts, the layout and its settings.</p>
+            <p>Each user's annotations are stored in a file of their own (<code>annotations/{userID}.json</code>), so many people can annotate the same hypervideo without getting in each other's way.</p>
+            <p class="mb-0"><b>FrameTrail does not save over changes it has not seen.</b> On a server, a save is refused when the hypervideo was changed by someone else in the meantime. In a local folder and in a project file, FrameTrail notices when another program or another tab has changed the data. In all cases you get a notice with <b>Refresh</b>, and a conflict dialog instead of a silent overwrite; your own changes can always be exported.</p>
           </div>
 
-          <h3>Save As — Exporting Data</h3>
+          <h3 id="export">Export</h3>
           <div class="card card-body">
-            <p>The <b>Save As</b> button is available in every storage mode — even when FrameTrail is running on a server. It opens a dialog with three columns representing the three possible destinations:</p>
-            <p>The <b>Save As</b> button is available in every storage mode — even when FrameTrail is running on a server. It opens a dialog with three columns representing the three possible destinations:</p>
-            <div class="row" style="margin-top: 10px;">
-              <div class="col-md-4">
-                <h5>Save to Server</h5>
-                <p>Connects to the PHP backend and saves all data to the server's <code>_data/</code> directory. Only available when a server backend is reachable.</p>
-              </div>
-              <div class="col-md-4">
-                <h5>Save to Local Folder</h5>
-                <p>Uses the <a href="https://developer.mozilla.org/en-US/docs/Web/API/File_System_Access_API" target="_blank">File System Access API</a> to write directly to a folder on your computer. Only available in Chrome and Edge.</p>
-              </div>
-              <div class="col-md-4">
-                <h5>Download as Files</h5>
-                <p>Downloads data as files to your computer. Always available, regardless of storage mode. This is the primary way to export data when no persistent storage backend is active.</p>
-              </div>
-            </div>
-            
-            <div class="row justify-content-center">
-              <div class="col-md-9 col-lg-8">
-                <img class="full-width" style="margin-top: 20px; border: 1px solid #dfdfdf;" src="images/frametrail-save-as.png"/>
-              </div>
-            </div>
-
-            <h4 style="margin-top: 16px;">Download Options</h4>
-            <p>The <b>Download as Files</b> column offers a scope toggle and format options:</p>
-            <ul>
-              <li><b>Current Hypervideo</b> (default) — exports only the hypervideo you are currently editing. You can choose the format:
+            <div class="row">
+              <div class="col-lg-6">
+                <p><b>Export</b> is in the sidebar while editing, in a hypervideo and in the overview, in every storage mode. It never moves your work: the page you are on stays as it is, and you get a copy. The dialog asks two things.</p>
+                <h4>What?</h4>
                 <ul>
-                  <li><b>JSON</b> — a single <code>.json</code> file named after the hypervideo, containing the complete hypervideo data (metadata, clips, contents, subtitles, annotations).</li>
-                  <li><b>HTML</b> — a self-contained HTML file that plays the hypervideo in any browser without a server. It loads the FrameTrail player from <b>jsDelivr CDN</b> and embeds the data inline. You can optionally set a <b>Resource base URL</b> to resolve uploaded media files (images, videos, etc.).</li>
+                  <li><b>This hypervideo</b>: the hypervideo you are in, with all users' annotations, its transcripts and the resources it uses.</li>
+                  <li><b>Whole project</b>: every hypervideo, the overview map, the tags, the playback settings and the global CSS. <b>Include resource library</b> also takes the library along, i.e. everything there is to choose from when editing. The hypervideos play without it.</li>
+                  <li><b>Rewrite user annotations to their authors' names</b> (offered when annotations were made with accounts): without a server there are no accounts, only names. With this switch on, everyone can still edit their annotations in the exported copy by entering their name. Switch it off for an export that goes to another server.</li>
                 </ul>
-              </li>
-              <li><b>All Data</b> — exports all hypervideos, resources, and configuration as a <code>frametrail-export.zip</code> with the proper <code>_data/</code> directory structure inside. ZIP compression is performed client-side using the <b>fflate</b> library. If a server is available, you can check <b>"Include media files"</b> to download a full server-side ZIP archive including all uploaded media.</li>
+              </div>
+              <div class="col-lg-6">
+                <figure class="shot"><a class="shot" href="images/app/export.webp"><img src="images/app/export.webp" width="840" height="520" alt="The Export dialog: the cards This hypervideo and Whole project, Export to Local Folder with Choose Folder, and Download Files as HTML File, JSON Data or ZIP Archive" loading="lazy"></a><figcaption>The <b>Export</b> dialog.</figcaption></figure>
+              </div>
+            </div>
+            <h4>Where to?</h4>
+            <div class="row">
+              <div class="col-md-5">
+                <h5>Export to Local Folder</h5>
+                <p><b>Choose Folder…</b> writes a <code>_data</code> folder <b>with its media files</b> into an empty folder you choose (Chrome and Edge). FrameTrail opens that folder without a server. If you were editing in memory, you can go on editing in the folder right away.</p>
+              </div>
+              <div class="col-md-7">
+                <h5>Download Files</h5>
+                <ul class="mb-0">
+                  <li><b>HTML File</b>: one web page that plays anywhere, also opened from the disk, and can be imported again. With <b>Embed FrameTrail into the file</b> it contains the player itself and works offline (about 3 MB more); without, it loads the player from the web.</li>
+                  <li><b>JSON Data</b>: the same data as one JSON document, for other programs.</li>
+                  <li><b>ZIP Archive</b>: the <code>_data</code> folder as a zip. On a server, <b>Include media files</b> adds the uploaded files: the way to move a hypervideo or a project with its uploads to another FrameTrail.</li>
+                </ul>
+              </div>
+            </div>
+            <p style="margin-top: 12px;" class="mb-0"><em>Note: HTML files and JSON data contain no media files. Uploaded files stay where they are and are linked, so they play while that instance is reachable. To take the media along, export to a local folder or as a ZIP with media files.</em></p>
+          </div>
+
+          <h3 id="import">Import</h3>
+          <div class="card card-body">
+            <div class="row">
+              <div class="col-md-6">
+                <p>The <b>Import</b> button is in the sidebar of the overview while editing (on a server, in a local folder and in a project file). It reads what Export writes:</p>
+                <ul>
+                  <li>a page exported from FrameTrail (<code>.html</code>),</li>
+                  <li>a bundle (<code>.json</code>),</li>
+                  <li>a zip of a <code>_data</code> folder (<code>.zip</code>).</li>
+                </ul>
+                <p>The dialog shows what the file holds: the hypervideos with the number of their annotations, and the number of resources. Then:</p>
+                <ul class="mb-0">
+                  <li>Every hypervideo is added as a <b>new hypervideo that belongs to you</b>. Nothing existing is overwritten.</li>
+                  <li>Resources your instance already has are reused, the others are added.</li>
+                </ul>
+              </div>
+              <div class="col-md-6">
+                <figure class="shot"><a class="shot" href="images/app/import.webp"><img src="images/app/import.webp" width="680" height="386" alt="The Import dialog with a file chosen: one hypervideo with 20 annotations, 39 resources, and five switches" loading="lazy"></a><figcaption>The <b>Import</b> dialog.</figcaption></figure>
+              </div>
+            </div>
+            <p style="margin-top: 12px;">Five switches decide what else comes along:</p>
+            <ul class="mb-0">
+              <li><b>Import all annotations (into your own, keeping their authors)</b>: on by default.</li>
+              <li><b>Import code (global events, code snippets, custom CSS)</b>: off by default, because code from a file you did not write should be a decision. On a server, only admins can switch it on.</li>
+              <li><b>Overview map (replaces this instance's map)</b>, <b>Playback settings (theme, language, overview)</b> and <b>Global CSS (added to this instance's CSS; needs "Import code")</b>: for importing a whole project into a fresh instance. On a server, for admins only.</li>
             </ul>
           </div>
 
-          <h3>The _data/ Directory Structure</h3>
+          <h3 id="html-file">The Portable HTML File, and Project Files</h3>
           <div class="card card-body">
-            <p>Understanding the data directory layout helps with manual backup, migration, and debugging. A typical FrameTrail project looks like this:</p>
-<pre style="background: #f8f9fa; padding: 16px; border-radius: 4px; margin-top: 8px;">_data/
-  config.json                    Project-wide settings
-  users.json                     User accounts (server mode only)
+            <div class="row">
+              <div class="col-md-6">
+                <p>The HTML file that Export writes is FrameTrail's portable format: <b>a hypervideo, or a whole project, as one file</b>.</p>
+                <ul>
+                  <li>It <b>plays wherever it is opened</b>: from a web server, from a USB stick, as an e-mail attachment saved to the desktop.</li>
+                  <li>With FrameTrail embedded, it needs <b>no internet connection and no other file</b> (apart from the media it shows): an offline, standalone archive of your work.</li>
+                  <li>Its data can be <b>read by other programs</b> without running the page, and any FrameTrail can <b>import</b> it.</li>
+                  <li>Player and editor are one here, too: whoever opens the file can click <b>Edit</b>.</li>
+                </ul>
+              </div>
+              <div class="col-md-6">
+                <p>Such a file is also a <b>project file</b>. Opened from the disk in Chrome or Edge, its Save button reads <b>Save to this file</b>: the first time it asks you to pick the file, from then on the page edits its own file. Firefox and Safari play the file and edit it in memory; Export downloads it again.</p>
+                <p>To start a project as a file, open FrameTrail's <code>index.html</code> from the disk (see <a href="installation.html#project-file">Installation</a>) and choose <b>New Project File</b> or <b>Open Project File</b>.</p>
+                <p class="mb-0"><em>Note: YouTube does not play in pages opened from the disk; YouTube prevents that. FrameTrail tells you when you export such a hypervideo. Put the file on a web server, or use a video file.</em></p>
+              </div>
+            </div>
+          </div>
+
+          <h3 id="data-folder">The _data/ Folder</h3>
+          <div class="card card-body">
+            <p>Knowing the layout of the data folder helps with backups, moving and debugging. A FrameTrail project looks like this:</p>
+<pre class="code">_data/
+  config.json                    Settings of the instance
+  users.json                     User accounts (server only)
+  tagdefinitions.json            Tags: label and description
+  custom.css                     Global CSS
   resources/
-    _index.json                  Resource library metadata
+    _index.json                  The resource library
+    …                            Uploaded files and their thumbnails
   hypervideos/
-    _index.json                  Index of all hypervideos
+    _index.json                  List of all hypervideos, and the overview map
     {id}/
-      hypervideo.json            Hypervideo data (clips, overlays, contents, subtitles, CSS)
+      hypervideo.json            Title, settings, layout, video, overlays, chapters
       annotations/
-        {userID}.json            Per-user annotation files</pre>
-            <p style="margin-top: 12px;">Each hypervideo's data follows the <b>W3C Web Annotation</b> model: contents use media fragment selectors (<code>t=start,end</code>) for timing and spatial selectors (<code>xywh=percent:x,y,w,h</code>) for positioning.</p>
+        _index.json              Who has an annotation file
+        {userID}.json            One user's annotations
+      subtitles/
+        {lang}.vtt               Transcripts, one WebVTT file per language
+  .auth/  .collab/  .extensions/ Private folders of the server: secrets, locks, extensions' data</pre>
+            <p style="margin-top: 12px;">Overlays and annotations follow the <b>W3C Web Annotation</b> model: media fragment selectors say when (<code>t=start,end</code>) and where (<code>xywh=percent:x,y,w,h</code>) something is shown.</p>
+            <p class="mb-0">For tools that read or write this data, every file has a <b>JSON Schema</b>, published at <a href="schemas/1/">frametrail.org/schemas/1/</a>, and FrameTrail's own terms are defined at <a href="ns/">frametrail.org/ns/</a>. The data model is described in <a href="https://github.com/OpenHypervideo/FrameTrail/blob/main/docs/DATA-MODEL.md" target="_blank">docs/DATA-MODEL.md</a>.</p>
           </div>
 
-          <h3>Backup and Migration</h3>
+          <h3 id="backup">Backup and Migration</h3>
           <div class="card card-body">
-            <p>To <b>back up</b> your project, copy the entire <code>_data/</code> folder — there is no database to dump. To <b>migrate</b> to a new server or switch to local folder mode, simply copy that folder across. See <a href="installation.html">Installation</a> for more on updates and data safety.</p>
-            <p>To <b>import</b> previously exported data, extract a ZIP export into a FrameTrail installation's <code>_data/</code> directory, or place individual JSON files into the appropriate locations.</p>
+            <p>To <b>back up</b> a project, copy the entire <code>_data/</code> folder: there is no database to dump. To <b>move</b> to another server, or to go on in a local folder, copy that folder across. See <a href="installation.html">Installation</a> for updates.</p>
+            <p>Mind that a copy of <code>_data/</code> from a server contains the user accounts and, in <code>.auth/</code>, the secrets of the instance. Treat such backups accordingly.</p>
+            <p class="mb-0">The other way to move things is <b>Export</b> and <b>Import</b>: export a hypervideo or the whole project as a ZIP archive with media files, and import it into the other FrameTrail. Unlike copying the folder, this adds to what is there.</p>
           </div>
 
-          <h3>Sharing Hypervideos</h3>
+          <h3 id="sharing">Sharing Hypervideos</h3>
           <div class="card card-body">
-            <p>There are several ways to share FrameTrail hypervideos with others:</p>
-            <ul>
-              <li><b>Direct URL:</b> Copy the URL from the browser — it contains a deep link to the specific hypervideo. Anyone with access to your FrameTrail instance can open it.</li>
-              <li><b>Standalone HTML:</b> Export a self-contained HTML file and send it to anyone. They can open it in any browser — no server needed.</li>
-              <li><b>ZIP Export:</b> Download a ZIP of the project and share it. The recipient extracts it into their own FrameTrail installation to continue editing.</li>
-              <li><b>Copy the _data/ folder:</b> For full project transfers between servers, simply copy the data directory.</li>
-              <li><b>Static / CDN hosting:</b> Upload the <code>_data/</code> folder to any static file host or CDN and point FrameTrail at it using the <code>dataPath</code> init option. Viewers can browse and even edit the data in-memory, then export their changes via Save As.</li>
+            <ul class="mb-0">
+              <li><b>Link:</b> copy the address from the browser, or take the link and the embed code from <b>Share / Embed</b> in the player controls. Anyone who can reach your FrameTrail can open it.</li>
+              <li><b>HTML file:</b> export one and send it to anyone. It opens in any browser, without a server.</li>
+              <li><b>ZIP archive:</b> for someone who wants to import it into their own FrameTrail and continue editing.</li>
+              <li><b>Copy the _data/ folder:</b> for moving a whole project between servers.</li>
+              <li><b>Static hosting:</b> put the <code>_data/</code> folder (or an exported HTML file) on any web host. Viewers can watch and even edit, in memory, and export their own version.</li>
             </ul>
           </div>
 
@@ -206,7 +284,7 @@
       <hr>
 
       <div class="row" id="tutorials">
-        <div class="col-4 col-md">
+        <div class="col-4 col-md-2">
           <div class="featureCircle">
             <a href="installation.html" class="featureContent">
               <div class="featureContentTable">
@@ -215,7 +293,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md">
+        <div class="col-4 col-md-2">
           <div class="featureCircle">
             <a href="tutorials-gettingstarted.html" class="featureContent">
               <div class="featureContentTable">
@@ -224,7 +302,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md">
+        <div class="col-4 col-md-2">
           <div class="featureCircle">
             <a href="tutorials-editing.html" class="featureContent">
               <div class="featureContentTable">
@@ -233,7 +311,43 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md">
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-overlays.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Overlays &amp; Animation</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-chapters-transcripts.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Chapters &amp; Transcripts</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-quizzes.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Quizzes &amp; Interaction</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-companion.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Companion Screen</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
           <div class="featureCircle">
             <a href="tutorials-resourcemanager.html" class="featureContent">
               <div class="featureContentTable">
@@ -242,7 +356,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md">
+        <div class="col-4 col-md-2">
           <div class="featureCircle active">
             <a href="tutorials-managing-data.html" class="featureContent">
               <div class="featureContentTable">
@@ -251,20 +365,29 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md">
+        <div class="col-4 col-md-2">
           <div class="featureCircle">
             <a href="tutorials-usermanagement.html" class="featureContent">
               <div class="featureContentTable">
-                <div class="featureContentCell">User Management</div>
+                <div class="featureContentCell">Users &amp; Administration</div>
               </div>
             </a>
           </div>
         </div>
-        <div class="col-4 col-md">
+        <div class="col-4 col-md-2">
           <div class="featureCircle">
             <a href="tutorials-advanced.html" class="featureContent">
               <div class="featureContentTable">
                 <div class="featureContentCell">Advanced Use</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-integration.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Integration</div>
               </div>
             </a>
           </div>

@@ -2,23 +2,23 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <title>FrameTrail - Tutorials - User Management</title>
+    <title>FrameTrail - Tutorials - Users &amp; Administration</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="css/bootstrap.css" media="screen">
     <link rel="stylesheet" href="css/style.css" media="screen">
-    <meta name="description" content="Manage users in FrameTrail: understand user roles, log in, create and edit user accounts, and configure project settings and access permissions.">
-    <meta name="keywords" content="FrameTrail user management, user roles, create accounts, project configuration, access permissions, FrameTrail tutorial">
+    <meta name="description" content="Users and administration in FrameTrail: roles, logging in, guest editing, managing users and tags, the Administration dialog with themes and settings, private instances, and working together on one hypervideo.">
+    <meta name="keywords" content="FrameTrail user management, user roles, administration, themes, private instance, collaboration, guest editing, tags, FrameTrail tutorial">
     <link rel="canonical" href="https://frametrail.org/tutorials-usermanagement.html" />
-    <meta property="og:title" content="FrameTrail - User Management Tutorial" />
+    <meta property="og:title" content="FrameTrail - Users &amp; Administration Tutorial" />
     <meta property="og:url" content="https://frametrail.org/tutorials-usermanagement.html" />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://frametrail.org/images/frametrail-screenshot.png" />
-    <meta property="og:description" content="Manage users in FrameTrail: understand user roles, log in, create and edit user accounts, and configure project settings and access permissions." />
+    <meta property="og:image" content="https://frametrail.org/images/app/og.png" />
+    <meta property="og:description" content="Users and administration in FrameTrail: roles, logging in, guest editing, managing users and tags, the Administration dialog with themes and settings, private instances, and working together on one hypervideo." />
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@FrameTrail">
-    <meta name="twitter:title" content="FrameTrail - User Management Tutorial">
-    <meta name="twitter:description" content="Manage users in FrameTrail: understand user roles, log in, create and edit user accounts, and configure project settings and access permissions.">
-    <meta name="twitter:image" content="https://frametrail.org/images/frametrail-screenshot.png">
+    <meta name="twitter:title" content="FrameTrail - Users &amp; Administration Tutorial">
+    <meta name="twitter:description" content="Users and administration in FrameTrail: roles, logging in, guest editing, managing users and tags, the Administration dialog with themes and settings, private instances, and working together on one hypervideo.">
+    <meta name="twitter:image" content="https://frametrail.org/images/app/og.png">
     <link rel="icon" type="image/png" href="favicon.png" />
     <script type="application/ld+json">
     {
@@ -26,7 +26,7 @@
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://frametrail.org/" },
-        { "@type": "ListItem", "position": 2, "name": "User Management", "item": "https://frametrail.org/tutorials-usermanagement.html" }
+        { "@type": "ListItem", "position": 2, "name": "Users & Administration", "item": "https://frametrail.org/tutorials-usermanagement.html" }
       ]
     }
     </script>
@@ -51,11 +51,21 @@
                     <li><a class="dropdown-item" href="tutorials-gettingstarted.html">Getting Started</a></li>
                     <li><hr class="dropdown-divider"></li>
                     <li><a class="dropdown-item" href="tutorials-editing.html">Editing Hypervideos</a></li>
+                    <li><a class="dropdown-item" href="tutorials-overlays.html">Overlays &amp; Animation</a></li>
+                    <li><a class="dropdown-item" href="tutorials-chapters-transcripts.html">Chapters &amp; Transcripts</a></li>
+                    <li><a class="dropdown-item" href="tutorials-quizzes.html">Quizzes &amp; Interaction</a></li>
+                    <li><a class="dropdown-item" href="tutorials-companion.html">Companion Screen</a></li>
+                    <li><hr class="dropdown-divider"></li>
                     <li><a class="dropdown-item" href="tutorials-resourcemanager.html">Managing Resources</a></li>
                     <li><a class="dropdown-item" href="tutorials-managing-data.html">Managing Data</a></li>
-                    <li><a class="dropdown-item active" href="tutorials-usermanagement.html">User Management</a></li>
+                    <li><a class="dropdown-item active" href="tutorials-usermanagement.html">Users &amp; Administration</a></li>
+                    <li><hr class="dropdown-divider"></li>
                     <li><a class="dropdown-item" href="tutorials-advanced.html">Advanced Use</a></li>
+                    <li><a class="dropdown-item" href="tutorials-integration.html">Integration</a></li>
                   </ul>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="examples.html">Examples</a>
                 </li>
                 <li class="nav-item">
                   <a class="nav-link" href="faq.html">FAQ</a>
@@ -72,34 +82,42 @@
 
 
     <div class="container">
-      <h2 class="logoHeadline">Tutorials - User Management</h2>
+      <h2 class="logoHeadline">Tutorials - Users &amp; Administration</h2>
 
       <div class="row">
         <div class="col-md-9">
 
           <h3 id="user-roles">User Roles</h3>
           <div class="card card-body">
-            <p>FrameTrail has two built-in user roles that control what each user can do:</p>
+            <p>On a server, FrameTrail has two roles, plus guests:</p>
 
             <div class="row" style="margin-top: 10px;">
-              <div class="col-md-6">
+              <div class="col-md-4">
                 <h4>Admin</h4>
                 <ul>
-                  <li>Create, edit, and delete <b>any</b> hypervideo</li>
-                  <li>Add, edit, and delete <b>overlays</b> and <b>code snippets</b> (which are shared across all users)</li>
-                  <li>Manage resources in the Resource Manager</li>
-                  <li>Create and manage user accounts</li>
-                  <li>Change project-wide settings (theme, layout defaults, collaboration options)</li>
+                  <li>Create, edit and delete <b>any</b> hypervideo, including its overlays, chapters, transcripts and layout</li>
+                  <li>Edit and delete any resource</li>
+                  <li>Manage user accounts and tags</li>
+                  <li>Change the settings of the instance in <a href="#administration">Administration</a>: theme, overview, global CSS and more</li>
                 </ul>
               </div>
-              <div class="col-md-6">
+              <div class="col-md-4">
                 <h4>User</h4>
                 <ul>
-                  <li>Create and edit <b>their own</b> hypervideos</li>
-                  <li>Add and edit <b>their own annotations</b> on any hypervideo</li>
-                  <li>Browse and reuse annotations created by other users</li>
-                  <li>Upload and link resources to the Resource Manager</li>
-                  <li><b>Cannot</b> edit overlays, code snippets, or other users' hypervideos</li>
+                  <li>Create hypervideos and fully edit <b>their own</b>: overlays, chapters, transcripts, layout</li>
+                  <li>Add <b>their own annotations</b> to any hypervideo, and reuse those of others</li>
+                  <li><b>Duplicate</b> any hypervideo to get a copy of their own</li>
+                  <li>Add resources to the library, and create tags while tagging</li>
+                  <li><b>Cannot</b> change other users' hypervideos</li>
+                </ul>
+              </div>
+              <div class="col-md-4">
+                <h4>Guest</h4>
+                <ul>
+                  <li>Edits existing hypervideos <b>without an account</b>, under a name</li>
+                  <li>Changes happen in the browser only and are <b>not saved to the server</b>; they leave with <b>Export</b></li>
+                  <li>Cannot create or delete hypervideos</li>
+                  <li>Not available on <a href="#private">private instances</a></li>
                 </ul>
               </div>
             </div>
@@ -110,15 +128,18 @@
         <div class="col-md-3">
           <h3>Quick Links</h3>
           <div class="card card-body">
-            <ul>
-              <li><a href="tutorials-gettingstarted.html">Overlays vs. Annotations</a></li>
-              <li><a href="installation.html">Deployment Modes</a></li>
+            <ul class="mb-0">
+              <li><a href="#logging-in">Logging in</a></li>
+              <li><a href="#manage-users">Manage Users</a></li>
+              <li><a href="#administration">Administration</a></li>
+              <li><a href="#private">Private instances</a></li>
+              <li><a href="#collaboration">Working together</a></li>
             </ul>
           </div>
 
           <h3>Note on Modes</h3>
           <div class="card card-body">
-            <p>User accounts and roles only apply in <b>Server Mode</b>. In Local Folder and In-Memory modes, identity is name-only and there is no access control.</p>
+            <p class="mb-0">Accounts and roles only exist on a <b>server</b>. In a local folder, a project file and in memory, you are known by the name you enter, and there is no access control.</p>
           </div>
         </div>
       </div>
@@ -128,58 +149,140 @@
 
           <h3 id="logging-in">Logging In</h3>
           <div class="card card-body">
-            <div class="row justify-content-center">
-              <div class="col-12">
-                <img class="full-width" style="margin-bottom: 20px;" src="images/frametrail-login.png"/>
+            <div class="row">
+              <div class="col-md-5">
+                <figure class="shot"><a class="shot" href="images/app/login.webp"><img src="images/app/login.webp" width="448" height="298" alt="The sign-in box with the tabs Login, Create Account and Edit as Guest, and the fields Mail and Password" loading="lazy"></a><figcaption>The sign-in box of a server.</figcaption></figure>
+              </div>
+              <div class="col-md-7">
+                <h4>On a Server</h4>
+                <p>Click the <b>Edit</b> button in the top-right corner of the player. The box that appears has three tabs:</p>
+                <ul>
+                  <li><b>Login</b>: your <b>Mail</b> address and <b>Password</b>.</li>
+                  <li><b>Create Account</b>: register yourself. If the instance wants <b>Only confirmed users</b>, an admin has to activate your account before you can log in (<a href="faq.html#faq25">Why can I not login?</a>).</li>
+                  <li><b>Edit as Guest</b>: just a name. You can edit and export, but not save to the server.</li>
+                </ul>
+                <p class="mb-0">If the instance is connected to a platform or a single sign-on service, the box has a <b>Continue with …</b> button instead of passwords (see <a href="tutorials-integration.html#sso">Integration</a>).</p>
+              </div>
+            </div>
+            <div class="row" style="margin-top: 10px;">
+              <div class="col-md-6">
+                <h4>Local Folder and Project File</h4>
+                <p class="mb-0">Click <b>Edit</b> and enter <b>your name</b>: no password, no account. The name marks your annotations as yours. Enter the same name next time and they are yours again; someone who enters another name is another author.</p>
+              </div>
+              <div class="col-md-6">
+                <h4>In Memory</h4>
+                <p class="mb-0">The same: a name is all it takes. Nothing can be saved, so use <b>Export</b> to keep your work. See <a href="tutorials-managing-data.html#export">Managing Data</a>.</p>
+              </div>
+            </div>
+          </div>
+
+          <h3 id="manage-users">Managing Users (Admin only)</h3>
+          <div class="card card-body">
+            <div class="row">
+              <div class="col-md-6">
+                <p>The <b>user menu</b>, the round badge with your initials in the title bar, has <b>My Settings</b>, <b>Manage Users</b> and <b>Logout</b>. Manage Users is also a button in Administration.</p>
+                <ul>
+                  <li><b>Add user</b> creates an account: name, e-mail address, password and role (<b>Admin</b> or <b>User</b>).</li>
+                  <li>The pencil opens an account: change its name, e-mail address, <b>New Password</b>, <b>User Color</b> and role, or switch it off with <b>Active</b>.</li>
+                  <li>An <b>inactive</b> user cannot log in but stays in the list, greyed. This is also where you activate people who registered themselves while <b>Only confirmed users</b> is on.</li>
+                  <li>The bin deletes an account. The annotations and everything else the person made are kept.</li>
+                </ul>
+                <p class="mb-0">You cannot change your own role or deactivate your own account.</p>
+              </div>
+              <div class="col-md-6">
+                <figure class="shot"><a class="shot" href="images/app/manage-users.webp"><img src="images/app/manage-users.webp" width="640" height="560" alt="The dialog Manage Users: Add user, a filter by name, and a list of five users with their e-mail addresses and roles, one of them inactive" loading="lazy"></a><figcaption><b>Manage Users</b>.</figcaption></figure>
+                <figure class="shot"><a class="shot" href="images/app/manage-users-edit.webp"><img src="images/app/manage-users-edit.webp" width="500" height="384" alt="The form of one user: name, e-mail address, new password, user color, Admin or User, and the switch Active" loading="lazy"></a><figcaption>The form of one user.</figcaption></figure>
+              </div>
+            </div>
+          </div>
+
+          <h3 id="my-settings">My Settings</h3>
+          <div class="card card-body">
+            <div class="row">
+              <div class="col-md-7">
+                <p>Everyone with an account can change their own name, e-mail address, password and <b>User Color</b> under <b>My Settings</b> in the user menu. The colour marks you and your annotations.</p>
+                <p class="mb-0">Two more things appear here when the instance has switched them on (in its <code>config.json</code>, see <a href="tutorials-integration.html">Integration</a>): a <b>profile picture</b>, and <b>API tokens</b>, with which a script or another program can act on your behalf.</p>
+              </div>
+              <div class="col-md-5">
+                <figure class="shot"><a class="shot" href="images/app/my-settings.webp"><img src="images/app/my-settings.webp" width="640" height="680" alt="The dialog My Settings: name, e-mail address, user color, profile picture, new password, and a section for API tokens" loading="lazy"></a><figcaption><b>My Settings</b>, with profile picture and API tokens switched on.</figcaption></figure>
+              </div>
+            </div>
+          </div>
+
+          <h3 id="tags">Tags</h3>
+          <div class="card card-body">
+            <div class="row">
+              <div class="col-md-7">
+                <p>Tags label annotations, and the layout can show annotations by their tags. Everyone who annotates can create a tag on the fly: type a new name into the tag field of an annotation.</p>
+                <p>Admins keep them in order in <b>Manage Tags</b> (a button in Administration): every tag with its <b>Label</b>, <b>Description</b> and the number of its uses, a search, <b>New Tag</b>, and delete.</p>
+                <ul class="mb-0">
+                  <li>A tag has an <b>id that never changes</b>, also when you rename it. Annotation thumbnails carry it as a class name, so custom CSS can give a tag its own colour.</li>
+                  <li>Deleting a tag does not touch the annotations: they keep it, shown as "Not defined", until their authors remove it or an admin defines it again.</li>
+                </ul>
+              </div>
+              <div class="col-md-5">
+                <figure class="shot"><a class="shot" href="images/app/manage-tags.webp"><img src="images/app/manage-tags.webp" width="680" height="580" alt="The dialog Manage Tags: a list of tags with labels, descriptions and usage counts" loading="lazy"></a><figcaption><b>Manage Tags</b>.</figcaption></figure>
+              </div>
+            </div>
+          </div>
+
+          <h3 id="administration">Administration (Admin only)</h3>
+          <div class="card card-body">
+            <p>The gear in the title bar opens <b>Administration</b>, the settings of the whole instance. They are stored in <code>_data/config.json</code> (the CSS in <code>_data/custom.css</code>). The dialog has four tabs:</p>
+            <div class="row">
+              <div class="col-md-6">
+                <figure class="shot"><a class="shot" href="images/app/admin-theme.webp"><img src="images/app/admin-theme.webp" width="940" height="640" alt="Administration, tab Color Theme: a grid of themes, each tile a small picture of a player in the theme&#x27;s colours" loading="lazy"></a><figcaption><b>Color Theme</b></figcaption></figure>
+                <p><b>Color Theme:</b> 45 themes, from Classic, Bright and Dark to Lagoon, Parchment or Neon. Each tile is a small picture of a player in the theme's colours. The theme applies to the whole instance, the overview and every hypervideo.</p>
+              </div>
+              <div class="col-md-6">
+                <figure class="shot"><a class="shot" href="images/app/admin-overview.webp"><img src="images/app/admin-overview.webp" width="940" height="640" alt="Administration, tab Overview presentation: Overview title, Overview design as Grid or Map, Show search bar" loading="lazy"></a><figcaption><b>Overview presentation</b></figcaption></figure>
+                <p><b>Overview presentation:</b> the <b>Overview title</b> (e.g. the name of your project; it is shown in the title bar and in the browser tab), the <b>Overview design</b> (<b>Grid</b> or <b>Map</b>, see <a href="tutorials-editing.html#overview-map">the overview map</a>), and <b>Show search bar</b>.</p>
               </div>
             </div>
             <div class="row">
-              <div class="col-md-4">
-                <h4>Server Mode</h4>
-                <p>Click the <b>Edit</b> button in the top-right corner of the player. A login dialog will appear — enter your <b>username</b> and <b>password</b>. After logging in, you will enter edit mode with the permissions associated with your role.</p>
+              <div class="col-md-6">
+                <figure class="shot"><a class="shot" href="images/app/admin-css.webp"><img src="images/app/admin-css.webp" width="940" height="640" alt="Administration, tab Global CSS: a code editor for additional CSS rules" loading="lazy"></a><figcaption><b>Global CSS</b></figcaption></figure>
+                <p><b>Global CSS:</b> your own CSS rules for the instance, to add styles or override existing ones. See <a href="tutorials-advanced.html#css">Advanced Use</a> for examples.</p>
               </div>
-              <div class="col-md-4">
-                <h4>Local Folder Mode</h4>
-                <p>Click <b>Edit</b>. You will be prompted for a <b>display name</b> only — no password. This name is used to identify your annotations, but there is no authentication or access control.</p>
-              </div>
-              <div class="col-md-4">
-                <h4>In-Memory / Guest Mode</h4>
-                <p>Click <b>Edit</b> and log in as a <b>guest</b>. You can view and edit content, but changes are not saved automatically — use <b>Save As</b> to export your work. See <a href="tutorials-managing-data.html">Managing Data</a> for export options.</p>
+              <div class="col-md-6">
+                <figure class="shot"><a class="shot" href="images/app/admin-advanced-2.webp"><img src="images/app/admin-advanced-2.webp" width="940" height="640" alt="Administration, tab Advanced Settings: language, video scaling, transition, allow uploads, private instance, only confirmed users, user actions, pairing" loading="lazy"></a><figcaption><b>Advanced Settings</b></figcaption></figure>
+                <p><b>Advanced Settings:</b></p>
+                <ul>
+                  <li><b>Language</b> of the interface: English, Deutsch or Français</li>
+                  <li><b>Video scaling</b>: show the whole video, or fill the area and crop the edges</li>
+                  <li><b>Transition between hypervideos</b> (see <a href="tutorials-quizzes.html#branching">Quizzes &amp; Interaction</a>)</li>
+                  <li><b>Allow uploads</b></li>
+                  <li><b>Private instance</b> (see <a href="#private">below</a>)</li>
+                  <li><b>Only confirmed users</b>: new accounts have to be activated by an admin</li>
+                  <li><b>Capture User Actions</b>, with a <b>Start Action</b> and an <b>End Action</b>: records what a viewer does (play, pause, jumps, opened annotations) as sessions, in the viewer's own browser, for studies that evaluate them with a tool of their own</li>
+                  <li><b>Pairing broker URL</b>, <b>Page for phones</b> and <b>Show the pairing button in the player controls</b> (see <a href="tutorials-companion.html#setup">Companion Screen</a>)</li>
+                </ul>
               </div>
             </div>
+            <p class="mb-0">The buttons <b>Manage Users</b> and <b>Manage Tags</b> are at the foot of the dialog. A local folder and a project file have this dialog too. A project file keeps the playback settings only: theme, language, video scaling, transition, overview and pairing.</p>
           </div>
 
-          <h3>Creating User Accounts (Admin only)</h3>
+          <h3 id="private">Private Instances</h3>
           <div class="card card-body">
-            <p>As an administrator, you can create and manage accounts for other users through the <b>User Management</b> panel.</p>
-            <ol>
-              <li>Log in with your admin account.</li>
-              <li>In the titlebar, open <b>Settings</b> and navigate to <b>User Management</b>.</li>
-              <li>Click <b>"Add User"</b> and fill in a username, password, and role (<b>admin</b> or <b>user</b>).</li>
-              <li>Confirm to create the account. The new user can now log in with their credentials.</li>
-            </ol>
-          </div>
-
-          <h3>Editing and Deleting Users (Admin only)</h3>
-          <div class="card card-body">
-            <p>In the User Management panel, click any user to:</p>
+            <p>By default a FrameTrail instance is public: everyone who knows the address can watch. With <b>Private instance</b> switched on (in the setup wizard, or in Administration → Advanced Settings), <b>visitors must be logged in to see anything</b>:</p>
             <ul>
-              <li>Change their <b>username</b> or <b>password</b></li>
-              <li>Promote them to <b>admin</b> or demote to <b>user</b></li>
-              <li><b>Delete</b> the account — note that their annotations and hypervideos remain in the project</li>
+              <li>visitors get a sign-in wall instead of the overview;</li>
+              <li>all files of the project, the uploaded media included, are only delivered to signed-in browsers;</li>
+              <li>there is no guest editing.</li>
             </ul>
-            <p>You cannot delete or demote your own admin account while logged in.</p>
+            <p class="mb-0">The protection of the files relies on the web server. With Apache it works out of the box, as long as <code>.htaccess</code> files are honoured; nginx needs a rule of its own (see <a href="installation.html#production">Installation</a>). FrameTrail checks this for you: the setup wizard and the Administration dialog warn when the server would not enforce a private instance.</p>
           </div>
 
-          <h3>Project Configuration (Admin only)</h3>
+          <h3 id="collaboration">Working Together</h3>
           <div class="card card-body">
-            <p>The project-wide runtime configuration is stored in <code>_data/config.json</code>. Admins can adjust several settings through the <b>Settings</b> panel in the editor, including:</p>
-            <ul>
-              <li><b>Color theme</b> and default layout</li>
-              <li>Whether <b>user registration</b> is open or invite-only</li>
-              <li>Whether <b>login is required</b> to view hypervideos (or if they are publicly accessible)</li>
-              <li>Upload permissions — which roles can upload files</li>
-              <li>Collaboration settings for annotation sharing</li>
+            <p>On a server, several people can work on the same project, and on the same hypervideo, at the same time:</p>
+            <ul class="mb-0">
+              <li><b>Presence:</b> the title bar tells you who else is there: "… is also here", "… is also editing".</li>
+              <li><b>Annotations never collide:</b> everyone edits their own set.</li>
+              <li><b>One editor at a time for the rest:</b> the overlays, chapters, transcripts and layout of a hypervideo are locked while someone edits them ("… is editing this hypervideo"), and so are the instance settings and the overview map. If a colleague has left their editor open, <b>Take over edit access</b> hands the lock to you, unless they have unsaved changes.</li>
+              <li><b>Changes arrive:</b> when someone else has saved, you get a notice ("… changed this hypervideo") with <b>Refresh</b>.</li>
+              <li><b>Nothing is overwritten silently:</b> if a save would overwrite changes you have not seen, a conflict dialog says who made them and lets you decide.</li>
+              <li><b>Sessions:</b> if your session ends while you are editing, or someone else signs in in the same browser, FrameTrail tells you and offers <b>Export</b>, so unsaved work is never lost.</li>
             </ul>
           </div>
 
@@ -189,7 +292,7 @@
       <hr>
 
       <div class="row" id="tutorials">
-        <div class="col-4 col-md">
+        <div class="col-4 col-md-2">
           <div class="featureCircle">
             <a href="installation.html" class="featureContent">
               <div class="featureContentTable">
@@ -198,7 +301,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md">
+        <div class="col-4 col-md-2">
           <div class="featureCircle">
             <a href="tutorials-gettingstarted.html" class="featureContent">
               <div class="featureContentTable">
@@ -207,7 +310,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md">
+        <div class="col-4 col-md-2">
           <div class="featureCircle">
             <a href="tutorials-editing.html" class="featureContent">
               <div class="featureContentTable">
@@ -216,7 +319,43 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md">
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-overlays.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Overlays &amp; Animation</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-chapters-transcripts.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Chapters &amp; Transcripts</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-quizzes.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Quizzes &amp; Interaction</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-companion.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Companion Screen</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
           <div class="featureCircle">
             <a href="tutorials-resourcemanager.html" class="featureContent">
               <div class="featureContentTable">
@@ -225,7 +364,7 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md">
+        <div class="col-4 col-md-2">
           <div class="featureCircle">
             <a href="tutorials-managing-data.html" class="featureContent">
               <div class="featureContentTable">
@@ -234,20 +373,29 @@
             </a>
           </div>
         </div>
-        <div class="col-4 col-md">
+        <div class="col-4 col-md-2">
           <div class="featureCircle active">
             <a href="tutorials-usermanagement.html" class="featureContent">
               <div class="featureContentTable">
-                <div class="featureContentCell">User Management</div>
+                <div class="featureContentCell">Users &amp; Administration</div>
               </div>
             </a>
           </div>
         </div>
-        <div class="col-4 col-md">
+        <div class="col-4 col-md-2">
           <div class="featureCircle">
             <a href="tutorials-advanced.html" class="featureContent">
               <div class="featureContentTable">
                 <div class="featureContentCell">Advanced Use</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-integration.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Integration</div>
               </div>
             </a>
           </div>

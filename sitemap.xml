@@ -2,33 +2,54 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
 
 <url>
-  <loc>http://frametrail.org/</loc>
+  <loc>https://frametrail.org/</loc>
 </url>
 <url>
-  <loc>http://frametrail.org/faq.html</loc>
+  <loc>https://frametrail.org/examples.html</loc>
 </url>
 <url>
-  <loc>http://frametrail.org/installation.html</loc>
+  <loc>https://frametrail.org/faq.html</loc>
 </url>
 <url>
-  <loc>http://frametrail.org/tutorials-gettingstarted.html</loc>
+  <loc>https://frametrail.org/installation.html</loc>
 </url>
 <url>
-  <loc>http://frametrail.org/tutorials-editing.html</loc>
+  <loc>https://frametrail.org/tutorials-gettingstarted.html</loc>
 </url>
 <url>
-  <loc>http://frametrail.org/tutorials-resourcemanager.html</loc>
+  <loc>https://frametrail.org/tutorials-editing.html</loc>
 </url>
 <url>
-  <loc>http://frametrail.org/tutorials-usermanagement.html</loc>
+  <loc>https://frametrail.org/tutorials-overlays.html</loc>
 </url>
 <url>
-  <loc>http://frametrail.org/tutorials-advanced.html</loc>
+  <loc>https://frametrail.org/tutorials-chapters-transcripts.html</loc>
 </url>
 <url>
-  <loc>http://frametrail.org/ns/</loc>
+  <loc>https://frametrail.org/tutorials-quizzes.html</loc>
 </url>
 <url>
-  <loc>http://frametrail.org/schemas/1/</loc>
+  <loc>https://frametrail.org/tutorials-companion.html</loc>
+</url>
+<url>
+  <loc>https://frametrail.org/tutorials-resourcemanager.html</loc>
+</url>
+<url>
+  <loc>https://frametrail.org/tutorials-managing-data.html</loc>
+</url>
+<url>
+  <loc>https://frametrail.org/tutorials-usermanagement.html</loc>
+</url>
+<url>
+  <loc>https://frametrail.org/tutorials-advanced.html</loc>
+</url>
+<url>
+  <loc>https://frametrail.org/tutorials-integration.html</loc>
+</url>
+<url>
+  <loc>https://frametrail.org/ns/</loc>
+</url>
+<url>
+  <loc>https://frametrail.org/schemas/1/</loc>
 </url>
 </urlset>

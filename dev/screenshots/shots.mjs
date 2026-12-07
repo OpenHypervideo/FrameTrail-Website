@@ -1,0 +1,695 @@
+/*
+ * The data sets and the shots. A data set is one example of FrameTrail-Examples, installed as a FrameTrail of its own; a shot brings that install into a state and takes its picture(s) with ft.snap().
+ *
+ * A data set: { example, films, prepare, broker }. example: the folder in FrameTrail-Examples (null: an install without data, for the setup wizard). films: the hypervideos whose film is fetched once and played from the install (see take.mjs). prepare({ dir, json }): changes to the copy before it is served. broker: true starts FrameTrail's stub of the pairing broker for it.
+ *
+ * A shot: { id, set, shows, run(ft, page) } and, where needed, size: [width, height], scale (default 2: twice the pixels), format (default: the run's), signedOut: true (default: signed in with the example's demo account). ft.snap() names the picture after the shot; ft.snap(clip, { name, pad, of }) takes a part of the page (a selector or a rectangle), a further picture, or one of another page opened with ft.page().
+ *
+ * The window is 1600 × 900, a desktop browser's 16:9, and every picture of the whole window keeps it. A shot sets another size only where the picture is a part of the page (a dialog, a panel, the wizard's card) that needs the room, or where the picture has a given format (the link preview, frametrail-ui).
+ */
+
+import fs from 'node:fs';
+import path from 'node:path';
+
+import { sleep } from './cdp.mjs';
+
+// A few more people for the list of users (they cannot sign in: no password), and the settings that give My Settings its picture and its tokens
+function people({ json }) {
+    json('_data/config.json', (config) => { config.userAvatars = 'local'; config.apiTokens = true; });
+    json('_data/users.json', (users) => {
+        [['Ada Okafor', 'ada@example.org', 'admin', 1, '8a5a9e'], ['Jonas Weber', 'jonas@example.org', 'user', 1, '4f8a6b'], ['Mei Tanaka', 'mei@example.org', 'user', 1, 'b5763a'], ['Luis Ferreira', 'luis@example.org', 'user', 0, '597081']].forEach(([name, mail, role, active, color]) => {
+            const id = String(++users['user-increment']);
+            users.user[id] = { name, mail, registrationDate: 1790000000 + Number(id) * 86400, passwd: '', role, active, lastLogin: 1795000000 + Number(id) * 3600, color };
+        });
+    });
+}
+
+// Where FrameTrail's stub of the pairing broker listens (scripts/pairing-broker.mjs). The example names the public broker; the shots pair through this one.
+export const BROKER = 'http://localhost:8787/';
+
+function pairing({ json }) {
+    json('_data/config.json', (config) => { config.pairingBrokerURL = BROKER; config.pairingButtonVisible = true; });
+}
+
+// What the pictures of the pairing dialog show in its link: the page for phones on a made-up server (the local address would name this repository's folders) and the public broker the example names instead of the local stub. The phone opens the real link.
+const SHOWN_COMPANION = 'https://example.org/companion.html';
+const SHOWN_BROKER = 'https://pair.linked.video/';
+
+// The dialog's link and the QR code drawn from it, both with the addresses above. FrameTrail draws them again only when the link changes.
+function showPairingLink(page, link) {
+    const shown = SHOWN_COMPANION + link.slice(link.indexOf('#')).replace(/([#&]b=)[^&]*/, '$1' + encodeURIComponent(SHOWN_BROKER));
+    return page.evaluate(`(function(){
+        var text = ${JSON.stringify(shown)}, qr = qrcodegen.QrCode.encodeText(text, qrcodegen.QrCode.Ecc.MEDIUM), border = 4, size = qr.size + border * 2, path = '';
+        for (var y = 0; y < qr.size; y++) { for (var x = 0; x < qr.size; x++) { if (qr.getModule(x, y)) { path += 'M' + x + ' ' + y + 'h1v1h-1z'; } } }
+        document.querySelector('.pairingDialog .pairingCode').innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + (-border) + ' ' + (-border) + ' ' + size + ' ' + size + '" shape-rendering="crispEdges" role="img" aria-label="QR code">'
+            + '<rect x="' + (-border) + '" y="' + (-border) + '" width="' + size + '" height="' + size + '" fill="#fff"/><path d="' + path + '" fill="#000"/></svg>';
+        document.querySelector('.pairingDialog .pairingLink').value = text;
+        return true;
+    })()`);
+}
+
+// The hotspot of the home page's loop: a circle with the pulse ring, on the film while it stands at 01:10. It is not part of the example. Place, size, line and colour are those measured in the loop of March (images/frametrail-ui.mp4): its centre at 61.25 % and 59.01 % of the film, 12.68 % of the film's width across, a line of 5 to 6 pixels in the colour of the example's own hotspots.
+function pulsingHotspot({ json }) {
+    json('_data/hypervideos/1/hypervideo.json', (hypervideo) => {
+        hypervideo.contents.push({
+            '@context': ['http://www.w3.org/ns/anno.jsonld', 'https://frametrail.org/ns/context.jsonld'],
+            creator: { nickname: 'demo', type: 'Person', id: '1' },
+            created: '2026-11-27T12:00:00.000Z',
+            type: 'Annotation',
+            'frametrail:type': 'Overlay',
+            'frametrail:tags': [],
+            target: {
+                type: 'Video',
+                source: hypervideo.clips[0].src,
+                // A circle on a 16:9 film: 12.68 % of the width is 22.54 % of the height
+                selector: { conformsTo: 'http://www.w3.org/TR/media-frags/', type: 'FragmentSelector', value: 't=69.6,70.6&xywh=percent:54.91,47.74,12.68,22.54' }
+            },
+            body: {
+                type: 'TextualBody', 'frametrail:type': 'hotspot', format: 'text/html', 'frametrail:name': 'Hotspot / Link',
+                'frametrail:thumb': null, 'frametrail:licenseType': null, 'frametrail:licenseAttribution': null,
+                'frametrail:attributes': { shape: 'circle', color: '#d2d8e1', borderWidth: 4.6, pulse: true, action: '', actionTarget: '' }
+            }
+        });
+    });
+}
+
+export const SETS = {
+    dna:       { example: 'zoom-in-on-dna', films: [1], prepare: people },
+    dnaui:     { example: 'zoom-in-on-dna', films: [1], prepare: pulsingHotspot },
+    molecule:  { example: 'follow-the-molecule', films: [1] },
+    picture:   { example: 'explore-the-picture' },
+    boat:      { example: 'fold-along' },
+    planets:   { example: 'solar-system-quiz', films: [1] },
+    fieldtrip: { example: 'field-trip' },
+    atlas:     { example: 'a-map-as-the-story' },
+    dnaquiz:   { example: 'dna-quiz', films: [1], prepare: pairing, broker: true },
+    empty:     { example: null }
+};
+
+const DIALOG = 'dialog[open]';
+
+// The dialog on top, when one was opened from another
+const topDialog = (page) => page.evaluate(`(function(){
+    var all = document.querySelectorAll('dialog[open]'), box = all.length ? all[all.length - 1].getBoundingClientRect() : null;
+    return box ? { x: box.left, y: box.top, width: box.width, height: box.height } : null;
+})()`);
+
+// A click by script, for controls that only show while the mouse is over their surroundings
+const press = (page, selector) => page.evaluate(`(function(){ var el = document.querySelector(${JSON.stringify(selector)}); if (!el) { throw new Error('not there: ' + ${JSON.stringify(selector)}); } el.click(); return true; })()`);
+
+const view = (type, contentSize, more) => Object.assign({ type, contentSize }, more || {});
+
+// The editor's panel (the gallery, the properties of what is selected) in full. In a window of normal height it scrolls, so the window is made high for this picture, and the picture is the panel alone, down to the last thing in it.
+async function wholePanel(ft, page, name) {
+    await page.viewport(page.width, 2000);
+    await sleep(800);
+    await ft.calm();
+    const clip = await page.evaluate(`(function(){
+        var panel = document.querySelector('.infoAreaRight .infoAreaRightTabContent.active'), box = panel.getBoundingClientRect(), bottom = box.top;
+        panel.querySelectorAll('*').forEach(function(el){
+            if (el.children.length && !/^(INPUT|SELECT|TEXTAREA|BUTTON|LABEL)$/.test(el.tagName)) { return; }
+            var rect = el.getBoundingClientRect();
+            if (rect.width && rect.height && rect.bottom <= box.bottom + 1 && rect.bottom > bottom) { bottom = rect.bottom; }
+        });
+        return { x: box.left, y: box.top, width: box.width, height: Math.min(box.height, bottom - box.top + 16) };
+    })()`);
+    await ft.snap(clip, { name });
+    await page.viewport(page.width, 900);
+    await sleep(500);
+}
+
+export const SHOTS = [
+
+    // ---------------------------------------------------------------- the player and the overview
+
+    {
+        id: 'player', set: 'dna', shows: 'The player: chapter steps, annotations, a text beside the video',
+        async run(ft) {
+            await ft.player(1, { time: 71 });
+            await ft.snap();
+        }
+    },
+
+    {
+        id: 'og', set: 'dna', size: [1200, 630], scale: 1, format: 'png', shows: 'The same, 1200 × 630, for link previews (og:image)',
+        async run(ft) {
+            await ft.player(1, { time: 71 });
+            await ft.snap();
+        }
+    },
+
+    {
+        // The two pictures of the editor that the site has had since March, taken again as they are.
+        // frametrail-ui.png: the editor in Preview at 01:11, in a window of 1600 × 996.
+        // frametrail-ui.mp4: the loop on the home page, 1920 × 1080, two seconds. The same view at 01:10 without its title bar, in a window 1600 wide at 1.2 times the pixels (so the text is as large as in the loop of March), where a hotspot pulses on the standing film. The pulse takes two seconds too, so the loop has no seam; it starts at the moment of the pulse at which the loop of March starts.
+        id: 'frametrail-ui', set: 'dnaui', size: [1600, 996], scale: 1, format: 'png', shows: 'frametrail-ui.png and frametrail-ui.mp4: the editor in Preview, and the loop of it with a pulsing hotspot',
+        async run(ft, page) {
+            await ft.player(1, { time: 71 });
+            await ft.edit();
+            await ft.snap();
+            // The window as high as it takes for the film to fill the width between the areas beside it, as it does in the loop of March: in a high window the film is as wide as it gets, and what its row is higher than the film is taken off again
+            const bar = await page.rect('.titlebar');
+            await page.viewport(1600, 1200, 1.2);
+            await sleep(700);
+            const film = await page.rect('.hypervideo video'), row = await page.rect('.areaLeftContainer');
+            await page.viewport(1600, Math.round(1200 - (row.height - film.height)), 1.2);
+            await ft.seek(70);
+            await page.waitForSelector('.hotspot-pulse');
+            await ft.calm();
+            const fps = 30, frames = 2 * fps, start = 1684;
+            await ft.film({
+                frames, fps, clip: { x: 0, y: bar.height, width: 1600, height: 900 },
+                // The pulse stands still and is put where it is at each frame's time
+                step: (n) => page.evaluate(`(function(){
+                    document.getAnimations().forEach(function(animation){
+                        if (animation.animationName === 'hotspotPulse') { animation.pause(); animation.currentTime = (${start} + ${n} * 1000 / ${fps}) % 2000; }
+                    });
+                    return new Promise(function(resolve){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ resolve(true); }); }); });
+                })()`)
+            });
+        }
+    },
+
+    {
+        id: 'player-overlays', set: 'molecule', shows: 'The player with overlays on the film: a freeform hotspot and labels; chapters as steps, a list of annotations',
+        async run(ft) {
+            await ft.player(1, { time: 120 });
+            await ft.snap();
+        }
+    },
+
+    {
+        id: 'player-ring', set: 'picture', shows: 'The player with annotations as a ring around the video',
+        async run(ft) {
+            await ft.player(1, { time: 14.6 });
+            await ft.snap();
+        }
+    },
+
+    {
+        id: 'player-areas', set: 'dna', shows: 'The layout areas panel of the player controls, where viewers open and close areas',
+        async run(ft, page) {
+            await ft.player(1, { time: 71 });
+            await page.click('.layoutAreasButton');
+            await page.waitForSelector('.layoutAreasPanel.active');
+            await sleep(600);
+            await ft.calm();
+            await ft.snap();
+        }
+    },
+
+    {
+        id: 'player-chapters', set: 'dna', shows: 'The chapter menu of the player controls',
+        async run(ft, page) {
+            await ft.player(1, { time: 71 });
+            await page.click('.chapterButton');
+            await page.waitForSelector('.chapterSelectContainer.active');
+            await sleep(600);
+            await ft.calm();
+            await ft.snap();
+        }
+    },
+
+    {
+        id: 'overview-grid', set: 'molecule', shows: 'The overview as a grid',
+        async run(ft) {
+            await ft.overview();
+            await ft.snap();
+        }
+    },
+
+    {
+        id: 'overview-edit', set: 'molecule', shows: 'The overview in the editor: Create Hypervideo, Import and Export in the sidebar',
+        async run(ft) {
+            await ft.overview();
+            await ft.edit();
+            await ft.snap();
+        }
+    },
+
+    {
+        id: 'overview-map', set: 'fieldtrip', shows: 'The overview as a map, the preview of one pin open',
+        async run(ft, page) {
+            await ft.overview();
+            await page.waitForSelector('.overviewMapMarker');
+            await sleep(1200);
+            await page.click('.overviewMapMarker', { nth: 5 });
+            await page.waitForSelector('.overviewMapPopup');
+            await sleep(900);
+            await ft.snap();
+        }
+    },
+
+    {
+        id: 'overview-map-edit', set: 'atlas', shows: 'Edit map: the pins and the map settings',
+        async run(ft, page) {
+            await ft.overview();
+            await ft.edit();
+            // Arranging the map is a state of the map, not one of the editor's modes
+            await page.click('.sidebar .overviewMapEditButton');
+            await page.waitForSelector('.sidebar .overviewMapEditButton.active');
+            await sleep(900);
+            await ft.calm();
+            await ft.snap();
+            await page.click('.overviewMapSettingsButton');
+            await ft.dialog();
+            await ft.snap(DIALOG, { name: 'overview-map-settings', pad: 20 });
+            await page.click(DIALOG + ' a[href^="#"]', { nth: 1 });
+            await sleep(700);
+            await ft.calm();
+            await ft.snap(DIALOG, { name: 'overview-map-settings-pins', pad: 20 });
+        }
+    },
+
+    // ---------------------------------------------------------------- the editor
+
+    {
+        id: 'edit-modes', set: 'dna', shows: 'The editor in Preview (edit-modes), and the button of each edit mode (edit-mode-preview, -layout, -overlays, -chapters, -transcripts, -annotations)',
+        async run(ft, page) {
+            await ft.player(1, { time: 71 });
+            await ft.edit();
+            await ft.snap();
+            // Each button while its mode is the active one, so that the six look alike
+            for (const mode of ['preview', 'layout', 'overlays', 'chapters', 'transcripts', 'annotations']) {
+                await ft.edit(mode);
+                await ft.snap('.sidebar .editMode[data-editmode="' + mode + '"]', { name: 'edit-mode-' + mode });
+            }
+        }
+    },
+
+    {
+        id: 'edit-overlays', set: 'picture', shows: 'Overlays: the Custom Overlay gallery and the overlay timeline',
+        async run(ft) {
+            await ft.player(1, { time: 14.6 });
+            await ft.edit('overlays');
+            await ft.snap();
+        }
+    },
+
+    {
+        id: 'edit-overlay-gallery', set: 'picture', shows: 'Every tile of the Custom Overlay gallery',
+        async run(ft, page) {
+            await ft.player(1, { time: 14.6 });
+            await ft.edit('overlays');
+            await wholePanel(ft, page, 'edit-overlay-gallery');
+        }
+    },
+
+    {
+        id: 'edit-overlay-text', set: 'picture', shows: 'A selected text overlay: the editor with its options (edit-overlay-text) and with its Animation tab (edit-overlay-animation), and both panels in full (…-panel)',
+        async run(ft, page) {
+            await ft.player(1, { time: 14.6 });
+            await ft.edit('overlays');
+            await ft.selectOverlay('text', 14.6);
+            await ft.snap();
+            await page.click('a[href="#OverlayAnimation"]');
+            await sleep(900);
+            await ft.calm();
+            await ft.snap(null, { name: 'edit-overlay-animation' });
+            await wholePanel(ft, page, 'edit-overlay-animation-panel');
+            await page.click('a[href="#OverlayOptions"]');
+            await sleep(900);
+            await wholePanel(ft, page, 'edit-overlay-text-panel');
+        }
+    },
+
+    {
+        id: 'edit-overlay-hotspot', set: 'molecule', shows: 'A selected freeform hotspot: the editor (edit-overlay-hotspot) and its settings in full (edit-overlay-hotspot-panel)',
+        async run(ft, page) {
+            await ft.player(1, { time: 120 });
+            await ft.edit('overlays');
+            await ft.selectOverlay('hotspot', 120);
+            await ft.snap();
+            await wholePanel(ft, page, 'edit-overlay-hotspot-panel');
+        }
+    },
+
+    {
+        id: 'edit-overlay-quiz', set: 'planets', shows: 'A selected quiz overlay: the editor (edit-overlay-quiz) and the question, its answers and what follows each in full (edit-overlay-quiz-panel)',
+        async run(ft, page) {
+            await ft.player(1, { time: 49.05 });
+            await ft.edit('overlays');
+            await ft.selectOverlay('quiz', 49.05);
+            await ft.snap();
+            await wholePanel(ft, page, 'edit-overlay-quiz-panel');
+        }
+    },
+
+    {
+        id: 'edit-annotations', set: 'dna', shows: 'My Annotations: the resources to choose from and the annotation timeline',
+        async run(ft) {
+            await ft.player(1, { time: 71 });
+            await ft.edit('annotations');
+            await ft.snap();
+        }
+    },
+
+    {
+        id: 'edit-annotation', set: 'dna', shows: 'A selected annotation: its times, its tags and where it is displayed',
+        async run(ft) {
+            await ft.player(1, { time: 71 });
+            await ft.edit('annotations');
+            await ft.selectAnnotation(71);
+            await ft.snap();
+        }
+    },
+
+    {
+        id: 'edit-layout', set: 'dna', shows: 'The Layout Editor',
+        async run(ft) {
+            await ft.player(1, { time: 71 });
+            await ft.edit('layout');
+            await ft.snap();
+        }
+    },
+
+    {
+        id: 'edit-layout-view', set: 'dna', shows: 'The settings of an Annotations view: type and size (edit-layout-view), and what it shows and when (edit-layout-view-2)',
+        async run(ft, page) {
+            await ft.player(1, { time: 71 });
+            await ft.edit('layout');
+            await press(page, '.layoutEditor .layoutArea[data-area="areaBottom"] .editContentView');
+            await ft.dialog();
+            await ft.snap(DIALOG, { pad: 20 });
+            await ft.scrollDialog();
+            await ft.snap(DIALOG, { name: 'edit-layout-view-2', pad: 20 });
+        }
+    },
+
+    {
+        // A wide window, so that the phone beside the areas leaves the video its shape
+        id: 'edit-layout-phone', set: 'dnaquiz', size: [1920, 1080], scale: 1.5, shows: 'The Layout Editor with the area of a paired phone',
+        async run(ft) {
+            await ft.player(1, { time: 71 });
+            await ft.edit('layout');
+            await ft.snap();
+        }
+    },
+
+    {
+        // The six pictures of "Dynamic Design" on the home page: the Layout Editor's own drawing of six layouts, from a plain player to every area in use. All six in the same window, which makes the drawing 16:9.
+        id: 'layouts', set: 'dna', size: [1000, 715], scale: 1, shows: 'layout-1 … layout-6: the Layout Editor\'s drawing of six layouts',
+        async run(ft, page) {
+            await ft.player(1, { time: 71 });
+            await ft.edit('layout');
+            const chapters = view('Chapters', 'medium', { chapterStyle: 'steps' }), annotations = view('TimedContent', 'large'), transcript = view('Transcript', 'large');
+            const layouts = [
+                {},
+                { bottom: [annotations] },
+                { right: [transcript] },
+                { left: [chapters], bottom: [annotations] },
+                { top: [view('CustomHTML', 'small')], left: [chapters], right: [transcript], bottom: [view('TimedContent', 'medium')] },
+                { circular: [view('TimedContent', 'medium')] }
+            ];
+            for (let n = 0; n < layouts.length; n++) {
+                await page.evaluate(`(function(){
+                    var layout = ${JSON.stringify(layouts[n])};
+                    ['top', 'bottom', 'left', 'right', 'circular'].forEach(function(area){ window.myInstance.edit.setLayout(area, layout[area] || []); });
+                    return true;
+                })()`);
+                await sleep(900);
+                // Without the editor's frame, and without the scroll bar of the area behind it that shows at its lower edge
+                const box = await page.rect('.layoutEditorMain .layoutEditor');
+                await ft.snap({ x: box.x + 10, y: box.y + 10, width: box.width - 20, height: box.height - 20 }, { name: 'layout-' + (n + 1) });
+            }
+        }
+    },
+
+    {
+        id: 'edit-chapters', set: 'dna', shows: 'The Chapters editor',
+        async run(ft) {
+            await ft.player(1, { time: 71 });
+            await ft.edit('chapters');
+            await ft.snap();
+        }
+    },
+
+    {
+        id: 'edit-transcripts', set: 'boat', shows: 'The Transcripts editor',
+        async run(ft) {
+            await ft.player(1, { time: 40 });
+            await ft.edit('transcripts');
+            await ft.snap();
+        }
+    },
+
+    {
+        id: 'quiz', set: 'planets', shows: 'A quiz over the video',
+        async run(ft) {
+            await ft.player(1, { time: 49.05 });
+            await ft.snap();
+        }
+    },
+
+    {
+        id: 'quiz-results', set: 'planets', shows: 'The Quiz Results view after an answer',
+        async run(ft, page) {
+            await ft.player(1, { time: 49.05 });
+            await page.click('.overlayElement .quizAnswer', { nth: 1 });
+            await sleep(1500);
+            await ft.calm();
+            await ft.snap();
+        }
+    },
+
+    {
+        id: 'pairing', set: 'dnaquiz', shows: 'A paired phone: the pairing dialog with its QR code (pairing), the dialog with the phone connected (pairing-connected), the phone (phone), a question on the phone (phone-quiz) and the votes on the player (quiz-vote)',
+        async run(ft, page) {
+            await ft.player(1, { time: 20 });
+            await page.click('.pairingButton');
+            await ft.dialog();
+            const link = await page.waitFor(`(window.__ft.getState('pairing') || {}).link || null`, { what: 'the pairing link' });
+            await sleep(800);
+            await showPairingLink(page, link);
+            await ft.snap(DIALOG, { pad: 20 });
+            // The phone: a second page of the same browser, opened with the link the QR code holds
+            const phone = await ft.page({ width: 390, height: 780, scale: 2, mobile: true });
+            await phone.goto(link);
+            await phone.waitFor(`!!(window.__ft && window.__ft.module('HypervideoModel') && document.querySelector('.companionPlayer .contentViewContainer'))`, { timeout: 40000, what: 'the phone to pair' });
+            await sleep(1500);
+            await ft.snap(DIALOG, { name: 'pairing-connected', pad: 20 });
+            await ft.snap(null, { name: 'phone', of: phone });
+            // The player plays into the first question (22.5 s): the phone is asked, the player counts the votes
+            await page.press('Escape');
+            await sleep(600);
+            await ft.seek(21.6);
+            await page.evaluate('window.myInstance.play(); true');
+            await phone.waitForSelector('.quizSheetDialog .quizAnswer', { timeout: 20000 });
+            await sleep(900);
+            await ft.snap(null, { name: 'phone-quiz', of: phone });
+            await phone.click('.quizSheetDialog .quizAnswer', { nth: 1 });
+            await sleep(1200);
+            await ft.calm();
+            await ft.snap(null, { name: 'quiz-vote' });
+        }
+    },
+
+    // ---------------------------------------------------------------- dialogs of the editor
+
+    {
+        id: 'create-hypervideo', set: 'dna', shows: 'The dialog of Create Hypervideo',
+        async run(ft, page) {
+            await ft.overview();
+            await ft.edit();
+            await page.click('.newHypervideoButton');
+            await ft.dialog();
+            await ft.snap(DIALOG, { pad: 20 });
+        }
+    },
+
+    {
+        id: 'hypervideo-settings', set: 'dna', shows: 'Hypervideo Settings (hypervideo-settings), and its Advanced Options (hypervideo-settings-advanced)',
+        async run(ft, page) {
+            await ft.player(1, { time: 71 });
+            await ft.edit();
+            await page.click('.titlebar .hypervideoEditButton');
+            await ft.dialog();
+            await ft.snap(DIALOG, { pad: 20 });
+            await page.click(DIALOG + ' .hypervideoAdvancedOptions summary');
+            await sleep(700);
+            await ft.scrollDialog('.hypervideoAdvancedOptions');
+            await ft.calm();
+            await ft.snap(DIALOG, { name: 'hypervideo-settings-advanced', pad: 20 });
+        }
+    },
+
+    {
+        id: 'resources', set: 'dna', shows: 'Manage Resources',
+        async run(ft, page) {
+            await ft.player(1, { time: 71 });
+            await ft.edit();
+            await page.click('.manageResourcesButton');
+            await ft.dialog();
+            await page.waitForSelector(DIALOG + ' .resourceThumb');
+            await sleep(1500);
+            await ft.snap(DIALOG, { pad: 20 });
+        }
+    },
+
+    {
+        id: 'resources-add', set: 'dna', shows: 'Add Resource: a pasted address with its preview',
+        async run(ft, page) {
+            await ft.player(1, { time: 71 });
+            await ft.edit();
+            await page.click('.manageResourcesButton');
+            await ft.dialog();
+            await page.click('.viewResources .resourceUpload');
+            await sleep(900);
+            // The preview comes from Wikipedia: one request. Without an answer the picture shows the empty form.
+            await page.type('https://en.wikipedia.org/wiki/Nucleic_acid_double_helix', '#resourceInputTabURL input[type="text"], #resourceInputTabURL input:not([type])');
+            await sleep(6000);
+            await ft.calm();
+            await ft.snap(await topDialog(page), { pad: 20 });
+        }
+    },
+
+    {
+        id: 'export', set: 'molecule', shows: 'The Export dialog',
+        async run(ft, page) {
+            await ft.player(1, { time: 120 });
+            await ft.edit();
+            await page.click('.exportButton');
+            await ft.dialog();
+            await ft.snap(DIALOG, { pad: 20 });
+        }
+    },
+
+    {
+        id: 'import', set: 'dna', shows: 'The Import dialog with a file chosen: what it contains and what to take from it',
+        async run(ft, page) {
+            // Something to import: the project itself, exported as a bundle
+            await ft.player(1, { started: false });
+            const bundle = await page.evaluate(`window.myInstance.export({ format: 'json', scope: 'project', download: false }).then(function(file){ return typeof file.data === 'string' ? file.data : file.data.text(); })`);
+            const file = path.join(ft.install.dir, 'zoom-in-on-dna.json');
+            fs.writeFileSync(file, bundle);
+            await ft.overview();
+            await ft.edit();
+            await page.click('.importButton');
+            await ft.dialog();
+            await page.setFiles(DIALOG + ' input[type="file"]', [file]);
+            await sleep(2000);
+            await ft.calm();
+            await ft.snap(DIALOG, { pad: 20 });
+        }
+    },
+
+    // ---------------------------------------------------------------- users and administration
+
+    {
+        id: 'login', set: 'dna', signedOut: true, shows: 'The sign-in box with its three tabs',
+        async run(ft, page) {
+            await ft.player(1, { started: false });
+            await page.click('.startEditButton');
+            await page.waitForSelector('.loginBox');
+            await sleep(500);
+            await ft.snap('.loginBox', { pad: 24 });
+        }
+    },
+
+    {
+        id: 'admin', set: 'dna', shows: 'admin-theme, admin-css, admin-advanced: the tabs of Administration (admin-overview is a shot of its own)',
+        async run(ft, page) {
+            await ft.player(1, { time: 71 });
+            await ft.edit();
+            await page.click('.adminSettingsButton');
+            await ft.dialog();
+            for (const [tab, name] of [['ChangeTheme', 'theme'], ['ChangeGlobalCSS', 'css'], ['Configuration', 'advanced']]) {
+                await page.click(DIALOG + ' a[href="#' + tab + '"]');
+                await sleep(800);
+                await ft.calm();
+                await ft.snap(DIALOG, { name: 'admin-' + name, pad: 20 });
+            }
+            // The rest of the Advanced Settings
+            await ft.scrollDialog();
+            await ft.snap(DIALOG, { name: 'admin-advanced-2', pad: 20 });
+        }
+    },
+
+    {
+        // From the example with a map, so that the tab shows a project title and Map chosen
+        id: 'admin-overview', set: 'atlas', shows: 'The tab Overview presentation of Administration: the title, Grid or Map',
+        async run(ft, page) {
+            await ft.overview();
+            await ft.edit();
+            await page.click('.adminSettingsButton');
+            await ft.dialog();
+            await page.click(DIALOG + ' a[href="#OverviewPresentation"]');
+            await sleep(800);
+            await ft.calm();
+            await ft.snap(DIALOG, { pad: 20 });
+        }
+    },
+
+    {
+        id: 'manage-users', set: 'dna', shows: 'Manage Users (manage-users), and the form of one user (manage-users-edit)',
+        async run(ft, page) {
+            await ft.player(1, { time: 71 });
+            await ft.edit();
+            await ft.module('ManageUsersDialog', 'm.open()');
+            await ft.dialog();
+            await ft.snap(DIALOG, { pad: 20 });
+            // The pencil of the third user in the list
+            await page.click(DIALOG + ' .icon-pencil', { nth: 2 });
+            await sleep(900);
+            await ft.calm();
+            await ft.snap(await topDialog(page), { name: 'manage-users-edit', pad: 20 });
+        }
+    },
+
+    {
+        id: 'my-settings', set: 'dna', shows: 'My Settings',
+        async run(ft) {
+            await ft.player(1, { time: 71 });
+            await ft.edit();
+            await ft.module('UserManagement', 'm.showMySettings()');
+            await ft.dialog();
+            await ft.snap(DIALOG, { pad: 20 });
+        }
+    },
+
+    {
+        id: 'manage-tags', set: 'molecule', shows: 'Manage Tags',
+        async run(ft) {
+            await ft.player(1, { time: 120 });
+            await ft.edit();
+            await ft.module('ManageTagsDialog', 'm.open()');
+            await ft.dialog();
+            await ft.snap(DIALOG, { pad: 20 });
+        }
+    },
+
+    // ---------------------------------------------------------------- installation
+
+    {
+        id: 'setup', set: 'empty', size: [1280, 1000], shows: 'setup-1 … setup-4: the steps of the setup wizard',
+        async run(ft, page) {
+            // An install without data sends its visitor to the wizard
+            await page.goto(ft.base + 'index.html');
+            await page.waitFor(`/setup\\.html$/.test(location.pathname) && !!document.querySelector('#panel-1')`, { what: 'the setup wizard' });
+            await sleep(2500);
+            await ft.snap('.setup-wizard', { name: 'setup-1', pad: 28 });
+            await page.click('#btn-next');
+            await page.waitForSelector('#field-email');
+            await page.type('admin@example.org', '#field-email');
+            await page.type('Ada Okafor', '#field-name');
+            await page.type('a-long-passphrase', '#field-password');
+            await page.type('a-long-passphrase', '#field-confirm');
+            // Out of the last field, so that the form is checked and Continue is offered
+            await page.press('Tab');
+            await sleep(500);
+            await ft.calm();
+            await ft.snap('.setup-wizard', { name: 'setup-2', pad: 28 });
+            await page.click('#btn-next');
+            await page.waitForSelector('#cfg-overviewmode');
+            await sleep(900);
+            await ft.calm();
+            await ft.snap('.setup-wizard', { name: 'setup-3', pad: 28 });
+            await page.click('#btn-next');
+            await page.waitForSelector('#cfg-theme .themeItem');
+            await sleep(900);
+            await ft.calm();
+            await ft.snap('.setup-wizard', { name: 'setup-4', pad: 28 });
+        }
+    }
+
+];

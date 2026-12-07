@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>FrameTrail - Tutorials - Quizzes &amp; Interaction</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/bootstrap.css" media="screen">
+    <link rel="stylesheet" href="css/style.css" media="screen">
+    <meta name="description" content="Make a FrameTrail hypervideo interactive: clickable hotspots, quizzes whose answers decide what happens next, branching between hypervideos with transitions, audience votes on phones, quiz results, and event code.">
+    <meta name="keywords" content="FrameTrail quiz, interactive video quiz, branching video, hotspots, video voting, audience response, learning path, non-linear video">
+    <link rel="canonical" href="https://frametrail.org/tutorials-quizzes.html" />
+    <meta property="og:title" content="FrameTrail - Quizzes &amp; Interaction Tutorial" />
+    <meta property="og:url" content="https://frametrail.org/tutorials-quizzes.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://frametrail.org/images/app/og.png" />
+    <meta property="og:description" content="Make a FrameTrail hypervideo interactive: clickable hotspots, quizzes whose answers decide what happens next, branching between hypervideos with transitions, audience votes on phones, quiz results, and event code." />
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@FrameTrail">
+    <meta name="twitter:title" content="FrameTrail - Quizzes &amp; Interaction Tutorial">
+    <meta name="twitter:description" content="Make a FrameTrail hypervideo interactive: clickable hotspots, quizzes whose answers decide what happens next, branching between hypervideos with transitions, audience votes on phones, quiz results, and event code.">
+    <meta name="twitter:image" content="https://frametrail.org/images/app/og.png">
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://frametrail.org/" },
+        { "@type": "ListItem", "position": 2, "name": "Quizzes & Interaction", "item": "https://frametrail.org/tutorials-quizzes.html" }
+      ]
+    }
+    </script>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/custom.js"></script>
+    <script src="js/matomo.js"></script>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-md navbar-dark fixed-top">
+      <div class="container">
+        <a href="./" class="navbar-brand">FrameTrail</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-main" aria-controls="navbar-main" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbar-main">
+          <ul class="navbar-nav me-auto">
+                <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle active" data-bs-toggle="dropdown" href="#" role="button">Tutorials</a>
+                  <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="installation.html">Installation</a></li>
+                    <li><a class="dropdown-item" href="tutorials-gettingstarted.html">Getting Started</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="tutorials-editing.html">Editing Hypervideos</a></li>
+                    <li><a class="dropdown-item" href="tutorials-overlays.html">Overlays &amp; Animation</a></li>
+                    <li><a class="dropdown-item" href="tutorials-chapters-transcripts.html">Chapters &amp; Transcripts</a></li>
+                    <li><a class="dropdown-item active" href="tutorials-quizzes.html">Quizzes &amp; Interaction</a></li>
+                    <li><a class="dropdown-item" href="tutorials-companion.html">Companion Screen</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="tutorials-resourcemanager.html">Managing Resources</a></li>
+                    <li><a class="dropdown-item" href="tutorials-managing-data.html">Managing Data</a></li>
+                    <li><a class="dropdown-item" href="tutorials-usermanagement.html">Users &amp; Administration</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="tutorials-advanced.html">Advanced Use</a></li>
+                    <li><a class="dropdown-item" href="tutorials-integration.html">Integration</a></li>
+                  </ul>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="examples.html">Examples</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="faq.html">FAQ</a>
+                </li>
+          </ul>
+          <ul class="navbar-nav">
+                <li class="nav-item">
+                  <a class="nav-link" href="https://github.com/OpenHypervideo/FrameTrail" target="_blank">Documentation (Github)</a>
+                </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+
+    <div class="container">
+      <h2 class="logoHeadline">Tutorials - Quizzes &amp; Interaction</h2>
+
+      <div class="row">
+        <div class="col-md-9">
+
+          <h3>Interaction without Code</h3>
+          <div class="card card-body">
+            <p>A hypervideo does not have to run from start to end. FrameTrail has three building blocks that let viewers decide where it goes, and none of them needs programming:</p>
+            <ul class="mb-0">
+              <li><b>Hotspots</b>: areas, buttons and marks on the video that open a link or jump somewhere on a click.</li>
+              <li><b>Quizzes</b>: questions whose answers decide what happens next. A wrong answer can send the viewer back to watch a part again; a choice can lead into another film.</li>
+              <li><b>Jumps between hypervideos</b>, with a transition, so several films become one non-linear whole.</li>
+            </ul>
+          </div>
+
+        </div>
+
+        <div class="col-md-3">
+          <h3>On this page</h3>
+          <div class="card card-body">
+            <ul class="mb-0">
+              <li><a href="#hotspot-actions">Hotspot actions</a></li>
+              <li><a href="#quizzes">Quizzes</a></li>
+              <li><a href="#branching">Branching and transitions</a></li>
+              <li><a href="#votes">Votes with phones</a></li>
+              <li><a href="#quiz-results">Quiz Results</a></li>
+              <li><a href="#event-code">Event code</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12">
+
+          <h3 id="hotspot-actions">Hotspot Actions</h3>
+          <div class="card card-body">
+            <p>Every <a href="tutorials-overlays.html#hotspots">hotspot</a> has an <b>Action</b> and a <b>Target</b>:</p>
+            <ul>
+              <li><b>Open URL</b>: a web address;</li>
+              <li><b>Jump to Time</b>: a time in the same video, for instance from a table of contents drawn onto the first frame;</li>
+              <li><b>Jump to Hypervideo</b>: another hypervideo of the project (<b>Pick Hypervideo ..</b>), optionally starting at a time;</li>
+              <li><b>None</b>: the hotspot only marks something.</li>
+            </ul>
+            <p class="mb-0">A hotspot with a fill and a text is a button. With <b>Pause</b> switched on, the video waits at the hotspot until the viewer has chosen: put two or three of them at the end of a film, each leading to another hypervideo, and you have a branching point.</p>
+          </div>
+
+          <h3 id="quizzes">Quizzes</h3>
+          <div class="card card-body">
+            <div class="row">
+              <div class="col-md-6">
+                <figure class="shot"><a class="shot" href="images/app/quiz.webp"><img src="images/app/quiz.webp" width="1600" height="900" alt="A quiz over the video with three answers to choose from, the list of questions beside it" loading="lazy"></a><figcaption>A question on the video; the <b>Quiz Results</b> view on the right lists all questions.</figcaption></figure>
+              </div>
+              <div class="col-md-6">
+                <figure class="shot"><a class="shot" href="images/app/quiz-results.webp"><img src="images/app/quiz-results.webp" width="1600" height="900" alt="The same quiz after the right answer: the answer is marked, a text explains it, a Continue button, and the score in the Quiz Results view" loading="lazy"></a><figcaption>After the right answer: the text shown with the result, <b>Continue</b>, and the score.</figcaption></figure>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-7">
+                <h4>Adding a quiz</h4>
+                <p>Drag the <b>Quiz</b> tile of the <b>Custom Overlay</b> gallery into the video (or the Quiz tile of <b>Custom Annotation</b> into your annotation timeline, see <a href="#votes">below</a>). A new quiz has <b>Pause</b> switched on: the video stops when it appears.</p>
+                <h4>Question types</h4>
+                <ul>
+                  <li><b>Multiple Choice (one answer)</b></li>
+                  <li><b>Multiple Select (several)</b></li>
+                  <li><b>Free Text</b></li>
+                  <li><b>Rating / Scale</b>, with a number of steps</li>
+                </ul>
+                <h4>Answers, and what follows</h4>
+                <p>The switch beside an answer marks it as <b>correct</b>. A quiz without a correct answer is a vote or a survey: nothing is right or wrong.</p>
+                <p>Each answer of a multiple-choice question has its own <b>Then:</b></p>
+                <ul>
+                  <li><b>Continue playing</b></li>
+                  <li><b>Stay paused</b></li>
+                  <li><b>Jump to Time</b>: e.g. back to where the answer was explained</li>
+                  <li><b>Jump to Hypervideo</b>: the film goes on somewhere else</li>
+                  <li><b>Open URL</b></li>
+                </ul>
+                <p>…and a <b>text shown with the result</b>, for an explanation or a hint. The other question types have one action <b>After answering</b>.</p>
+                <p class="mb-0">A quiz that has been answered stays shown as answered until the playhead leaves it, and a small step back in time does not ask again.</p>
+              </div>
+              <div class="col-md-5">
+                <figure class="shot"><a class="shot" href="images/app/edit-overlay-quiz-panel.webp"><img src="images/app/edit-overlay-quiz-panel.webp" width="580" height="683" alt="The properties of a quiz: question type, question, three answers each with a switch for the correct answer and a line saying what follows" loading="lazy"></a><figcaption>A quiz in the editor: each answer says what follows.</figcaption></figure>
+              </div>
+            </div>
+          </div>
+
+          <h3 id="branching">Branching between Hypervideos, Transitions, Autoplay</h3>
+          <div class="card card-body">
+            <p>Hotspots and quiz answers with <b>Jump to Hypervideo</b> connect the hypervideos of a project: an introduction that leads into three topics, a tour that goes from place to place, a story with decisions. The browser's Back button leads back the way the viewer came. Three settings make this smooth:</p>
+            <ul class="mb-0">
+              <li><b>Transition between hypervideos</b> (<a href="tutorials-usermanagement.html#administration">Administration</a> → Advanced Settings): <b>None</b>, <b>Fade</b>, <b>Wipe</b> or <b>Iris</b>; extensions can bring more. It is shown when a link, a quiz answer or the Back button leads from one hypervideo to another, not when a hypervideo is opened from the overview. Viewers who prefer reduced motion get a short fade.</li>
+              <li><b>Autoplay</b> (<a href="tutorials-editing.html#settings">Hypervideo Settings</a> → Advanced Options): the target starts playing by itself when a viewer arrives from another hypervideo or from the overview.</li>
+              <li>The <b>overview map</b> can be the hub: every film ends with a hotspot back to the map (<b>Open URL</b> with the target <code>#overview</code>). See the example <a href="https://openhypervideo.github.io/FrameTrail-Examples/a-map-as-the-story/" target="_blank">A Map as the Story</a>.</li>
+            </ul>
+          </div>
+
+          <h3 id="votes">Quiz Annotations: Votes with Phones</h3>
+          <div class="card card-body">
+            <div class="row">
+              <div class="col-md-8">
+                <figure class="shot"><a class="shot" href="images/app/quiz-vote.webp"><img src="images/app/quiz-vote.webp" width="1600" height="900" alt="A quiz annotation being voted on: the player shows the question over the video with a bar per answer and the decision, the same question in the view beside it" loading="lazy"></a><figcaption>A vote: the answers arrive on the player, which shows the decision.</figcaption></figure>
+              </div>
+              <div class="col-md-4">
+                <figure class="shot"><a class="shot" href="images/app/phone-quiz.webp"><img src="images/app/phone-quiz.webp" width="390" height="780" alt="A phone showing a question with three answers and a countdown" loading="lazy"></a><figcaption>The question on a phone.</figcaption></figure>
+              </div>
+            </div>
+            <p>A quiz can also be an <b>annotation</b>. It is then asked where annotations are shown: in an <b>Annotations</b> view beside the video, and on every <a href="tutorials-companion.html">paired phone</a>. That turns a quiz into a question for a whole room:</p>
+            <ul>
+              <li>When playback reaches the quiz, the video pauses, every phone shows the question, and the player shows the answers as they come in: a bar per answer, how many have answered, the time left.</li>
+              <li>The quiz is decided when everyone has answered or when the <b>Time to answer</b> is up (0 means: wait until everyone has answered). The answer with the most votes decides what happens, by its own <b>Then:</b>.</li>
+              <li>One answer is marked to <b>decide on a tie, or when nobody answers</b>.</li>
+              <li>Without phones, the person at the player answers alone, in the view. A quiz annotation without <b>Pause</b> is a vote while the video plays, decided when the quiz ends.</li>
+            </ul>
+            <p class="mb-0">Try it with <a href="https://openhypervideo.github.io/FrameTrail-Examples/dna-quiz/" target="_blank">DNA Quiz</a>.</p>
+          </div>
+
+          <h3 id="quiz-results">The Quiz Results View</h3>
+          <div class="card card-body">
+            <p><b>Quiz Results</b> is a content view for the <a href="tutorials-editing.html#layout">Layout Editor</a>. It lists the questions of the hypervideo (the quiz overlays, and the quiz annotations that an Annotations view shows) with their state, so viewers see where they stand. Its settings:</p>
+            <ul>
+              <li><b>Rows</b>: <b>Chapters with their questions</b>, which makes it a learning path, or just the <b>Questions</b>;</li>
+              <li><b>Show score</b> and <b>Show legend</b>. The legend tells the three states apart: <i>first try</i>, <i>after a replay</i>, <i>not yet</i>;</li>
+              <li><b>Show "Start again" button</b>;</li>
+              <li><b>Remember results on this device</b>: otherwise the results last until the page is closed.</li>
+            </ul>
+            <p class="mb-0">FrameTrail itself keeps results only for this view. A page that embeds the player can collect them through the events <code>quizAnswered</code> and <code>quizDecided</code>: see <a href="tutorials-advanced.html#events">Advanced Use</a>.</p>
+          </div>
+
+          <h3 id="event-code">Event Code: for What the Actions Don't Cover</h3>
+          <div class="card card-body">
+            <p>Where an action is not enough, you can attach JavaScript to events. There are two places:</p>
+            <ul>
+              <li><b>On an overlay:</b> the <b>Actions</b> tabs of its properties, <b>onReady</b>, <b>onClick</b>, <b>onStart</b> and <b>onEnd</b>.</li>
+              <li><b>On the hypervideo:</b> <a href="tutorials-editing.html#settings">Hypervideo Settings</a> → Advanced Options → <b>Events</b>: <b>onReady</b>, <b>onPlay</b>, <b>onPause</b> and <b>onEnded</b>.</li>
+            </ul>
+            <p>You don't have to write the code yourself. Each editor has an <b>Insert action …</b> menu with ready-made lines: <b>Pause Video</b>, <b>Play Video</b>, <b>Jump to Time</b>, <b>Jump to Hypervideo</b>, <b>Show Message</b>, <b>Open Layout Area</b> and <b>Close Layout Area</b>. <b>Test Code</b> runs what you have written.</p>
+            <p>The last two are worth knowing: an overlay's <b>onStart</b> can open the right-hand area exactly when the video gets to a certain point, and its <b>onEnd</b> can close it again.</p>
+            <div class="codeSample">
+              <pre class="code">hypervideo.openLayoutArea('right');</pre>
+              <button class="copyBtn btn btn-outline-secondary btn-sm" type="button">copy</button>
+            </div>
+            <p class="mb-0">More snippets, and what the code can use, are in <a href="tutorials-advanced.html#event-code">Advanced Use</a>. Looking for the old <b>Code Snippets</b> edit mode? See the <a href="faq.html#faq_codesnippets">FAQ</a>.</p>
+          </div>
+
+        </div>
+      </div>
+
+      <hr>
+
+      <div class="row" id="tutorials">
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="installation.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Installation</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-gettingstarted.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Getting Started</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-editing.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Editing Hypervideos</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-overlays.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Overlays &amp; Animation</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-chapters-transcripts.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Chapters &amp; Transcripts</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle active">
+            <a href="tutorials-quizzes.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Quizzes &amp; Interaction</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-companion.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Companion Screen</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-resourcemanager.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Managing Resources</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-managing-data.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Managing Data</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-usermanagement.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Users &amp; Administration</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-advanced.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Advanced Use</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-integration.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Integration</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <footer class="siteFooter">
+      <div class="container">
+        <p>frametrail.org uses <a href="https://matomo.org" target="_blank">Matomo</a>, a privacy-friendly analytics tool running on our own server, without cookies. If you don't want this, <a href="privacy.html#opt-out">you can opt out here</a>.</p>
+        <p><a href="imprint.html">Imprint</a> · <a href="privacy.html">Privacy Policy</a></p>
+      </div>
+    </footer>
+
+  </body>
+</html>

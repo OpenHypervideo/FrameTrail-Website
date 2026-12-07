@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>FrameTrail - Tutorials - Chapters &amp; Transcripts</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/bootstrap.css" media="screen">
+    <link rel="stylesheet" href="css/style.css" media="screen">
+    <meta name="description" content="Structure a FrameTrail hypervideo with chapters, and add transcripts and captions: write them in the Transcripts editor, load WebVTT or SRT files, and show them as captions or as interactive, searchable text.">
+    <meta name="keywords" content="FrameTrail chapters, video chapters, transcripts, subtitles, captions, WebVTT, SRT, interactive transcript, transcript editor">
+    <link rel="canonical" href="https://frametrail.org/tutorials-chapters-transcripts.html" />
+    <meta property="og:title" content="FrameTrail - Chapters &amp; Transcripts Tutorial" />
+    <meta property="og:url" content="https://frametrail.org/tutorials-chapters-transcripts.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://frametrail.org/images/app/og.png" />
+    <meta property="og:description" content="Structure a FrameTrail hypervideo with chapters, and add transcripts and captions: write them in the Transcripts editor, load WebVTT or SRT files, and show them as captions or as interactive, searchable text." />
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@FrameTrail">
+    <meta name="twitter:title" content="FrameTrail - Chapters &amp; Transcripts Tutorial">
+    <meta name="twitter:description" content="Structure a FrameTrail hypervideo with chapters, and add transcripts and captions: write them in the Transcripts editor, load WebVTT or SRT files, and show them as captions or as interactive, searchable text.">
+    <meta name="twitter:image" content="https://frametrail.org/images/app/og.png">
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://frametrail.org/" },
+        { "@type": "ListItem", "position": 2, "name": "Chapters & Transcripts", "item": "https://frametrail.org/tutorials-chapters-transcripts.html" }
+      ]
+    }
+    </script>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/custom.js"></script>
+    <script src="js/matomo.js"></script>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-md navbar-dark fixed-top">
+      <div class="container">
+        <a href="./" class="navbar-brand">FrameTrail</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-main" aria-controls="navbar-main" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbar-main">
+          <ul class="navbar-nav me-auto">
+                <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle active" data-bs-toggle="dropdown" href="#" role="button">Tutorials</a>
+                  <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="installation.html">Installation</a></li>
+                    <li><a class="dropdown-item" href="tutorials-gettingstarted.html">Getting Started</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="tutorials-editing.html">Editing Hypervideos</a></li>
+                    <li><a class="dropdown-item" href="tutorials-overlays.html">Overlays &amp; Animation</a></li>
+                    <li><a class="dropdown-item active" href="tutorials-chapters-transcripts.html">Chapters &amp; Transcripts</a></li>
+                    <li><a class="dropdown-item" href="tutorials-quizzes.html">Quizzes &amp; Interaction</a></li>
+                    <li><a class="dropdown-item" href="tutorials-companion.html">Companion Screen</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="tutorials-resourcemanager.html">Managing Resources</a></li>
+                    <li><a class="dropdown-item" href="tutorials-managing-data.html">Managing Data</a></li>
+                    <li><a class="dropdown-item" href="tutorials-usermanagement.html">Users &amp; Administration</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="tutorials-advanced.html">Advanced Use</a></li>
+                    <li><a class="dropdown-item" href="tutorials-integration.html">Integration</a></li>
+                  </ul>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="examples.html">Examples</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="faq.html">FAQ</a>
+                </li>
+          </ul>
+          <ul class="navbar-nav">
+                <li class="nav-item">
+                  <a class="nav-link" href="https://github.com/OpenHypervideo/FrameTrail" target="_blank">Documentation (Github)</a>
+                </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+
+    <div class="container">
+      <h2 class="logoHeadline">Tutorials - Chapters &amp; Transcripts</h2>
+
+      <div class="row">
+        <div class="col-md-9">
+
+          <h3>Structure and Text</h3>
+          <div class="card card-body">
+            <p class="mb-0"><b>Chapters</b> divide a hypervideo into named parts that viewers can see and jump to. <b>Transcripts</b> hold what is said, cue by cue, and are shown as captions over the video and as interactive text beside it. Both have an edit mode of their own in the sidebar, and both can be edited by the hypervideo's creator and by admins.</p>
+          </div>
+
+        </div>
+
+        <div class="col-md-3">
+          <h3>On this page</h3>
+          <div class="card card-body">
+            <ul class="mb-0">
+              <li><a href="#chapters">Chapters</a></li>
+              <li><a href="#chapters-player">Chapters in the player</a></li>
+              <li><a href="#transcripts">Transcripts</a></li>
+              <li><a href="#captions">Captions and Transcript views</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12">
+
+          <h3 id="chapters">Editing Chapters</h3>
+          <div class="card card-body">
+            <div class="row">
+              <div class="col-md-7">
+                <figure class="shot"><a class="shot" href="images/app/edit-chapters.webp"><img src="images/app/edit-chapters.webp" width="1600" height="900" alt="The Chapters editor: a list of chapters with start time, title and description beside the video, and the chapters as blocks in the timeline" loading="lazy"></a><figcaption>The <b>Chapters</b> editor.</figcaption></figure>
+              </div>
+              <div class="col-md-5">
+                <ol>
+                  <li>Switch to the <b>Chapters</b> edit mode.</li>
+                  <li>Move the playhead to where a chapter begins and click <b>Add chapter</b>.</li>
+                  <li>Give it a title and, if you like, a <b>Description (optional)</b>: a second line, for instance a subtitle or a sentence about the part.</li>
+                </ol>
+                <p>A chapter lasts until the next one starts, so there is only a start time to set: type it into the list, or drag the chapter in the timeline. The × removes a chapter.</p>
+                <p class="mb-0">Every change is an undo step, as everywhere in the editor.</p>
+              </div>
+            </div>
+          </div>
+
+          <h3 id="chapters-player">Chapters in the Player</h3>
+          <div class="card card-body">
+            <div class="row">
+              <div class="col-md-5">
+                <p>Viewers meet the chapters in four places:</p>
+                <ul>
+                  <li>as <b>markers on the timeline</b>;</li>
+                  <li>in the <b>chapter menu</b> of the player controls, which lists them and jumps to the one clicked;</li>
+                  <li>in the <b>preview while scrubbing</b>, which names the chapter under the pointer;</li>
+                  <li>in a <b>Chapters view</b>, if you place one with the Layout Editor.</li>
+                </ul>
+                <p class="mb-0">A Chapters view is displayed as <b>Cards</b> or as <b>Steps</b>: dots on a line with the titles next to them, the current one marked. <b>Show time</b> adds each chapter's start time. The picture on the <a href="tutorials-gettingstarted.html#layout-editor">Getting Started</a> page shows steps in the left area.</p>
+              </div>
+              <div class="col-md-7">
+                <figure class="shot"><a class="shot" href="images/app/player-chapters.webp"><img src="images/app/player-chapters.webp" width="1600" height="900" alt="The player with the chapter menu of the player controls open, listing eight chapters" loading="lazy"></a><figcaption>The chapter menu of the player controls.</figcaption></figure>
+              </div>
+            </div>
+          </div>
+
+          <h3 id="transcripts">Editing Transcripts</h3>
+          <div class="card card-body">
+            <figure class="shot"><a class="shot" href="images/app/edit-transcripts.webp"><img src="images/app/edit-transcripts.webp" width="1600" height="900" alt="The Transcripts editor: a list of cues with start, end, speaker and text beside the video, and the cues as blocks in the timeline" loading="lazy"></a><figcaption>The <b>Transcripts</b> editor.</figcaption></figure>
+            <div class="row">
+              <div class="col-md-6">
+                <h4>Starting a transcript</h4>
+                <p>Switch to the <b>Transcripts</b> edit mode and choose <b>New transcript …</b>. Name its language (e.g. "English" or <code>en</code>), then choose how to start:</p>
+                <ul>
+                  <li><b>Start empty</b> and type it yourself;</li>
+                  <li><b>Upload a file (.vtt, .srt)</b>: WebVTT and SubRip files are both read. A file with errors is refused, with the line and the problem named;</li>
+                  <li><b>Generate transcript</b>, where an extension provides speech recognition (see <a href="tutorials-integration.html#extensions">Integration</a>).</li>
+                </ul>
+                <p class="mb-0">A hypervideo can have transcripts in several languages; the select box switches between them. The menu next to it replaces a transcript with a file, shifts all its times by a number of seconds, or deletes it.</p>
+              </div>
+              <div class="col-md-6">
+                <h4>Working with cues</h4>
+                <ul>
+                  <li>Each cue has a <b>start</b>, an <b>end</b>, an optional <b>Speaker</b> and its text. The buttons beside it jump to the cue, <b>split</b> it at the playhead, <b>merge</b> it with the next one, or delete it.</li>
+                  <li><b>Cue at playhead</b> adds a cue where the video is.</li>
+                  <li><b>Type while the video plays:</b> <b>Enter</b> ends the cue at the playhead and starts the next one, <b>Shift+Enter</b> breaks the line, <b>Esc</b> plays or pauses. That is the quickest way to transcribe by hand.</li>
+                  <li>Cues are blocks in the <b>timeline</b>, too: drag them to adjust their times.</li>
+                  <li>The editor marks cues that overlap the one before, or lie outside the video.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <h3 id="captions">Captions and Transcript Views</h3>
+          <div class="card card-body">
+            <div class="row">
+              <div class="col-md-6">
+                <h4>Captions</h4>
+                <p>Every transcript is available as captions: viewers switch them on with the <b>CC</b> button in the player controls and choose the language there. <b>Show captions from the start</b> switches them on for everyone from the beginning. Speaker names are shown with the text.</p>
+              </div>
+              <div class="col-md-6">
+                <h4>Transcript views</h4>
+                <p>To show a transcript as text beside the video, drag a <b>Text Transcript</b> view into a layout area in the <a href="tutorials-editing.html#layout">Layout Editor</a> and choose its <b>Transcript Source</b>. The text follows the video, the current cue is highlighted, and a click on a passage jumps there. With <b>Show search field</b>, viewers can search the transcript.</p>
+              </div>
+            </div>
+            <p class="mb-0">The Transcripts editor tells you where each transcript is shown ("Shown in: …", or "Not shown in any Transcript view."), and when you delete a transcript that a view uses, it asks what should become of that view.</p>
+          </div>
+
+        </div>
+      </div>
+
+      <hr>
+
+      <div class="row" id="tutorials">
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="installation.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Installation</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-gettingstarted.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Getting Started</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-editing.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Editing Hypervideos</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-overlays.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Overlays &amp; Animation</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle active">
+            <a href="tutorials-chapters-transcripts.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Chapters &amp; Transcripts</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-quizzes.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Quizzes &amp; Interaction</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-companion.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Companion Screen</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-resourcemanager.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Managing Resources</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-managing-data.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Managing Data</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-usermanagement.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Users &amp; Administration</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-advanced.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Advanced Use</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-integration.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Integration</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <footer class="siteFooter">
+      <div class="container">
+        <p>frametrail.org uses <a href="https://matomo.org" target="_blank">Matomo</a>, a privacy-friendly analytics tool running on our own server, without cookies. If you don't want this, <a href="privacy.html#opt-out">you can opt out here</a>.</p>
+        <p><a href="imprint.html">Imprint</a> · <a href="privacy.html">Privacy Policy</a></p>
+      </div>
+    </footer>
+
+  </body>
+</html>

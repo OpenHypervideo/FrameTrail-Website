@@ -36,3 +36,7 @@ imprint.html
 
 # FrameTrail, checked out by .github/workflows/update.yml
 /_frametrail/
+
+# Screenshot script: its throwaway FrameTrail installs and the films it fetched (dev/screenshots/take.mjs)
+/dev/screenshots/.work/
+/dev/screenshots/.cache/

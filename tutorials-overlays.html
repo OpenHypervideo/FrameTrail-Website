@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>FrameTrail - Tutorials - Overlays &amp; Animation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/bootstrap.css" media="screen">
+    <link rel="stylesheet" href="css/style.css" media="screen">
+    <meta name="description" content="Overlays in FrameTrail: the Custom Overlay gallery, texts in shapes, hotspots, cursors, counters, charts and maps, entrance and exit animations, motion with keyframes, rotation, arranging and aligning.">
+    <meta name="keywords" content="FrameTrail overlays, video overlays, hotspots, animated overlays, keyframes, motion, text overlays, charts, counters, interactive video">
+    <link rel="canonical" href="https://frametrail.org/tutorials-overlays.html" />
+    <meta property="og:title" content="FrameTrail - Overlays &amp; Animation Tutorial" />
+    <meta property="og:url" content="https://frametrail.org/tutorials-overlays.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://frametrail.org/images/app/og.png" />
+    <meta property="og:description" content="Overlays in FrameTrail: the Custom Overlay gallery, texts in shapes, hotspots, cursors, counters, charts and maps, entrance and exit animations, motion with keyframes, rotation, arranging and aligning." />
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@FrameTrail">
+    <meta name="twitter:title" content="FrameTrail - Overlays &amp; Animation Tutorial">
+    <meta name="twitter:description" content="Overlays in FrameTrail: the Custom Overlay gallery, texts in shapes, hotspots, cursors, counters, charts and maps, entrance and exit animations, motion with keyframes, rotation, arranging and aligning.">
+    <meta name="twitter:image" content="https://frametrail.org/images/app/og.png">
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://frametrail.org/" },
+        { "@type": "ListItem", "position": 2, "name": "Overlays & Animation", "item": "https://frametrail.org/tutorials-overlays.html" }
+      ]
+    }
+    </script>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/custom.js"></script>
+    <script src="js/matomo.js"></script>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-md navbar-dark fixed-top">
+      <div class="container">
+        <a href="./" class="navbar-brand">FrameTrail</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-main" aria-controls="navbar-main" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbar-main">
+          <ul class="navbar-nav me-auto">
+                <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle active" data-bs-toggle="dropdown" href="#" role="button">Tutorials</a>
+                  <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="installation.html">Installation</a></li>
+                    <li><a class="dropdown-item" href="tutorials-gettingstarted.html">Getting Started</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="tutorials-editing.html">Editing Hypervideos</a></li>
+                    <li><a class="dropdown-item active" href="tutorials-overlays.html">Overlays &amp; Animation</a></li>
+                    <li><a class="dropdown-item" href="tutorials-chapters-transcripts.html">Chapters &amp; Transcripts</a></li>
+                    <li><a class="dropdown-item" href="tutorials-quizzes.html">Quizzes &amp; Interaction</a></li>
+                    <li><a class="dropdown-item" href="tutorials-companion.html">Companion Screen</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="tutorials-resourcemanager.html">Managing Resources</a></li>
+                    <li><a class="dropdown-item" href="tutorials-managing-data.html">Managing Data</a></li>
+                    <li><a class="dropdown-item" href="tutorials-usermanagement.html">Users &amp; Administration</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="tutorials-advanced.html">Advanced Use</a></li>
+                    <li><a class="dropdown-item" href="tutorials-integration.html">Integration</a></li>
+                  </ul>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="examples.html">Examples</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="faq.html">FAQ</a>
+                </li>
+          </ul>
+          <ul class="navbar-nav">
+                <li class="nav-item">
+                  <a class="nav-link" href="https://github.com/OpenHypervideo/FrameTrail" target="_blank">Documentation (Github)</a>
+                </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+
+    <div class="container">
+      <h2 class="logoHeadline">Tutorials - Overlays &amp; Animation</h2>
+
+      <div class="row">
+        <div class="col-md-9">
+
+          <h3>Overlays in a Nutshell</h3>
+          <div class="card card-body">
+            <p>An overlay is anything shown <b>on top of the video</b>: at a time, for a duration, at a position. It can be a resource of your library (an image, a video, a web page, a map, …) or one of the ready-made <b>custom overlays</b>: a text in a shape, a clickable hotspot, a quiz, a chart, a counter. Overlays can come in and go out with an animation, move and turn over time, and react to the pointer and to clicks.</p>
+            <p class="mb-0">Overlays are edited in the <b>Overlays</b> edit mode, by the hypervideo's creator and by admins. The basics (dragging a tile into the video, setting its time) are in <a href="tutorials-editing.html#overlays">Editing Hypervideos</a>; this page goes through what the overlays can do.</p>
+          </div>
+
+        </div>
+
+        <div class="col-md-3">
+          <h3>On this page</h3>
+          <div class="card card-body">
+            <ul class="mb-0">
+              <li><a href="#gallery">The gallery</a></li>
+              <li><a href="#properties">Properties</a></li>
+              <li><a href="#text">Text and shapes</a></li>
+              <li><a href="#hotspots">Hotspots</a></li>
+              <li><a href="#more-types">Cursor, counter, charts, location</a></li>
+              <li><a href="#animation">Animation</a></li>
+              <li><a href="#motion">Motion and rotation</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12">
+
+          <h3 id="gallery">The Custom Overlay Gallery</h3>
+          <div class="card card-body">
+            <div class="row">
+              <div class="col-md-7">
+                <p>In the <b>Overlays</b> mode, the <b>Add</b> tab opens on <b>Custom Overlay</b>: 23 tiles that are dragged into the video like any resource.</p>
+                <ul>
+                  <li><b>Hotspot / Link</b>, <b>Arrow</b>, <b>Curved Arrow</b>, <b>Underline</b>, <b>Freeform Hotspot</b>: marks that point something out or make it clickable (<a href="#hotspots">Hotspots</a>)</li>
+                  <li><b>Text</b>, <b>Rectangle</b>, <b>Rounded Rectangle</b>, <b>Circle</b>, <b>Speech Bubble</b>, <b>Cloud</b>, <b>Block Arrow</b>, <b>Quote</b>, <b>Notification</b>: texts, plain or in a shape (<a href="#text">Text and shapes</a>)</li>
+                  <li><b>Quiz</b>: a question on the video (<a href="tutorials-quizzes.html">Quizzes &amp; Interaction</a>)</li>
+                  <li><b>Location</b>: a map of a place you search for</li>
+                  <li><b>Cursor</b>, <b>Counter</b>, <b>Bar Chart</b>, <b>Line Chart</b>, <b>Donut Chart</b>, <b>Progress Ring</b>: animated explainer elements (<a href="#more-types">below</a>)</li>
+                  <li><b>Custom HTML</b>: for everything the other tiles cannot show</li>
+                </ul>
+                <p class="mb-0">The second source, <b>Choose Resource</b>, lists your library: images, videos, audio, PDFs, web pages, Wikipedia articles, embedded posts and players. See <a href="tutorials-resourcemanager.html">Managing Resources</a> for all types.</p>
+              </div>
+              <div class="col-md-5">
+                <figure class="shot"><a class="shot" href="images/app/edit-overlay-gallery.webp"><img src="images/app/edit-overlay-gallery.webp" width="580" height="637" alt="The Custom Overlay gallery with its 23 tiles, from Hotspot / Link to Custom HTML" loading="lazy"></a><figcaption>All 23 tiles of the <b>Custom Overlay</b> gallery.</figcaption></figure>
+              </div>
+            </div>
+          </div>
+
+          <h3 id="properties">What Every Overlay Has</h3>
+          <div class="card card-body">
+            <p>Select an overlay (a click on it, in the video or in the timeline) and its properties appear beside the video:</p>
+            <ul>
+              <li><b>Start</b> and <b>End</b>, and the <b>Pause</b> switch, which pauses the video when the overlay starts.</li>
+              <li><b>Top</b>, <b>Left</b>, <b>Width</b>, <b>Height</b> (in percent of the video) and <b>Rotation</b>. You can also drag, resize and turn the overlay on the video itself. While dragging, it <b>snaps</b> to the video's edges and centre and to other overlays, with guide lines.</li>
+              <li><b>Opacity</b>.</li>
+              <li><b>Arrange</b>: Bring to Front, Bring Forward, Send Backward, Send to Back. <b>Align</b>: left, centre, right, top, middle, bottom.</li>
+              <li><b>Hover Effect</b>: how the overlay reacts to the pointer, with its own opacity, <b>Scale</b>, <b>Border</b> and <b>Background</b>.</li>
+              <li>The tabs <b>Options</b> (what is special to its type) and <b>Animation</b>.</li>
+              <li><b>Actions</b>: <b>onReady</b>, <b>onClick</b>, <b>onStart</b> and <b>onEnd</b>, for your own JavaScript. Most things need no code, though: see <a href="tutorials-quizzes.html">Quizzes &amp; Interaction</a>.</li>
+            </ul>
+            <p class="mb-0">Image and video overlays keep their shape; <b>Fit box to media</b> brings a distorted box back to it. A selected overlay stays visible while the playhead is outside its time span, dimmed, so you can still see and change it.</p>
+          </div>
+
+          <h3 id="text">Text and Shapes</h3>
+          <div class="card card-body">
+            <div class="row">
+              <div class="col-md-8">
+                <figure class="shot"><a class="shot" href="images/app/edit-overlay-text.webp"><img src="images/app/edit-overlay-text.webp" width="1600" height="900" alt="A selected text overlay on a painting, with its properties beside the video" loading="lazy"></a><figcaption>A text overlay and its <b>Options</b>.</figcaption></figure>
+                <ul>
+                  <li><b>Double-click</b> a text overlay to type into it right on the video. A small toolbar formats the text and adds links.</li>
+                  <li><b>Shape</b>: Rectangle, Rounded Rectangle, Circle, Speech Bubble, Cloud or Block Arrow. Speech bubbles, clouds and block arrows have a <b>Direction</b>.</li>
+                  <li><b>Auto height</b>: the box is as high as its text needs.</li>
+                  <li><b>Title (optional)</b>, with its own <b>Title Color</b>.</li>
+                  <li><b>Fill</b>, <b>Outline</b> with its <b>Width (px)</b>, <b>Corner Radius (px)</b>, <b>Padding (px)</b>, <b>Shadow</b> and <b>Text Color</b>.</li>
+                </ul>
+                <p class="mb-0">The shape tiles of the gallery (Speech Bubble, Cloud, Quote, Notification, …) are text overlays with these settings chosen for you. An empty shape without text works as a plain rectangle or circle, for example to cover or frame something.</p>
+              </div>
+              <div class="col-md-4">
+                <figure class="shot"><a class="shot" href="images/app/edit-overlay-text-panel.webp"><img src="images/app/edit-overlay-text-panel.webp" width="580" height="703" alt="The properties of a text overlay in full: title, shape, auto height, fill, outline, corner radius, padding, shadow, text color, opacity, arrange, align, hover effect" loading="lazy"></a><figcaption>The properties of a text overlay in full.</figcaption></figure>
+              </div>
+            </div>
+          </div>
+
+          <h3 id="hotspots">Hotspots</h3>
+          <div class="card card-body">
+            <div class="row">
+              <div class="col-md-8">
+                <figure class="shot"><a class="shot" href="images/app/edit-overlay-hotspot.webp"><img src="images/app/edit-overlay-hotspot.webp" width="1600" height="900" alt="A selected freeform hotspot: an outline with its points around a molecule in the video" loading="lazy"></a><figcaption>A freeform hotspot with its points.</figcaption></figure>
+                <p>A hotspot marks something in the picture and can make it clickable.</p>
+                <ul>
+                  <li><b>Shape</b>: Circle, Rectangle, Rounded Rectangle, Arrow, Underline or Freeform. An <b>Arrow</b> points in one of eight directions and is <b>Straight</b>, <b>Curved</b> or a <b>Swoop</b>.</li>
+                  <li><b>Freeform</b>: <b>Draw shape</b> lets you click an outline point by point onto the video. Afterwards, drag the points, drag a + between two points to add one, double-click a point to switch between corner and smooth. Clicks only count inside the outline.</li>
+                  <li><b>Look</b>: <b>Fill</b>, <b>Outline</b> (<b>Line</b> for arrows and underlines) with its <b>Width (px)</b>, <b>Corner Radius (px)</b>, a <b>Pulse</b> ring, and a <b>Text</b> with its <b>Text Color</b>. With a fill and a text, a hotspot is a button.</li>
+                  <li><b>Action</b>: what a click does. <b>Open URL</b>, <b>Jump to Time</b>, <b>Jump to Hypervideo</b> (optionally at a time), or <b>None</b>. A hotspot without an action is a plain marker: it shows no hand cursor and no hover fill.</li>
+                </ul>
+                <p class="mb-0">A new Hotspot / Link has <b>Pause</b> switched on: the video stops when it appears and waits for the viewer. Switch it off for hotspots that should pass by while the video plays. How hotspots connect several hypervideos is part of <a href="tutorials-quizzes.html#branching">Quizzes &amp; Interaction</a>.</p>
+              </div>
+              <div class="col-md-4">
+                <figure class="shot"><a class="shot" href="images/app/edit-overlay-hotspot-panel.webp"><img src="images/app/edit-overlay-hotspot-panel.webp" width="580" height="803" alt="The properties of a freeform hotspot in full: shape, Draw shape, fill, outline, width, pulse, text, action, opacity, arrange, align, hover effect" loading="lazy"></a><figcaption>The properties of a hotspot in full.</figcaption></figure>
+              </div>
+            </div>
+          </div>
+
+          <h3 id="more-types">Cursor, Counter, Charts, Location</h3>
+          <div class="card card-body">
+            <div class="row">
+              <div class="col-md-6">
+                <h4>Cursor</h4>
+                <p>A mouse pointer (<b>Arrow</b> or <b>Hand</b>) for walking through a screen recording. It moves along its <a href="#motion">keyframes</a> and shows a click ripple at the times you set with <b>Click at playhead</b>.</p>
+                <h4>Counter</h4>
+                <p>A number that counts <b>From</b> one value <b>To</b> another, counting up or with <b>Rolling digits</b> like an odometer, with <b>Prefix</b>, <b>Suffix</b> and <b>Decimals</b>. Good for a figure the video mentions.</p>
+              </div>
+              <div class="col-md-6">
+                <h4>Charts</h4>
+                <p>A bar, line or donut chart, or a progress ring, that builds up when it appears. The <b>Data</b> is one entry per line, <code>Label: value</code>; a progress ring uses the first value. A <b>Unit</b>, the colours and a <b>Highlight</b> for one entry can be set.</p>
+                <h4>Location</h4>
+                <p class="mb-0">A map: type a <b>Place</b> to search for it, then set position and zoom on a small map. There are seven <b>Tile Styles</b> (Standard, Light, Dark, Soft colours, Sepia, Humanitarian, Terrain), a marker with its colour, and switches for zoom controls, panning and scroll wheel zoom. Locations work as annotations, too.</p>
+              </div>
+            </div>
+          </div>
+
+          <h3 id="animation">Animation</h3>
+          <div class="card card-body">
+            <div class="row">
+              <div class="col-md-8">
+                <figure class="shot"><a class="shot" href="images/app/edit-overlay-animation.webp"><img src="images/app/edit-overlay-animation.webp" width="1600" height="900" alt="The Animation tab of a text overlay beside the video" loading="lazy"></a><figcaption>The <b>Animation</b> tab.</figcaption></figure>
+                <p>Every overlay has an <b>Animation</b> tab with up to four parts:</p>
+                <ul>
+                  <li><b>Entrance Animation</b>: how the overlay comes in: Fade, Slide, Zoom, Pop, Blur, Wipe, Iris, Drop, Rotate or Draw.</li>
+                  <li><b>While shown</b>: an emphasis that repeats while the overlay is there: Pulse, Breathe, Wobble, Shake, Bounce, Float, Heartbeat, Flash or Glow, as often as <b>Repeat</b> says (0 = for the whole time).</li>
+                  <li><b>Exit Animation</b>: how it goes out.</li>
+                  <li><b>Text Reveal</b> (text overlays): the text appears word by word or letter by letter, for example as Typewriter or Marker, with a <b>Stagger</b> between the parts.</li>
+                </ul>
+                <p>Each part has a <b>Duration (ms)</b> and an <b>Easing</b>, from linear to spring and wiggle. <b>Preview</b> plays the animation.</p>
+                <p class="mb-0">Two things make the animations dependable. The entrance plays <i>before</i> the start time and the exit <i>after</i> the end time, so the overlay is fully visible and clickable for its whole time span. And animations follow the video's time, not a clock: pause or scrub, and you see exactly the frame that belongs there. Viewers who have asked their system for reduced motion get the overlays without the movement.</p>
+              </div>
+              <div class="col-md-4">
+                <figure class="shot"><a class="shot" href="images/app/edit-overlay-animation-panel.webp"><img src="images/app/edit-overlay-animation-panel.webp" width="580" height="496" alt="The Animation tab in full: Entrance Animation, While shown, Exit Animation, each with duration and easing, Text Reveal, and a Preview button" loading="lazy"></a><figcaption>The <b>Animation</b> tab in full.</figcaption></figure>
+              </div>
+            </div>
+          </div>
+
+          <h3 id="motion">Motion with Keyframes, and Rotation</h3>
+          <div class="card card-body">
+            <p>An overlay can move, grow and turn while it is shown, for example to follow something in the picture:</p>
+            <ol>
+              <li>Select the overlay and move the playhead to where the movement should start.</li>
+              <li>Click the diamond (<b>Add keyframe</b>).</li>
+              <li>Move the playhead on, then move or resize the overlay. Once an overlay has keyframes, every change writes a keyframe at the playhead by itself.</li>
+            </ol>
+            <p>Keyframes appear as markers on the overlay in the timeline: drag one to move it in time, click it to delete it or to set the <b>Easing to next</b> keyframe. <b>Hold (jump)</b> makes the overlay stay and then jump.</p>
+            <p><b>Rotation</b> has a handle on the selected overlay (hold Shift for steps of 15°, double-click to reset) and a field in the properties. It is part of the keyframes, so overlays can turn over time.</p>
+            <p class="mb-0">The outline of a <b>freeform hotspot</b> can change over time as well: while the hotspot has keyframes, moving a point changes the outline at the playhead, and it then changes from keyframe to keyframe. That is how an outline stays on a moving object.</p>
+          </div>
+
+        </div>
+      </div>
+
+      <hr>
+
+      <div class="row" id="tutorials">
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="installation.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Installation</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-gettingstarted.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Getting Started</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-editing.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Editing Hypervideos</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle active">
+            <a href="tutorials-overlays.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Overlays &amp; Animation</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-chapters-transcripts.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Chapters &amp; Transcripts</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-quizzes.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Quizzes &amp; Interaction</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-companion.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Companion Screen</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-resourcemanager.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Managing Resources</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-managing-data.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Managing Data</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-usermanagement.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Users &amp; Administration</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-advanced.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Advanced Use</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-4 col-md-2">
+          <div class="featureCircle">
+            <a href="tutorials-integration.html" class="featureContent">
+              <div class="featureContentTable">
+                <div class="featureContentCell">Integration</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <footer class="siteFooter">
+      <div class="container">
+        <p>frametrail.org uses <a href="https://matomo.org" target="_blank">Matomo</a>, a privacy-friendly analytics tool running on our own server, without cookies. If you don't want this, <a href="privacy.html#opt-out">you can opt out here</a>.</p>
+        <p><a href="imprint.html">Imprint</a> · <a href="privacy.html">Privacy Policy</a></p>
+      </div>
+    </footer>
+
+  </body>
+</html>

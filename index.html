@@ -2,23 +2,23 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <title>FrameTrail - Create, Annotate & Remix Interactive Videos</title>
+    <title>FrameTrail - Create, Annotate &amp; Remix Interactive Videos</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="css/bootstrap.css" media="screen">
     <link rel="stylesheet" href="css/style.css" media="screen">
-    <meta name="description" content="FrameTrail is an open source software that lets you experience, manage and edit interactive video directly in your web browser. Hyperlink filmic contents, add text overlays, images, interactive maps, and annotations at specific points.">
-    <meta name="keywords" content="hypervideo, interactive video, open source, video annotation, video editing, web browser, FrameTrail, overlays, annotations, remix video">
+    <meta name="description" content="FrameTrail is an open source software that lets you experience, manage and edit interactive video directly in your web browser. Add overlays, annotations, quizzes, chapters and clickable links to any video, and share the result as a single file.">
+    <meta name="keywords" content="hypervideo, interactive video, open source, video annotation, video editing, web browser, FrameTrail, overlays, annotations, video quiz, remix video">
     <link rel="canonical" href="https://frametrail.org/" />
-    <meta property="og:title" content="FrameTrail - Create, Annotate & Remix Interactive Videos" />
+    <meta property="og:title" content="FrameTrail - Create, Annotate &amp; Remix Interactive Videos" />
     <meta property="og:url" content="https://frametrail.org/" />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://frametrail.org/images/frametrail-screenshot.png" />
-    <meta property="og:description" content="FrameTrail is an open source software that lets you experience, manage and edit interactive video directly in your web browser. Hyperlink filmic contents, add text overlays, images, and annotations at specific points." />
+    <meta property="og:image" content="https://frametrail.org/images/app/og.png" />
+    <meta property="og:description" content="FrameTrail is an open source software that lets you experience, manage and edit interactive video directly in your web browser. Add overlays, annotations, quizzes, chapters and clickable links to any video, and share the result as a single file." />
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@FrameTrail">
-    <meta name="twitter:title" content="FrameTrail - Create, Annotate & Remix Interactive Videos">
-    <meta name="twitter:description" content="FrameTrail is an open source software that lets you experience, manage and edit interactive video directly in your web browser. Hyperlink filmic contents, add text overlays, images, and annotations at specific points.">
-    <meta name="twitter:image" content="https://frametrail.org/images/frametrail-screenshot.png">
+    <meta name="twitter:title" content="FrameTrail - Create, Annotate &amp; Remix Interactive Videos">
+    <meta name="twitter:description" content="FrameTrail is an open source software that lets you experience, manage and edit interactive video directly in your web browser. Add overlays, annotations, quizzes, chapters and clickable links to any video, and share the result as a single file.">
+    <meta name="twitter:image" content="https://frametrail.org/images/app/og.png">
     <link rel="icon" type="image/png" href="favicon.png" />
     <script type="application/ld+json">
     {
@@ -54,11 +54,21 @@
                     <li><a class="dropdown-item" href="tutorials-gettingstarted.html">Getting Started</a></li>
                     <li><hr class="dropdown-divider"></li>
                     <li><a class="dropdown-item" href="tutorials-editing.html">Editing Hypervideos</a></li>
+                    <li><a class="dropdown-item" href="tutorials-overlays.html">Overlays &amp; Animation</a></li>
+                    <li><a class="dropdown-item" href="tutorials-chapters-transcripts.html">Chapters &amp; Transcripts</a></li>
+                    <li><a class="dropdown-item" href="tutorials-quizzes.html">Quizzes &amp; Interaction</a></li>
+                    <li><a class="dropdown-item" href="tutorials-companion.html">Companion Screen</a></li>
+                    <li><hr class="dropdown-divider"></li>
                     <li><a class="dropdown-item" href="tutorials-resourcemanager.html">Managing Resources</a></li>
                     <li><a class="dropdown-item" href="tutorials-managing-data.html">Managing Data</a></li>
-                    <li><a class="dropdown-item" href="tutorials-usermanagement.html">User Management</a></li>
+                    <li><a class="dropdown-item" href="tutorials-usermanagement.html">Users &amp; Administration</a></li>
+                    <li><hr class="dropdown-divider"></li>
                     <li><a class="dropdown-item" href="tutorials-advanced.html">Advanced Use</a></li>
+                    <li><a class="dropdown-item" href="tutorials-integration.html">Integration</a></li>
                   </ul>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="examples.html">Examples</a>
                 </li>
                 <li class="nav-item">
                   <a class="nav-link" href="faq.html">FAQ</a>
@@ -80,21 +90,22 @@
 
         <div class="jumbotron">
 
-          <img id="logo" src="images/open-hypervideo-symbol.png"/>
+          <img id="logo" src="images/open-hypervideo-symbol.png" alt="FrameTrail logo"/>
           <h1>FrameTrail</h1>
-          <h2 style="margin-top: 0px;">Create, Annotate & Remix Interactive Videos</h2>
+          <h2 style="margin-top: 0px;">Create, Annotate &amp; Remix Interactive Videos</h2>
 
           <div class="row" style="margin-top: 40px;">
 
             <div class="col-lg-6">
-              <img alt="FrameTrail Screenshot" title="FrameTrail Screenshot" class="full-width" style="margin-top: 20px; margin-bottom: 30px;" src="images/frametrail-screenshot.png"/>
+              <a href="https://openhypervideo.github.io/FrameTrail-Examples/zoom-in-on-dna/" target="_blank" title="Open this example"><img alt="The FrameTrail player: a film with chapters as steps on the left, a text on the right and annotations below" class="full-width" style="margin-top: 20px; margin-bottom: 30px;" src="images/app/player.webp" width="1600" height="900"/></a>
             </div>
             <div class="col-lg-6" style="padding-top: 10px;">
-              <p><h4>FrameTrail is an open source software that lets you experience, manage and edit interactive video directly in your web browser.</h4></p>
-              <p><h4>Add multimedia overlays, annotations or clickable links to any video — or create time-based presentations without video at all. All data is stored as portable JSON files. </h4></p>
+              <h4>FrameTrail is an open source software that lets you experience, manage and edit interactive video directly in your web browser.</h4>
+              <h4 style="margin-top: 16px;">Add multimedia overlays, annotations, quizzes or clickable links to any video — or create time-based presentations without video at all. All data is stored as portable JSON files.</h4>
               <div class="teaserButtons">
-                <a href="" target="_blank" class="btn btn-success disabled" style="background: #afafaf; color: #666; border-color: #afafaf;">Try Demo</a>
+                <a href="https://openhypervideo.github.io/FrameTrail-Examples/zoom-in-on-dna/" target="_blank" class="btn btn-success">Try Demo</a>
                 <a href="https://github.com/OpenHypervideo/FrameTrail/releases/latest" target="_blank" class="btn btn-primary"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/><path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/></svg> Download</a>
+                <a href="examples.html" style="margin-left: 12px; white-space: nowrap;">More examples</a>
               </div>
             </div>
           </div>
@@ -114,28 +125,84 @@
 
       <h2>Features</h2>
 
-        <div class="row">
-          <div class="col-md-3">
+        <div class="row featureRow">
+          <div class="col-sm-6 col-md-3">
             <h4>Timebased Documents</h4>
             <p>Use any video or even an empty canvas with just a duration as a basis for synchronizing contents (like interactive transcripts, overlays or annotation timelines). </p>
           </div>
-          <div class="col-md-3">
+          <div class="col-sm-6 col-md-3">
             <h4>Hyperlinked Videos</h4>
-            <p>Create non-linear networks of videos which are connected via clickable hotspots and can be freely navigated by the user (like branching narratives or interactive explainer videos). </p>
+            <p>Create non-linear networks of videos which are connected via clickable hotspots and can be freely navigated by the user (like branching narratives or interactive explainer videos). <a class="featureMore" href="tutorials-quizzes.html#branching">More …</a></p>
           </div>
-          <div class="col-md-3">
+          <div class="col-sm-6 col-md-3">
             <h4>Interactive Overlays</h4>
-            <p>Place documents on top of the video (e.g. text, images, web pages, interactive maps or custom text/html) and decide how and when they should be displayed. </p>
+            <p>Place documents on top of the video (e.g. text, images, web pages, interactive maps, charts or custom html) and decide how and when they should be displayed. <a class="featureMore" href="tutorials-overlays.html">More …</a></p>
           </div>
-          <div class="col-md-3">
+          <div class="col-sm-6 col-md-3">
             <h4>Multimedia Annotations</h4>
-            <p>Add supplementing materials at certain points of time and decide how they should be displayed in the player using the interactive layout editor. </p>
+            <p>Add supplementing materials at certain points of time and decide how they should be displayed in the player using the interactive layout editor. <a class="featureMore" href="tutorials-gettingstarted.html#content-kinds">More …</a></p>
+          </div>
+        </div>
+
+        <div class="row featureRow">
+          <div class="col-sm-6 col-md-3">
+            <h4>Animation &amp; Motion</h4>
+            <p>Let overlays fade, slide or draw themselves in, reveal text word by word, and follow what happens in the picture with keyframes. Outlines can even change their shape over time. <a class="featureMore" href="tutorials-overlays.html#animation">More …</a></p>
+          </div>
+          <div class="col-sm-6 col-md-3">
+            <h4>Quizzes &amp; Votes</h4>
+            <p>Ask questions at any point of the video. Every answer decides what happens next: go on, watch a part again, or continue in another video. <a class="featureMore" href="tutorials-quizzes.html">More …</a></p>
+          </div>
+          <div class="col-sm-6 col-md-3">
+            <h4>Chapters &amp; Transcripts</h4>
+            <p>Divide a video into chapters and write or import transcripts. Both are shown in the player and as interactive, searchable text next to the video. <a class="featureMore" href="tutorials-chapters-transcripts.html">More …</a></p>
+          </div>
+          <div class="col-sm-6 col-md-3">
+            <h4>Companion Screen</h4>
+            <p>Viewers pair their phones with the player by scanning a QR code. The phones show additional material in sync, and a whole audience can vote on how the video continues. <a class="featureMore" href="tutorials-companion.html">More …</a></p>
+          </div>
+        </div>
+
+        <div class="row featureRow">
+          <div class="col-sm-6 col-md-3">
+            <h4>Flexible Layouts</h4>
+            <p>Arrange annotations, transcripts and chapters around the video, as a ring around it, or leave them out. Choose from 45 color themes or add your own CSS. <a class="featureMore" href="tutorials-gettingstarted.html#layout-editor">More …</a></p>
+          </div>
+          <div class="col-sm-6 col-md-3">
+            <h4>Collaboration</h4>
+            <p>Work on a project together: with accounts and roles, a personal annotation layer for every user, and protection against overwriting each other's changes. <a class="featureMore" href="tutorials-usermanagement.html#collaboration">More …</a></p>
+          </div>
+          <div class="col-sm-6 col-md-3">
+            <h4>One Portable File</h4>
+            <p>Export a hypervideo or a whole project as a single HTML file which plays anywhere — also offline — and can be edited and imported again. <a class="featureMore" href="tutorials-managing-data.html#html-file">More …</a></p>
+          </div>
+          <div class="col-sm-6 col-md-3">
+            <h4>Integration &amp; Extensions</h4>
+            <p>Run FrameTrail inside your learning platform with single sign-on, connect other tools via APIs and JSON Schemas, and add features with extensions. <a class="featureMore" href="tutorials-integration.html">More …</a></p>
           </div>
         </div>
 
         <div class="row justify-content-center">
           <div class="col-md-11 col-lg-10">
-            <video class="full-width" style="margin-top: 20px; border: 1px solid #dfdfdf;" src="images/frametrail-ui.mp4" autoplay loop muted playsinline></video>
+            <video class="full-width" style="margin-top: 20px; border: 1px solid #dfdfdf;" src="images/frametrail-ui.mp4" width="1920" height="1080" autoplay loop muted playsinline></video>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 30px;">See for Yourself</h3>
+        <p>Every picture leads to a live example. All of them can be opened, played and edited right in your browser: <a href="examples.html">Examples</a>.</p>
+
+        <div class="row">
+          <div class="col-sm-6 col-lg-3">
+            <figure class="shot"><a class="shot" href="https://openhypervideo.github.io/FrameTrail-Examples/follow-the-molecule/" target="_blank"><img src="images/app/player-overlays.webp" width="1600" height="900" alt="A film of a cell with an outlined enzyme and labels that lead to other films" loading="lazy"></a><figcaption>Hotspots that follow what they mark and connect six films: <a href="https://openhypervideo.github.io/FrameTrail-Examples/follow-the-molecule/" target="_blank">Follow the Molecule</a></figcaption></figure>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <figure class="shot"><a class="shot" href="https://openhypervideo.github.io/FrameTrail-Examples/explore-the-picture/" target="_blank"><img src="images/app/player-ring.webp" width="1600" height="900" alt="A painting with outlined scenes and a ring of annotation thumbnails around the video" loading="lazy"></a><figcaption>Annotations as a ring around the video: <a href="https://openhypervideo.github.io/FrameTrail-Examples/explore-the-picture/" target="_blank">Explore the Picture</a></figcaption></figure>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <figure class="shot"><a class="shot" href="https://openhypervideo.github.io/FrameTrail-Examples/solar-system-quiz/" target="_blank"><img src="images/app/quiz.webp" width="1600" height="900" alt="A question with three answers over the video, the list of questions beside it" loading="lazy"></a><figcaption>Questions that decide how the film goes on: <a href="https://openhypervideo.github.io/FrameTrail-Examples/solar-system-quiz/" target="_blank">Solar System Quiz</a></figcaption></figure>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <figure class="shot"><a class="shot" href="https://openhypervideo.github.io/FrameTrail-Examples/field-trip/#overview" target="_blank"><img src="images/app/overview-map.webp" width="1600" height="900" alt="An overview map with pins for the hypervideos of a project" loading="lazy"></a><figcaption>A map as the entry to a project: <a href="https://openhypervideo.github.io/FrameTrail-Examples/field-trip/#overview" target="_blank">Field Trip</a></figcaption></figure>
           </div>
         </div>
 
@@ -204,7 +271,7 @@
           </div>
           <div class="col-md-4">
             <h3>Portable Data</h3>
-            <p>All data is stored as JSON files - no database. Copy the entire data folder to move your instance between servers. Or download data with the built-in <a href="tutorials-managing-data.html">"Save As" feature</a> and continue editing locally. </p>
+            <p>All data is stored as JSON files - no database. Copy the entire data folder to move your instance between servers. Or use the built-in <a href="tutorials-managing-data.html#export">Export</a> to get a hypervideo or a whole project as one HTML file that plays anywhere, also offline and from the disk, and import it into any FrameTrail installation to continue editing. </p>
           </div>
         </div>
 
@@ -212,26 +279,26 @@
 
         <div class="row">
           <div class="col-4 col-md-2">
-            <img src="images/frametrail-layout-5.png" class="full-width" />
+            <img src="images/app/layout-1.webp" width="453" height="255" alt="Layout drawing: the video alone" class="full-width" loading="lazy" />
           </div>
           <div class="col-4 col-md-2">
-            <img src="images/frametrail-layout-6.png" class="full-width" />
+            <img src="images/app/layout-2.webp" width="453" height="255" alt="Layout drawing: annotations below the video" class="full-width" loading="lazy" />
           </div>
           <div class="col-4 col-md-2">
-            <img src="images/frametrail-layout-1.png" class="full-width" />
+            <img src="images/app/layout-3.webp" width="453" height="255" alt="Layout drawing: a transcript on the right of the video" class="full-width" loading="lazy" />
           </div>
           <div class="col-4 col-md-2">
-            <img src="images/frametrail-layout-2.png" class="full-width" />
+            <img src="images/app/layout-4.webp" width="453" height="255" alt="Layout drawing: chapters on the left and annotations below the video" class="full-width" loading="lazy" />
           </div>
           <div class="col-4 col-md-2">
-            <img src="images/frametrail-layout-3.png" class="full-width" />
+            <img src="images/app/layout-5.webp" width="453" height="255" alt="Layout drawing: content in all four areas around the video" class="full-width" loading="lazy" />
           </div>
           <div class="col-4 col-md-2">
-            <img src="images/frametrail-layout-4.png" class="full-width" />
+            <img src="images/app/layout-6.webp" width="453" height="255" alt="Layout drawing: annotations as a ring around the video" class="full-width" loading="lazy" />
           </div>
         </div>
 
-        <p style="margin-top: 16px;">The way you use, arrange and display the different components of FrameTrail is up to you and the affordances of your project. From just using FrameTrail as a full-site video player up to using it as a highly interactive hypervideo solution, everything is dynamically configurable (see also: <a href="tutorials-gettingstarted.html">Getting Started</a> > Layout Areas). </p>
+        <p style="margin-top: 16px;">The way you use, arrange and display the different components of FrameTrail is up to you and the affordances of your project. From just using FrameTrail as a full-site video player up to using it as a highly interactive hypervideo solution, everything is dynamically configurable (see also: <a href="tutorials-gettingstarted.html#layout-editor">Getting Started</a> > Layout Editor). </p>
         <p>Multiple hypervideos can be connected via a customizable overview map or grid view, which serves as an entry point to a project and allows easy navigation. </p>
 
     </div>
@@ -248,7 +315,7 @@
           </div>
         </div>
         <div class="row">
-          <div class="col-4 col-md">
+          <div class="col-4 col-md-2">
             <div class="featureCircle">
               <a href="installation.html" class="featureContent">
                 <div class="featureContentTable">
@@ -257,7 +324,7 @@
               </a>
             </div>
           </div>
-          <div class="col-4 col-md">
+          <div class="col-4 col-md-2">
             <div class="featureCircle">
               <a href="tutorials-gettingstarted.html" class="featureContent">
                 <div class="featureContentTable">
@@ -266,7 +333,7 @@
               </a>
             </div>
           </div>
-          <div class="col-4 col-md">
+          <div class="col-4 col-md-2">
             <div class="featureCircle">
               <a href="tutorials-editing.html" class="featureContent">
                 <div class="featureContentTable">
@@ -275,7 +342,43 @@
               </a>
             </div>
           </div>
-          <div class="col-4 col-md">
+          <div class="col-4 col-md-2">
+            <div class="featureCircle">
+              <a href="tutorials-overlays.html" class="featureContent">
+                <div class="featureContentTable">
+                  <div class="featureContentCell">Overlays &amp; Animation</div>
+                </div>
+              </a>
+            </div>
+          </div>
+          <div class="col-4 col-md-2">
+            <div class="featureCircle">
+              <a href="tutorials-chapters-transcripts.html" class="featureContent">
+                <div class="featureContentTable">
+                  <div class="featureContentCell">Chapters &amp; Transcripts</div>
+                </div>
+              </a>
+            </div>
+          </div>
+          <div class="col-4 col-md-2">
+            <div class="featureCircle">
+              <a href="tutorials-quizzes.html" class="featureContent">
+                <div class="featureContentTable">
+                  <div class="featureContentCell">Quizzes &amp; Interaction</div>
+                </div>
+              </a>
+            </div>
+          </div>
+          <div class="col-4 col-md-2">
+            <div class="featureCircle">
+              <a href="tutorials-companion.html" class="featureContent">
+                <div class="featureContentTable">
+                  <div class="featureContentCell">Companion Screen</div>
+                </div>
+              </a>
+            </div>
+          </div>
+          <div class="col-4 col-md-2">
             <div class="featureCircle">
               <a href="tutorials-resourcemanager.html" class="featureContent">
                 <div class="featureContentTable">
@@ -284,7 +387,7 @@
               </a>
             </div>
           </div>
-          <div class="col-4 col-md">
+          <div class="col-4 col-md-2">
             <div class="featureCircle">
               <a href="tutorials-managing-data.html" class="featureContent">
                 <div class="featureContentTable">
@@ -293,20 +396,29 @@
               </a>
             </div>
           </div>
-          <div class="col-4 col-md">
+          <div class="col-4 col-md-2">
             <div class="featureCircle">
               <a href="tutorials-usermanagement.html" class="featureContent">
                 <div class="featureContentTable">
-                  <div class="featureContentCell">User Management</div>
+                  <div class="featureContentCell">Users &amp; Administration</div>
                 </div>
               </a>
             </div>
           </div>
-          <div class="col-4 col-md">
+          <div class="col-4 col-md-2">
             <div class="featureCircle">
               <a href="tutorials-advanced.html" class="featureContent">
                 <div class="featureContentTable">
                   <div class="featureContentCell">Advanced Use</div>
+                </div>
+              </a>
+            </div>
+          </div>
+          <div class="col-4 col-md-2">
+            <div class="featureCircle">
+              <a href="tutorials-integration.html" class="featureContent">
+                <div class="featureContentTable">
+                  <div class="featureContentCell">Integration</div>
                 </div>
               </a>
             </div>
@@ -331,8 +443,8 @@
             <div class="col-md-4 offset-md-1">
               <h3>License</h3>
               <p>FrameTrail is licensed under the <a href="http://www.opensource.org/licenses/mit-license.php">MIT</a> License. <br><br>
-              For more info check out the <a href="https://github.com/OpenHypervideo/FrameTrail/blob/master/LICENSE.md" target="_blank">License Details</a>.</p>
-              <a target="_blank" href="https://www.bmbf.de/en/index.html"><img src="images/logo_bmbf.png" style="width: 140px; margin-top: 30px;" /></a>
+              For more info check out the <a href="https://github.com/OpenHypervideo/FrameTrail/blob/main/LICENSE.md" target="_blank">License Details</a>.</p>
+              <a target="_blank" href="https://www.bmbf.de/en/index.html"><img src="images/logo_bmbf.png" alt="Bundesministerium für Bildung und Forschung (BMBF)" style="width: 140px; margin-top: 30px;" /></a>
             </div>
           </div>
 
