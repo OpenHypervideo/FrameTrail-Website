@@ -1,4 +1,27 @@
 @font-face {
+	font-family: "FrameTrail";
+	src: url("../fonts/FrameTrail_Icons/frametrail-icons.woff2?v=2") format("woff2");
+	font-display: block;
+}
+/* Icons of FrameTrail's icon font, inside buttons: the button centres icon and label on one line */
+.btn:has(.btnIcon) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+.btnIcon:before {
+	font-family: "FrameTrail";
+	font-style: normal;
+	font-weight: normal;
+	display: inline-block;
+	width: 1em;
+	line-height: 1;
+	margin-right: .35em;
+	-webkit-font-smoothing: antialiased;
+}
+.btnIcon.icon-play-circled:before { content: "\f144"; }
+.btnIcon.icon-download:before { content: "\e820"; }
+@font-face {
 	font-family: TitilliumWeb;
 	src: url("../fonts/Titillium_Web/TitilliumWeb-Regular.ttf") format("truetype");
 }
@@ -96,12 +119,18 @@ blockquote {
 .btn-primary:active,
 .btn-primary.active { background-color: #1a242f; border-color: #161f29; color: #fff; }
 
-/* btn-success: custom golden yellow */
-.btn-success { background-color: #f5be15; border-color: #e9b209; color: #955e02; }
+/* btn-success: transparent with a border in the text colour (the home page's "See Examples") */
+.btn-success {
+	--bs-btn-bg: transparent; --bs-btn-border-color: #2F323A; --bs-btn-color: #2F323A;
+	--bs-btn-hover-bg: rgba(47,50,58,.1); --bs-btn-hover-border-color: #2F323A; --bs-btn-hover-color: #2F323A;
+	--bs-btn-active-bg: rgba(47,50,58,.2); --bs-btn-active-border-color: #2F323A; --bs-btn-active-color: #2F323A;
+	--bs-btn-focus-shadow-rgb: 47,50,58;
+}
+.btn-success { background-color: transparent; border-color: #2F323A; color: #2F323A; }
 .btn-success:hover,
-.btn-success:focus { background-color: #f5be15; border-color: #f5be15; color: #7c5a00; }
+.btn-success:focus { background-color: rgba(47,50,58,.1); border-color: #2F323A; color: #2F323A; }
 .btn-success:active,
-.btn-success.active { background-color: #e0a900; border-color: #e0a900; color: #000; }
+.btn-success.active { background-color: rgba(47,50,58,.2); border-color: #2F323A; color: #2F323A; }
 
 /* btn-outline-secondary replaces BS3 btn-default (custom gray) */
 .btn-outline-secondary { background-color: #868a92; border-color: #868a92; color: #fff; }
@@ -255,7 +284,7 @@ ul, ol {
 
 .teaserShot {
 	margin-top: 20px;
-	margin-bottom: 30px;
+	margin-bottom: 0px;
 }
 .teaserText {
 	padding-top: 10px;
@@ -268,6 +297,7 @@ ul, ol {
 	}
 	.teaserShot {
 		display: flex;
+		margin-bottom: 30px;
 	}
 	.teaserShot a {
 		display: flex;
