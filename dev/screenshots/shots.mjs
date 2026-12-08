@@ -187,7 +187,16 @@ export const SHOTS = [
     {
         id: 'player', set: 'dna', shows: 'The player: chapter steps, annotations, a text beside the video',
         async run(ft) {
-            await ft.player(1, { time: 71 });
+            await ft.player(1, { time: 71, started: false });
+            await ft.snap();
+        }
+    },
+
+    {
+        // The home page's picture sits beside a text and is as high as the text with its buttons, so it is taller than 16:9: a window of 16:10 shows the whole player in that box without cutting its sides
+        id: 'player-home', set: 'dna', size: [1600, 1000], shows: 'The player in a window of 16:10, for the home page (the player, with the start button)',
+        async run(ft) {
+            await ft.player(1, { time: 71, started: false });
             await ft.snap();
         }
     },
@@ -195,7 +204,7 @@ export const SHOTS = [
     {
         id: 'og', set: 'dna', size: [1200, 630], scale: 1, format: 'png', shows: 'The same, 1200 × 630, for link previews (og:image)',
         async run(ft) {
-            await ft.player(1, { time: 71 });
+            await ft.player(1, { time: 71, started: false });
             await ft.snap();
         }
     },

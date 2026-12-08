@@ -253,6 +253,44 @@ ul, ol {
 	margin-top: 20px;
 }
 
+.teaserShot {
+	margin-top: 20px;
+	margin-bottom: 30px;
+}
+.teaserText {
+	padding-top: 10px;
+}
+
+/* Side by side: the picture is as high as the text with its buttons. The buttons sit at the bottom when the picture is the higher one; the picture is cropped a little at the sides when the text is. */
+@media (min-width: 992px) {
+	.teaserRow {
+		align-items: stretch;
+	}
+	.teaserShot {
+		display: flex;
+	}
+	.teaserShot a {
+		display: flex;
+		flex: 1;
+		min-width: 0;
+	}
+	.teaserShot a img.full-width {
+		margin-bottom: 0;
+		height: 100%;
+		object-fit: cover;
+		object-position: center top;
+	}
+	.teaserText {
+		display: flex;
+		flex-direction: column;
+		margin-bottom: 30px;
+	}
+	.teaserText .teaserButtons {
+		margin-top: auto;
+		padding-top: 20px;
+	}
+}
+
 #featureLists {
 	padding-top: 40px;
 }
