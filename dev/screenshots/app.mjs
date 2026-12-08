@@ -75,13 +75,20 @@ export function app(page, install) {
             await ft.calm();
         },
 
-        // The mouse away from everything that reacts to it (the bottom left corner: no button, no tooltip, no hover), and the sign FrameTrail shows on the video at every play and pause gone: it takes 1.8 seconds to come and go, which is where a picture taken after ft.start() would catch it
+        // The mouse away from everything that reacts to it (the bottom left corner: no button, no tooltip, no hover), the sign FrameTrail shows on the video at every play and pause gone (it takes 1.8 seconds to come and go, which is where a picture taken after ft.start() would catch it), and the areas around the video standing still: FrameTrail scrolls each of them smoothly to what is active when the player opens and at every jump in time, which takes up to a second and leaves the active annotation off centre in a picture taken during it
         async calm() {
             await page.move(1, page.height - 1);
             await page.evaluate(`(function(){
                 document.querySelectorAll('.playbackIndicator').forEach(function(el){ el.getAnimations().forEach(function(animation){ animation.finish(); }); });
+                window.__calmScroll = null;
                 return true;
             })()`);
+            await page.waitFor(`(function(){
+                var now = Array.from(document.querySelectorAll('.contentViewScroll')).map(function(el){ return el.scrollLeft + ',' + el.scrollTop; }).join(' '),
+                    still = window.__calmScroll === now;
+                window.__calmScroll = now;
+                return still;
+            })()`, { timeout: 8000, every: 100, what: 'the areas around the video to stop scrolling' });
         },
 
         // The player of a hypervideo. time: where it stands. started: played once and paused, so that the start button is gone and the picture is the video's own at that time.

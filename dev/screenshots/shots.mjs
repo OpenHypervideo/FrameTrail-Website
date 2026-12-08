@@ -202,7 +202,8 @@ export const SHOTS = [
     },
 
     {
-        id: 'og', set: 'dna', size: [1200, 630], scale: 1, format: 'png', shows: 'The same, 1200 × 630, for link previews (og:image)',
+        // The window is as wide as the player picture's, so the layout is the same; at 0.75 times the pixels it comes out at 1200 × 630
+        id: 'og', set: 'dna', size: [1600, 840], scale: 0.75, format: 'png', shows: 'The player again, 1200 × 630, for link previews (og:image)',
         async run(ft) {
             await ft.player(1, { time: 71, started: false });
             await ft.snap();
