@@ -91,10 +91,24 @@ export const SETS = {
     weather:   { example: 'weather-in-objects' },
     film:      { example: 'film-analysis', films: [1] },
     parliament: { example: 'parliament' },
+    layers:    { example: 'layers-of-a-painting' },
+    beirut:    { example: 'how-we-know-beirut', films: [1] },
+    fleet:     { example: 'tracking-the-ghost-fleet', films: [1] },
+    buk:       { example: 'two-trails-mh17', films: [1] },
+    companion: { example: 'companion-screen', films: [1], prepare: pairing, broker: true },
+    forks:     { example: 'the-room-decides' },
+    forecast:  { example: 'weather-where-you-are' },
+    hirmeos:   { example: 'hirmeos' },
+    trump:     { example: 'trump-un-debate' },
+    slavin:    { example: 'slavin' },
+    science:   { example: 'inside-science' },
     empty:     { example: null }
 };
 
 const DIALOG = 'dialog[open]';
+
+// The pin of Field Trip's map the mouse rests on in the overview-map picture (see there)
+const OTHER_PIN = 6;
 
 // The dialog on top, when one was opened from another
 const topDialog = (page) => page.evaluate(`(function(){
@@ -254,6 +268,10 @@ export const SHOTS = [
             await sleep(1200);
             await page.click('.overviewMapMarker', { nth: 5 });
             await page.waitForSelector('.overviewMapPopup');
+            await sleep(900);
+            // The mouse on another pin: the picture shows one pin's preview open and what a pin looks like under the mouse (its ring and its name). Left on the clicked pin, its ring would show behind the preview.
+            const pin = await page.rect('.overviewMapMarker', OTHER_PIN);
+            await page.move(pin.x + pin.width / 2, pin.y + pin.height / 2);
             await sleep(900);
             await ft.snap();
         }
@@ -844,6 +862,140 @@ export const SHOTS = [
             await phone.click('.quizSheetDialog .quizAnswer', { nth: 1 });
             await sleep(1200);
             await ft.calm();
+            await ft.snap();
+        }
+    },
+
+    // ---------------------------------------------------------------- the Examples page
+
+    // One picture for each example of examples.html that has none among the pictures above (those show Zoom in on DNA, Field Trip, Follow the Molecule, Parliament, Explore the Picture, the two quizzes, Film Analysis and the weather report). Named after the example's folder.
+
+    {
+        id: 'example-layers-of-a-painting', set: 'layers', shows: 'Examples page, Layers of a Painting: the lens under the mouse shows the infrared picture',
+        async run(ft, page) {
+            await ft.player(1, { time: 16 });
+            const film = await page.rect('.hypervideo video');
+            await page.move(film.x + film.width * 0.42, film.y + film.height * 0.5);
+            await sleep(900);
+            await ft.snap();
+        }
+    },
+
+    {
+        id: 'example-how-we-know-beirut', set: 'beirut', shows: 'Examples page, The Beirut Port Explosion: the film with its notes and materials beside it',
+        async run(ft) {
+            await ft.player(1, { time: 261 });
+            await ft.snap();
+        }
+    },
+
+    {
+        id: 'example-tracking-the-ghost-fleet', set: 'fleet', shows: 'Examples page, Tracking the Ghost Fleet: the film with its notes and materials beside it',
+        async run(ft) {
+            await ft.player(1, { time: 21 });
+            await ft.snap();
+        }
+    },
+
+    {
+        id: 'example-two-trails-mh17', set: 'buk', shows: 'Examples page, The Route of the Buk: the film with its notes and materials beside it',
+        async run(ft) {
+            await ft.player(1, { time: 176 });
+            await ft.snap();
+        }
+    },
+
+    {
+        id: 'example-companion-screen', set: 'companion', shows: 'Examples page, Companion Screen: the player with the pairing dialog and its QR code',
+        async run(ft, page) {
+            await ft.player(1, { time: 71 });
+            await page.click('.pairingButton');
+            await ft.dialog();
+            const link = await page.waitFor(`(window.__ft.getState('pairing') || {}).link || null`, { what: 'the pairing link' });
+            await sleep(800);
+            await showPairingLink(page, link);
+            await ft.calm();
+            await ft.snap();
+        }
+    },
+
+    {
+        id: 'example-the-room-decides', set: 'forks', shows: 'Examples page, The Room Decides: its overview, the scenes of the story on a map',
+        async run(ft, page) {
+            await ft.overview();
+            await page.waitForSelector('.overviewMapMarker');
+            await sleep(1500);
+            await ft.calm();
+            await ft.snap();
+        }
+    },
+
+    {
+        // A new viewer, who is asked for a place; the answer is a city, and the figures are those the weather service gives for it on the day of the picture
+        id: 'example-weather-where-you-are', set: 'forecast', shows: 'Examples page, Location-based Live Weather: the forecast for a chosen city, with the figures of the day',
+        async run(ft, page) {
+            await ft.origin();
+            await page.evaluate('localStorage.clear(); true');
+            await ft.player(1, { started: false });
+            await page.click('.playButtonBig', { wait: false });
+            await page.waitFor(`!!document.querySelector('.overlayElement.active .quizAnswer')`, { timeout: 30000, what: 'the question for the place' });
+            await sleep(1200);
+            await page.click('.overlayElement.active .quizAnswer', { nth: 0 });
+            await page.waitFor('window.myInstance.currentTime > 13.5', { timeout: 40000, what: 'the film to play on to the temperature' });
+            await page.evaluate('window.myInstance.pause(); true');
+            await sleep(1200);
+            await ft.calm();
+            await ft.snap();
+        }
+    },
+
+    {
+        id: 'example-fold-along', set: 'boat', shows: 'Examples page, Fold-Along: a step of the boat, with the steps as a line below the film',
+        async run(ft) {
+            await ft.player(1, { time: 57 });
+            await ft.snap();
+        }
+    },
+
+    {
+        id: 'example-a-map-as-the-story', set: 'atlas', shows: 'Examples page, 30 Years of Climate Change: its overview, the ten places on a map of the world',
+        async run(ft, page) {
+            await ft.overview();
+            await page.waitForSelector('.overviewMapMarker');
+            await sleep(1500);
+            await ft.calm();
+            await ft.snap();
+        }
+    },
+
+    {
+        id: 'example-hirmeos', set: 'hirmeos', shows: 'Examples page, HIRMEOS: the film with its transcript beside it and the papers below',
+        async run(ft) {
+            await ft.player(1, { time: 59 });
+            await ft.snap();
+        }
+    },
+
+    {
+        id: 'example-trump-un-debate', set: 'trump', shows: 'Examples page, Donald Trump Addresses the UN General Debate: the speech with its transcript and Wikipedia articles below',
+        async run(ft) {
+            await ft.player(1, { time: 1477 });
+            await ft.snap();
+        }
+    },
+
+    {
+        id: 'example-slavin', set: 'slavin', shows: 'Examples page, Slavin: the film with a photograph beside it and the tabs of its two languages',
+        async run(ft) {
+            await ft.player(1, { time: 198 });
+            await ft.snap();
+        }
+    },
+
+    {
+        id: 'example-inside-science', set: 'science', shows: 'Examples page, Inside Science: the film with its transcript and Wikipedia articles below',
+        async run(ft) {
+            await ft.player(8, { time: 191 });
             await ft.snap();
         }
     },

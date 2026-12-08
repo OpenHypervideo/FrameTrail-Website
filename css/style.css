@@ -606,9 +606,17 @@ pre.code {
   text-align: left;
 }
 
-/* Examples */
+/* Examples: the cards of a row are as high as the highest of them (the columns of a row already are; a card keeps its 20px below) */
+.exampleCard {
+  height: calc(100% - 20px);
+}
+
 .exampleCard h4 {
   margin-top: 0;
+}
+
+.exampleCard a.shot + h4 {
+  margin-top: 12px;
 }
 
 .exampleCard .exampleYear {
