@@ -56,7 +56,9 @@ A shot is an entry in `SHOTS` in `shots.mjs`:
 
 `ft.snap()` without a selector photographs the whole window; `{ name }` gives a further picture of the same shot its own name. `size: [width, height]` and `scale` set the window where 1600 × 900 will not do. A new data set is one line in `SETS`: the example's folder and, when its film is on YouTube, `films: [<hypervideo id>]`.
 
-When a shot fails, run it alone with `--keep`: the script then leaves `.work/failed-<id>.png`, a picture of the page at that moment, and the install can be opened in a browser at the `--base` address. `--headed` shows the browser window while it runs. A selector that no longer matches is the usual reason after a FrameTrail release; FrameTrail's own names for things are in its `src/player/modules/*/module.js`.
+A picture of what one person sees of another needs both signed in at once. `const ada = await ft.as(ADA)` starts a second browser, signs that account in at the same install and gives its `ft` (`ada.player(1)`, `ada.edit('overlays')`, `ada.page`); the shot's own page stays the demo account, and `ft.snap()` photographs it. The accounts must be able to sign in: the set `team` gives two of its people the demo account's password. See the shot `collab-locked`.
+
+When a shot fails, run it alone with `--keep`: the script then leaves `.work/failed-<id>.png`, a picture of the page at that moment (and `failed-<id>-2.png` and so on for the further pages of the shot), and the install can be opened in a browser at the `--base` address. `--headed` shows the browser window while it runs. A selector that no longer matches is the usual reason after a FrameTrail release; FrameTrail's own names for things are in its `src/player/modules/*/module.js`.
 
 ## After a FrameTrail release
 

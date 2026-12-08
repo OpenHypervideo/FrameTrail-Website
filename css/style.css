@@ -567,7 +567,7 @@ pre.code {
   color: #fff;
 }
 
-/* Tutorial circles (.tutorialCircle on their columns): thirteen of them. Three in a row on phones (col-4), five from 768px, seven from 992px */
+/* Tutorial circles (.tutorialCircle on their columns): fourteen of them. Three in a row on phones (col-4), five from 768px, seven from 992px */
 @media (min-width: 768px) {
   .tutorialCircle {
     flex: 0 0 auto;

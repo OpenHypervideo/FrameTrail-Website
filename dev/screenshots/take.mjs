@@ -165,7 +165,7 @@ const installs = {}, failed = [], taken = [];
 try {
     for (const shot of shots) {
         let page = null;
-        const pages = [];
+        const pages = [], others = [];
         try {
             if (SETS[shot.set].broker) { await startBroker(); }
             const inst = installs[shot.set] || (installs[shot.set] = install(shot.set));
@@ -203,6 +203,19 @@ try {
                 pages.push(further);
                 return further;
             };
+            // Another person at the same install, signed in: as(account) gives what a shot gets as ft, for that person's page (its .page). They get a browser of their own, so cookies of their own: FrameTrail's session cookie is one per host and data folder, and a second sign-in in this browser would turn the shot's own page into that account. Each page is then the front tab of its browser, which FrameTrail needs: a hidden page stops asking the server who else is there.
+            ft.as = async (account, options) => {
+                const other = await launch({ headed: flag('headed') });
+                others.push(other);
+                const further = await other.page(Object.assign({ width, height, scale: shot.scale || 2, init: [HOOK] }, options));
+                pages.push(further);
+                const their = app(further, inst);
+                await their.login(account);
+                for (const open of [page, further]) {
+                    if (await open.evaluate('document.hidden')) { throw new Error('a page of this shot is hidden to its browser: FrameTrail would not ask the server for the others'); }
+                }
+                return their;
+            };
             if (SETS[shot.set].example) {
                 if (shot.signedOut && inst.signedIn) { await ft.logout(); inst.signedIn = false; }
                 if (!shot.signedOut && !inst.signedIn) { await ft.login(); inst.signedIn = true; }
@@ -215,14 +228,16 @@ try {
             });
         } catch (error) {
             // A tool the shot needs is not there: said, and not a failure of the run
-            if (error.skipped) { console.log('skip  ' + shot.id + ': ' + error.message); for (const open of pages) { await open.close(); } continue; }
+            if (error.skipped) { console.log('skip  ' + shot.id + ': ' + error.message); continue; }
             failed.push(shot.id);
             console.log('FAIL  ' + shot.id + ': ' + error.message.split('\n')[0]);
             if (page && page.errors.length) { console.log('      page errors: ' + page.errors.slice(0, 3).join(' | ').slice(0, 400)); }
-            // What the page looked like when the shot gave up
-            if (page && flag('keep')) { await page.shot(path.join(WORK, 'failed-' + shot.id + '.png')).catch(() => {}); }
+            // What the page looked like when the shot gave up (and the pages of the others, numbered)
+            if (flag('keep')) { for (const [n, open] of pages.entries()) { await open.shot(path.join(WORK, 'failed-' + shot.id + (n ? '-' + (n + 1) : '') + '.png')).catch(() => {}); } }
+        } finally {
+            for (const open of pages) { await open.close(); }
+            for (const other of others) { await other.close(); }
         }
-        for (const open of pages) { await open.close(); }
     }
 } finally {
     await browser.close();

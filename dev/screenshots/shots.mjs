@@ -3,7 +3,7 @@
  *
  * A data set: { example, films, prepare, broker }. example: the folder in FrameTrail-Examples (null: an install without data, for the setup wizard). films: the hypervideos whose film is fetched once and played from the install (see take.mjs). prepare({ dir, json }): changes to the copy before it is served. broker: true starts FrameTrail's stub of the pairing broker for it.
  *
- * A shot: { id, set, shows, run(ft, page) } and, where needed, size: [width, height], scale (default 2: twice the pixels), format (default: the run's), signedOut: true (default: signed in with the example's demo account). ft.snap() names the picture after the shot; ft.snap(clip, { name, pad, of }) takes a part of the page (a selector or a rectangle), a further picture, or one of another page opened with ft.page().
+ * A shot: { id, set, shows, run(ft, page) } and, where needed, size: [width, height], scale (default 2: twice the pixels), format (default: the run's), signedOut: true (default: signed in with the example's demo account). ft.snap() names the picture after the shot; ft.snap(clip, { name, pad, of }) takes a part of the page (a selector or a rectangle), a further picture, or one of another page opened with ft.page(). ft.as(account) signs another person in at the same install, in a browser of their own, and gives the ft of their page.
  *
  * The window is 1600 × 900, a desktop browser's 16:9, and every picture of the whole window keeps it. A shot sets another size only where the picture is a part of the page (a dialog, a panel, the wizard's card) that needs the room, or where the picture has a given format (the link preview, frametrail-ui).
  */
@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { sleep } from './cdp.mjs';
+import { DEMO } from './app.mjs';
 
 // A few more people for the list of users (they cannot sign in: no password). Profile pictures and API tokens stay off, so that My Settings shows what every instance has.
 function people({ json }) {
@@ -21,6 +22,26 @@ function people({ json }) {
             users.user[id] = { name, mail, registrationDate: 1790000000 + Number(id) * 86400, passwd: '', role, active, lastLogin: 1795000000 + Number(id) * 3600, color };
         });
     });
+}
+
+// The two of the team who sign in beside the demo account, with its password (see team())
+const ADA = { mail: 'ada@example.org', passwd: DEMO.passwd }, JONAS = { mail: 'jonas@example.org', passwd: DEMO.passwd };
+
+// A team at one install: the people of people(), of whom Ada (an admin) and Jonas can sign in, with annotations of their own, taken from the demo account's twenty, so that My Annotations shows other people's timelines (two of them: a third is below the edge of the panel, which scrolls). The demo account stays the admin who made the hypervideo.
+function team({ dir, json }) {
+    people({ json });
+    json('_data/users.json', (users) => { users.user['2'].passwd = users.user['3'].passwd = users.user['1'].passwd; });
+    const folder = path.join(dir, '_data', 'hypervideos', '1', 'annotations'), all = JSON.parse(fs.readFileSync(path.join(folder, '1.json'), 'utf8')), given = new Set();
+    // Whose they become, by their place in the demo account's file: spread over the film, so that every timeline has bars along it
+    const theirs = { 2: ['Ada Okafor', [1, 4, 6, 13, 18]], 3: ['Jonas Weber', [3, 8, 12, 17, 19]] };
+    json('_data/hypervideos/1/annotations/_index.json', (index) => {
+        for (const [id, [name, places]] of Object.entries(theirs)) {
+            places.forEach((place) => { all[place].creator = { nickname: name, type: 'Person', id }; given.add(place); });
+            fs.writeFileSync(path.join(folder, id + '.json'), JSON.stringify(places.map((place) => all[place]), null, 4));
+            index.annotationfiles[id] = Object.assign({}, index.annotationfiles['1'], { name, description: name + '\'s annotations', owner: name, ownerId: Number(id) });
+        }
+    });
+    fs.writeFileSync(path.join(folder, '1.json'), JSON.stringify(all.filter((annotation, place) => !given.has(place)), null, 4));
 }
 
 // Where FrameTrail's stub of the pairing broker listens (scripts/pairing-broker.mjs). The example names the public broker; the shots pair through this one.
@@ -78,6 +99,7 @@ function pulsingHotspot({ json }) {
 export const SETS = {
     dna:       { example: 'zoom-in-on-dna', films: [1], prepare: people },
     dnaui:     { example: 'zoom-in-on-dna', films: [1], prepare: pulsingHotspot },
+    team:      { example: 'zoom-in-on-dna', films: [1], prepare: team },
     molecule:  { example: 'follow-the-molecule', films: [1] },
     picture:   { example: 'explore-the-picture' },
     boat:      { example: 'fold-along' },
@@ -117,6 +139,16 @@ const topDialog = (page) => page.evaluate(`(function(){
 
 // A click by script, for controls that only show while the mouse is over their surroundings
 const press = (page, selector) => page.evaluate(`(function(){ var el = document.querySelector(${JSON.stringify(selector)}); if (!el) { throw new Error('not there: ' + ${JSON.stringify(selector)}); } el.click(); return true; })()`);
+
+// The notices beside the sidebar's buttons in the video view (the overview has a box of its own, which comes first in the page)
+const NOTICE = '.sidebar [data-viewmode="video"] .collaborationInfo';
+
+// The rectangle around several elements
+const around = (page, selectors) => page.evaluate(`(function(){
+    var boxes = ${JSON.stringify(selectors)}.map(function(selector){ var el = document.querySelector(selector); if (!el) { throw new Error('not there: ' + selector); } return el.getBoundingClientRect(); });
+    var left = Math.min.apply(null, boxes.map(function(box){ return box.left; })), top = Math.min.apply(null, boxes.map(function(box){ return box.top; }));
+    return { x: left, y: top, width: Math.max.apply(null, boxes.map(function(box){ return box.right; })) - left, height: Math.max.apply(null, boxes.map(function(box){ return box.bottom; })) - top };
+})()`);
 
 const view = (type, contentSize, more) => Object.assign({ type, contentSize }, more || {});
 
@@ -852,6 +884,86 @@ export const SHOTS = [
             await sleep(1200);
             await ft.calm();
             await ft.snap();
+        }
+    },
+
+    // ---------------------------------------------------------------- working together
+
+    // Three shots of the set team, in this order: the first needs the annotations as team() made them, the last saves the hypervideo.
+
+    {
+        // The timelines alone: the whole window in My Annotations is the picture edit-annotations
+        id: 'collab-annotations', set: 'team', shows: 'My Annotations in a team: one\'s own timeline and, below it, those of the others',
+        async run(ft, page) {
+            await ft.player(1, { time: 71 });
+            await ft.edit('annotations');
+            await page.waitFor(`document.querySelectorAll('.otherUsersContainer.active .userTimelineWrapper').length === 2`, { what: 'the timelines of Ada and Jonas' });
+            await ft.snap(await around(page, ['.viewVideo .annotationTimeline', '.viewVideo .otherUsersContainer']));
+        }
+    },
+
+    {
+        id: 'collab-settings-locked', set: 'team', shows: 'Administration while another admin has it open: the form greyed, who is editing, her chip in the dialog\'s title bar',
+        async run(ft, page) {
+            await ft.player(1, { time: 71 });
+            await ft.edit();
+            const ada = await ft.as(ADA);
+            await ada.player(1, { started: false });
+            await ada.edit();
+            await ada.page.click('.adminSettingsButton');
+            await ada.page.waitFor(`window.__ft.module('Collaboration').hasLock('settings', 'global')`, { what: 'Ada to hold the settings' });
+            await page.click('.adminSettingsButton');
+            await ft.dialog();
+            await page.waitFor(`!!document.querySelector('dialog.ft-dialog.collabLocked[open] .dialogCollabMessage.error.active') && !!document.querySelector('dialog[open] .dialogPresence .collaborationChip.editing')`, { timeout: 30000, what: 'Administration locked by Ada' });
+            await ft.snap(DIALOG, { pad: 20 });
+        }
+    },
+
+    {
+        id: 'collab-locked', set: 'team', shows: 'Colleagues at one hypervideo: their chips in the title bar (collab-presence), locked out of Overlays while Ada edits them (collab-locked, collab-locked-notice), the notice of her saved change (collab-changed), and a save over it (collab-conflict)',
+        async run(ft, page) {
+            await ft.player(1, { time: 71 });
+            // Ada, an admin, edits the overlays, which gives her the hypervideo; Jonas works on his annotations
+            const ada = await ft.as(ADA);
+            await ada.player(1, { started: false });
+            await ada.edit('overlays');
+            await ada.page.waitFor(`window.__ft.module('Collaboration').hasLock()`, { what: 'Ada to hold the hypervideo' });
+            const jonas = await ft.as(JONAS);
+            await jonas.player(1, { started: false });
+            await jonas.edit('annotations');
+            // Entering the editor asks the server at once who else is editing
+            await ft.edit();
+            await page.waitFor(`document.querySelectorAll('.titlebar .collaborationPresence .collaborationChip').length === 2 && !!document.querySelector('.titlebar .collaborationPresence .collaborationChip.editing')`, { timeout: 30000, what: 'the chips of Ada (with the ring) and Jonas' });
+            // The mouse on Ada's chip, for the tooltip that says what the ring means
+            const chip = await page.rect('.titlebar .collaborationPresence .collaborationChip.editing');
+            await page.move(chip.x + chip.width / 2, chip.y + chip.height / 2);
+            await page.waitForSelector('.ftTooltip:popover-open');
+            await sleep(400);
+            // The right end of the title bar only, from just left of the tooltip: narrow, so that the page shows the chips at their size
+            const bar = await around(page, ['.titlebar .titlebarActionButtonContainer', '.ftTooltip']), tip = await page.rect('.ftTooltip'), left = tip.x - 8;
+            await ft.snap({ x: left, y: bar.y, width: bar.x + bar.width - left, height: bar.height }, { name: 'collab-presence', pad: 12 });
+            await ft.calm();
+            // Into the mode Ada is in: refused
+            await ft.edit('overlays');
+            await page.waitFor(`document.querySelectorAll('.sidebar button.editMode.collabLocked').length === 4 && !!document.querySelector(${JSON.stringify(NOTICE + ' .collabTakeoverButton')}) && document.querySelector('.viewVideo .collabBlocker').getClientRects().length > 0`, { timeout: 30000, what: 'the lock: four badges, the notice, the sheet over the player' });
+            await ft.snap();
+            const beside = ['.sidebar .saveButton', '.sidebar [data-viewmode="video"] [data-editmode="annotations"]', NOTICE];
+            await ft.snap(await around(page, beside), { name: 'collab-locked-notice', pad: 10 });
+            // Ada saves (nothing but the hypervideo's time of change) and leaves the editor, which gives the hypervideo back
+            await ada.module('HypervideoModel', `m.newUnsavedChange('overlays'); m.save()`);
+            await ada.page.waitFor(`window.__ft.getState('unsavedChanges') === false`, { what: 'Ada\'s save' });
+            await ada.page.click('.leaveEditModeButton');
+            await ada.page.waitFor(`window.__ft.getState('editMode') === false`, { what: 'Ada to leave the editor' });
+            // The next question to the server (every 5 s while editing) brings both
+            await page.waitFor(`!!document.querySelector(${JSON.stringify(NOTICE + ' .collabRefreshButton')}) && !document.querySelector(${JSON.stringify(NOTICE + ' .collabTakeoverButton')})`, { timeout: 30000, what: 'the notice of Ada\'s change, alone' });
+            await sleep(300);
+            await ft.snap(await around(page, beside), { name: 'collab-changed', pad: 10 });
+            // A save over Ada's, without Refresh first. The last step: the page now has unsaved changes and would ask before it goes anywhere else.
+            await ft.module('HypervideoModel', `m.newUnsavedChange('overlays')`);
+            await page.click('.sidebar .saveButton');
+            await page.waitForSelector(DIALOG + ' .saveConflict');
+            await ft.dialog();
+            await ft.snap(DIALOG, { name: 'collab-conflict', pad: 20 });
         }
     },
 
