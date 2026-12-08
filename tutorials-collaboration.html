@@ -6,18 +6,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="css/bootstrap.css" media="screen">
     <link rel="stylesheet" href="css/style.css" media="screen">
-    <meta name="description" content="Working together in FrameTrail: who else is editing, annotations of one's own for everyone, the edit lock on a hypervideo and taking it over, change notices and the conflict dialog, in four scenarios from a class to a team without a server.">
-    <meta name="keywords" content="FrameTrail collaboration, working together, collaborative video annotation, several editors, edit lock, save conflict, video annotation in class, FrameTrail tutorial">
+    <meta name="description" content="Working together in FrameTrail: who else is editing, annotations of one's own for everyone, the edit lock on a hypervideo and taking it over, change notices and the conflict dialog.">
+    <meta name="keywords" content="FrameTrail collaboration, working together, collaborative video annotation, several editors, edit lock, save conflict, FrameTrail tutorial">
     <link rel="canonical" href="https://frametrail.org/tutorials-collaboration.html" />
     <meta property="og:title" content="FrameTrail - Collaboration Tutorial" />
     <meta property="og:url" content="https://frametrail.org/tutorials-collaboration.html" />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://frametrail.org/images/app/og.png" />
-    <meta property="og:description" content="Working together in FrameTrail: who else is editing, annotations of one's own for everyone, the edit lock on a hypervideo and taking it over, change notices and the conflict dialog, in four scenarios from a class to a team without a server." />
+    <meta property="og:description" content="Working together in FrameTrail: who else is editing, annotations of one's own for everyone, the edit lock on a hypervideo and taking it over, change notices and the conflict dialog." />
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@FrameTrail">
     <meta name="twitter:title" content="FrameTrail - Collaboration Tutorial">
-    <meta name="twitter:description" content="Working together in FrameTrail: who else is editing, annotations of one's own for everyone, the edit lock on a hypervideo and taking it over, change notices and the conflict dialog, in four scenarios from a class to a team without a server.">
+    <meta name="twitter:description" content="Working together in FrameTrail: who else is editing, annotations of one's own for everyone, the edit lock on a hypervideo and taking it over, change notices and the conflict dialog.">
     <meta name="twitter:image" content="https://frametrail.org/images/app/og.png">
     <link rel="icon" type="image/png" href="favicon.png" />
     <script type="application/ld+json">
@@ -89,71 +89,29 @@
       <div class="row">
         <div class="col-md-12">
 
-          <h3>Several People, One FrameTrail</h3>
-          <div class="card card-body">
-            <p>On a server, several people can work in the same FrameTrail at the same time: in the same project, and in the same hypervideo. Three rules keep their work apart:</p>
-            <ul>
-              <li><b>Everyone has their own annotations.</b> Any number of people can annotate the same hypervideo at once. Nothing is locked, because nobody can change what someone else wrote.</li>
-              <li><b>Everything else has one editor at a time.</b> The overlays, chapters, transcripts, layout and settings of a hypervideo are locked while someone edits them, and so are the settings of the instance and the overview map.</li>
-              <li><b>Nothing is overwritten silently.</b> When someone else has saved, FrameTrail tells you. A save that would overwrite their changes is refused, and a dialog asks what you want to do.</li>
-            </ul>
-            <p class="mb-0">All of this needs a <a href="installation.html#server">server</a> and <a href="tutorials-usermanagement.html">accounts</a>: only a server knows who is there. Four scenarios show it at work: <a href="#class">a class</a>, <a href="#editors">two editors</a>, <a href="#admins">several admins</a>, and what is left for <a href="#no-server">a team without a server</a>.</p>
-          </div>
-
-          <h3 id="who-edits-what">Who Edits What</h3>
-          <div class="card card-body">
-            <div class="table-responsive">
-              <table class="table table-bordered table-sm mb-0">
-                <thead class="table-dark">
-                  <tr><th>What</th><th>Who can change it</th><th>While someone is at it</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td><b>Annotations</b></td><td>Everyone with an account, each their own</td><td>Never locked</td></tr>
-                  <tr><td><b>A hypervideo:</b> overlays, chapters, transcripts, layout, Hypervideo Settings</td><td>Admins, and the user who made it</td><td>Locked for the others, who can <b>Take over edit access</b></td></tr>
-                  <tr><td><b>The instance:</b> Administration with theme, settings and global CSS</td><td>Admins</td><td>Locked for other admins while the dialog is open</td></tr>
-                  <tr><td><b>The overview map</b></td><td>Admins</td><td>Locked for other admins, who can <b>Take over edit access</b></td></tr>
-                  <tr><td><b>Users and tags</b></td><td>Admins (everyone can create a tag)</td><td>Not locked: every change is saved on its own, and an open dialog shows it</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <h3 id="presence">Who Else Is There</h3>
+          <h3>Work with several people on the same project</h3>
           <div class="card card-body">
             <div class="row">
-              <div class="col-md-6">
-                <p>While you are in the editor, the title bar shows a round chip for every other person who is editing in this instance, in whichever hypervideo or in the overview: their initials on their <b>User Color</b>, or their profile picture where the instance has them. Rest the mouse on a chip for the name: "… is also editing".</p>
-                <p>The chip with the <b>ring</b> is the person who holds what you are looking at: "… is editing this hypervideo." Four chips fit; one more with a number stands for the rest and names them.</p>
-                <p class="mb-0">The dialogs <b>Hypervideo Settings</b>, <b>Administration</b>, <b>Manage Users</b> and <b>Manage Tags</b> have chips of their own in their title bar, for whoever has the same dialog open: "… is also here". People who only watch have no chip, and see none.</p>
+              <div class="col-lg-7">
+                <p>On a <a href="installation.html#server">server</a> with <a href="tutorials-usermanagement.html">accounts</a>, several people can work in the same FrameTrail project at the same time. Three rules keep their work apart:</p>
+                <ul>
+                  <li><b>Everyone has their own annotations.</b> Any number of people can annotate the same hypervideo at once. Nothing is locked, because nobody can change what someone else wrote.</li>
+                  <li><b>Everything else has one editor at a time.</b> The overlays, chapters, transcripts, layout and settings of a hypervideo are locked while someone edits them, and so are the settings of the instance and the overview map.</li>
+                  <li><b>Nothing is overwritten silently.</b> When someone else has saved, FrameTrail tells you. A save that would overwrite their changes is refused, and a dialog asks what you want to do.</li>
+                </ul>
               </div>
-              <div class="col-md-6">
-                <figure class="shot"><a class="shot" href="images/app/collab-presence.webp"><img src="images/app/collab-presence.webp" width="437" height="76" alt="The right end of the title bar in the editor: two round chips with the initials AO and JW, the first with a dark ring and the tooltip Ada Okafor is editing this hypervideo, then the buttons of the title bar and the user's own chip" loading="lazy"></a><figcaption>Two colleagues are editing. The ring and the tooltip say that Ada holds this hypervideo.</figcaption></figure>
+              <div class="col-lg-5">
+                <figure class="shot"><a class="shot" href="images/app/collab-presence.webp"><img src="images/app/collab-presence.webp" width="437" height="76" alt="The right end of the title bar in the editor: two round chips with the initials AO and JW, the first with a dark ring and the tooltip Ada Okafor is editing this hypervideo, then the buttons of the title bar and the user's own chip" loading="lazy"></a><figcaption>Two people editing the same project.</figcaption></figure>
               </div>
             </div>
+            <figure class="shot mb-0"><a class="shot" href="images/app/collab-annotations.webp"><img src="images/app/collab-annotations.webp" width="1526" height="255" alt="The annotation timeline in My Annotations with the user's own annotations, the hint Below you see annotations by other users, and below it two timelines labelled Ada Okafor and Jonas Weber with bars in their colours" loading="lazy"></a><figcaption><b>My Annotations</b>: your own annotations, and below them those of others.</figcaption></figure>
           </div>
 
-          <h3 id="class">A Class Annotates a Film</h3>
-          <div class="card card-body">
-            <p>A teacher wants a class to comment on one film: every student with their own observations, all in the same lesson.</p>
-            <ol>
-              <li><b>The teacher creates the hypervideo</b> and so owns it: the film, its chapters, its layout. For the students' work to show in the player, the layout needs a view that shows annotations (see <a href="tutorials-editing.html#layout">the Layout Editor</a>).</li>
-              <li><b>The students get accounts.</b> They register themselves under <b>Create Account</b>, or an admin adds them in <b>Manage Users</b>. With <b>Only confirmed users</b> switched on, an admin activates every registration first; <b>Private instance</b> keeps the film and the work among those who are signed in (see <a href="tutorials-usermanagement.html">Users &amp; Administration</a>).</li>
-              <li><b>Everyone opens the hypervideo, clicks Edit and works in My Annotations.</b> For a hypervideo that is not theirs, students find the modes Layout Editor, Overlays, Chapters and Transcripts greyed. Nobody waits for anybody: each student's annotations go into a file of their own, saved 10 seconds after their last change.</li>
-              <li><b>Everyone sees the others.</b> Below your own timeline there is one for each other person, in their colour. Drag a bar from there into your own timeline to get a copy of it; the original stays its author's.</li>
-            </ol>
-            <figure class="shot"><a class="shot" href="images/app/collab-annotations.webp"><img src="images/app/collab-annotations.webp" width="1526" height="255" alt="The annotation timeline in My Annotations with the user's own annotations, the hint Below you see annotations by other users, and below it two timelines labelled Ada Okafor and Jonas Weber with bars in their colours" loading="lazy"></a><figcaption><b>My Annotations</b>: your own timeline, and below it those of two others.</figcaption></figure>
-            <ul class="mb-0">
-              <li><b>New annotations of others are not announced.</b> What a classmate adds while you have the hypervideo open is there the next time you open it. The notices described below are for things two people could overwrite, and annotations are not among them.</li>
-              <li><b>In the player</b>, an Annotations view shows the annotations of all users unless you filter it by users, and a Timelines view with <b>Rows</b> set to <b>One per user</b> draws a row for every student (both in <a href="tutorials-editing.html#layout">the Layout Editor</a>).</li>
-              <li><b>A student who wants more than annotations</b> uses <b>Duplicate Hypervideo</b> and gets a copy that is theirs to edit in full (<a href="faq.html#faq210">what does that mean?</a>).</li>
-            </ul>
-          </div>
-
-          <h3 id="editors">Two Editors, One Hypervideo</h3>
+          <h3 id="editors">Scenario A: Two editors in the same hypervideo</h3>
           <div class="card card-body">
             <div class="row">
               <div class="col-md-5">
-                <p>Ada and you both edit the same hypervideo: you are both admins, or one of you made it. Its overlays, chapters, transcripts, layout and settings are one file, and FrameTrail lets one person at a time change it.</p>
+                <p>Ada and you both edit the same hypervideo: you are both admins, or one of you created the hypervideo. Its overlays, chapters, transcripts, layout and settings are one file, and FrameTrail lets one person at a time change it.</p>
                 <h4>Ada Is First</h4>
                 <p>Ada clicks <b>Edit</b> and switches to <b>Overlays</b>. Entering <b>Layout Editor</b>, <b>Overlays</b>, <b>Chapters</b> or <b>Transcripts</b> takes the hypervideo for her, and she keeps it until she leaves the editor; switching to another mode does not give it back. Opening <b>Hypervideo Settings</b> takes it too, for as long as the dialog is open.</p>
                 <h4>What You See</h4>
@@ -180,14 +138,14 @@
                 <h4>Taking Over</h4>
                 <p>When Ada leaves the editor, the hypervideo is free again: within a few seconds the locks and the notice are gone. If she has only left her editor open and gone to lunch, <b>Take over edit access</b> makes the hypervideo yours, and it is then Ada who is locked out.</p>
                 <p>A takeover is refused while Ada has changes that are not saved yet: "The current editor has unsaved changes. Try again in a moment." FrameTrail saves 10 seconds after the last change, so this only happens while she is really working.</p>
-                <h4>Her Changes Arrive</h4>
+                <h4>Notification of changes</h4>
                 <p>Once Ada has saved, your editor says so: "Ada Okafor changed this hypervideo.", with <b>Refresh</b>. Until you click it you see the hypervideo as it was. Refresh loads it again; if you have unsaved changes of your own, it asks first: "Reloading will discard your unsaved changes. Continue?"</p>
                 <p class="mb-0">The notice only appears in the editor. Someone who is watching gets the new state the next time they open the hypervideo.</p>
               </div>
             </div>
             <div class="row" style="margin-top: 10px;">
               <div class="col-md-6">
-                <h4>A Save That Would Overwrite</h4>
+                <h4>Overwriting changes is prevented</h4>
                 <p>If you change the hypervideo without <b>Refresh</b> and click <b>Save</b>, the server refuses, and the dialog <b>Conflicting changes</b> says why and who it was. There is nothing to merge, so it has two buttons:</p>
                 <ul class="mb-0">
                   <li><b>Continue</b> closes the dialog. Your changes stay in the editor, unsaved; <b>Export</b> takes them along.</li>
@@ -201,7 +159,7 @@
             </div>
           </div>
 
-          <h3 id="admins">Several Admins, One Instance</h3>
+          <h3 id="admins">Scenario B: Multiple admins on the same instance</h3>
           <div class="card card-body">
             <div class="row">
               <div class="col-md-6">
@@ -218,28 +176,6 @@
                 <figure class="shot"><a class="shot" href="images/app/collab-settings-locked.webp"><img src="images/app/collab-settings-locked.webp" width="940" height="640" alt="The Administration dialog while another admin has it open: in the title bar the message Ada Okafor is currently editing the instance settings and her chip, the tabs and the theme tiles greyed, Apply greyed, Manage Users and Manage Tags active" loading="lazy"></a><figcaption><b>Administration</b> while Ada has it open.</figcaption></figure>
               </div>
             </div>
-          </div>
-
-          <h3 id="no-server">A Team Without a Server</h3>
-          <div class="card card-body">
-            <p>Chips, locks and names need a server. A <a href="installation.html#local-folder">local folder</a> and a <a href="installation.html#project-file">project file</a> are made for one person at a time, but a small team can still share work in them:</p>
-            <ul class="mb-0">
-              <li><b>Everyone is a name.</b> There are no accounts: you enter your name when you click <b>Edit</b>, and your annotations belong to that name (see <a href="tutorials-usermanagement.html#logging-in">Logging In</a>). A folder that goes from one person to the next therefore works like the class above: everyone adds their own annotations and sees the others' timelines below.</li>
-              <li><b>Coming from a server:</b> <b>Export</b> has the switch <b>Rewrite user annotations to their authors' names</b>. With it, everyone can go on editing their annotations in the exported copy by entering their name (see <a href="tutorials-managing-data.html#export">Export</a>).</li>
-              <li><b>Two at once in the same folder</b> (on a shared drive, say): FrameTrail cannot show who else is there and locks nothing. It does notice that the files changed, when its window gets the focus and every 30 seconds while you edit: "This hypervideo has changed in its folder." (or "… in its project file."), with <b>Refresh</b>. A save over such a change opens the conflict dialog, as on a server.</li>
-              <li><b>Separate copies</b> come together with <b>Import</b>: it adds the hypervideos of an export to your project and replaces nothing that is there (see <a href="tutorials-managing-data.html#import">Import</a>).</li>
-            </ul>
-          </div>
-
-          <h3 id="more">Good to Know</h3>
-          <div class="card card-body">
-            <ul class="mb-0">
-              <li><b>When a lock ends.</b> When its holder leaves the editor or closes the dialog or the page. And 45 seconds after their browser has stopped reporting: the tab is in the background, the computer sleeps, the connection is gone. Whoever comes back from that may find the hypervideo with someone else; saving then says "… has taken over editing this hypervideo. Your changes to it cannot be saved here any more: export them, or discard them."</li>
-              <li><b>One account, two tabs.</b> You never lock yourself out, and you have no chip for yourself. A save in the other tab is still a change from elsewhere: you get the notice with <b>Refresh</b> and, if you save over it, the conflict dialog. This is also the one case with a notice for annotations: "Your annotations of this hypervideo were changed elsewhere (in another tab or by another program)."</li>
-              <li><b>Guests.</b> Someone who uses <b>Edit as Guest</b> works in the browser only. They have no chip, are never locked out and lock nobody out; they are told when the hypervideo has changed on the server.</li>
-              <li><b>A hypervideo deleted meanwhile.</b> Saving says so: "This hypervideo was deleted elsewhere, so your changes cannot be saved into it. Export them to keep them."</li>
-              <li><b>Sessions.</b> If your session ends while you are editing, or someone else signs in in the same browser, FrameTrail tells you before anything is lost. With unsaved changes, <b>Export</b> a copy before you sign in again.</li>
-            </ul>
           </div>
 
         </div>

@@ -105,63 +105,63 @@
               <tbody>
                 <tr>
                   <td><b>Requirements</b></td>
-                  <td>PHP 7.4+ (see <a href="#production">below</a>)</td>
+                  <td>PHP 8.3.36+ (see <a href="#production">below</a>)</td>
                   <td>Chrome or Edge</td>
                   <td>Chrome or Edge to save; plays in any browser</td>
                   <td>Any modern browser</td>
                 </tr>
                 <tr>
                   <td><b>Edit hypervideos</b> <br>(overlays, annotations, chapters, transcripts, layout)</td>
-                  <td>✅</td>
-                  <td>✅</td>
-                  <td>✅</td>
-                  <td>✅</td>
+                  <td><span class="icon-checkbox-checked-filled"></span></td>
+                  <td><span class="icon-checkbox-checked-filled"></span></td>
+                  <td><span class="icon-checkbox-checked-filled"></span></td>
+                  <td><span class="icon-checkbox-checked-filled"></span></td>
                 </tr>
                 <tr>
                   <td><b>Persistent saves</b></td>
-                  <td>✅</td>
-                  <td>✅</td>
-                  <td>✅ (into the file)</td>
+                  <td><span class="icon-checkbox-checked-filled"></span></td>
+                  <td><span class="icon-checkbox-checked-filled"></span></td>
+                  <td><span class="icon-checkbox-checked-filled"></span> (into the file)</td>
                   <td>&#8212; (Export)</td>
                 </tr>
                 <tr>
                   <td><b>Manage hypervideos</b> <br>(add / delete)</td>
-                  <td>✅</td>
-                  <td>✅</td>
-                  <td>✅</td>
+                  <td><span class="icon-checkbox-checked-filled"></span></td>
+                  <td><span class="icon-checkbox-checked-filled"></span></td>
+                  <td><span class="icon-checkbox-checked-filled"></span></td>
                   <td>&#8212;</td>
                 </tr>
                 <tr>
                   <td><b>Manage resources</b> <br>(add / delete)</td>
-                  <td>✅</td>
-                  <td>✅</td>
-                  <td>✅ (by address or file name, no uploads)</td>
+                  <td><span class="icon-checkbox-checked-filled"></span></td>
+                  <td><span class="icon-checkbox-checked-filled"></span></td>
+                  <td><span class="icon-checkbox-checked-filled"></span> (by address or file name, no uploads)</td>
                   <td>&#8212;</td>
                 </tr>
                 <tr>
                   <td><b>Uploads with thumbnail generation</b></td>
-                  <td>✅ (server-side)</td>
-                  <td>✅ (client-side)</td>
+                  <td><span class="icon-checkbox-checked-filled"></span> (server-side)</td>
+                  <td><span class="icon-checkbox-checked-filled"></span> (client-side)</td>
                   <td>&#8212;</td>
                   <td>&#8212;</td>
                 </tr>
                 <tr>
                   <td><b>Authentication &amp; multi-user accounts</b></td>
-                  <td>✅</td>
+                  <td><span class="icon-checkbox-checked-filled"></span></td>
                   <td>&#8212;</td>
                   <td>&#8212;</td>
                   <td>&#8212;</td>
                 </tr>
                 <tr>
                   <td><b>Media transcoding</b></td>
-                  <td>✅ (with FFmpeg)</td>
+                  <td><span class="icon-checkbox-checked-filled"></span> (with FFmpeg)</td>
                   <td>&#8212;</td>
                   <td>&#8212;</td>
                   <td>&#8212;</td>
                 </tr>
                 <tr>
                   <td><b><a href="tutorials-collaboration.html">Collaborative editing</a></b> <br>(see who else is editing, synchronise edits, <br>block other users while someone is editing)</td>
-                  <td>✅</td>
+                  <td><span class="icon-checkbox-checked-filled"></span></td>
                   <td>&#8212;</td>
                   <td>&#8212;</td>
                   <td>&#8212;</td>
@@ -247,7 +247,7 @@ docker compose up -d</pre>
           <h3 id="production">Notes for Production Servers</h3>
           <div class="card card-body">
             <ul>
-              <li><b>PHP:</b> version 7.4 or newer with the extensions <code>curl</code>, <code>mbstring</code> and <code>dom</code> (without <code>dom</code>, no SVG upload is accepted); <code>gd</code> is optional. PHP also needs CA certificates that curl can find, or the server fetches nothing over https (previews of pasted addresses, imports from an address).</li>
+              <li><b>PHP:</b> version 8.3.36 or newer with the extensions <code>curl</code>, <code>mbstring</code> and <code>dom</code> (without <code>dom</code>, no SVG upload is accepted); <code>gd</code> is optional. PHP also needs CA certificates that curl can find, or the server fetches nothing over https (previews of pasted addresses, imports from an address).</li>
               <li><b>Permissions:</b> the web server's user needs to write to the installation directory (to create <code>_data/</code> during setup) and to <code>_data/</code> afterwards:
                 <pre class="code">chown -R www-data:www-data /var/www/html/frametrail/
 chmod -R 775 /var/www/html/frametrail/</pre>
@@ -270,7 +270,7 @@ chmod -R 775 /var/www/html/frametrail/</pre>
           </div>
 
           <div class="card card-body">
-            <h4 class="mb-0">That's it! You might want to read the <a href="tutorials-gettingstarted.html">Getting Started</a> Tutorial now.</h4>
+            <h4 class="m-0">That's it! You might want to read the <a href="tutorials-gettingstarted.html">Getting Started</a> Tutorial now.</h4>
           </div>
 
         </div>

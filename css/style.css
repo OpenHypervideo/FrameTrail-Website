@@ -550,23 +550,6 @@ img.full-width, video.full-width {
   }
 }
 
-.resource-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  margin-bottom: 14px;
-}
-
-.resource-tag {
-  display: inline-block;
-  padding: 2px 9px;
-  border: 1px solid #adb5bd;
-  border-radius: 12px;
-  font-size: 13px;
-  color: #495057;
-  background: #f8f9fa;
-  white-space: nowrap;
-}
 /* Application screenshots (images/app/): shown at half their pixels at most, linked to the full picture */
 a.shot {
   display: block;
@@ -709,4 +692,16 @@ h3[id], h4[id], div.card[id] {
     display: block;
     margin: 0 0 12px auto;
   }
+}
+
+/* Check mark of FrameTrail's icon font (feature table of installation.html) */
+.icon-checkbox-checked-filled:before {
+	font-family: "FrameTrail";
+	font-style: normal;
+	font-weight: normal;
+	font-size: 20px;
+	line-height: 20px;
+	content: "\f7d2";
+	color: #009722;
+	-webkit-font-smoothing: antialiased;
 }
