@@ -13,9 +13,8 @@ import path from 'node:path';
 
 import { sleep } from './cdp.mjs';
 
-// A few more people for the list of users (they cannot sign in: no password), and the settings that give My Settings its picture and its tokens
+// A few more people for the list of users (they cannot sign in: no password). Profile pictures and API tokens stay off, so that My Settings shows what every instance has.
 function people({ json }) {
-    json('_data/config.json', (config) => { config.userAvatars = 'local'; config.apiTokens = true; });
     json('_data/users.json', (users) => {
         [['Ada Okafor', 'ada@example.org', 'admin', 1, '8a5a9e'], ['Jonas Weber', 'jonas@example.org', 'user', 1, '4f8a6b'], ['Mei Tanaka', 'mei@example.org', 'user', 1, 'b5763a'], ['Luis Ferreira', 'luis@example.org', 'user', 0, '597081']].forEach(([name, mail, role, active, color]) => {
             const id = String(++users['user-increment']);
@@ -537,18 +536,13 @@ export const SHOTS = [
     },
 
     {
-        id: 'hypervideo-settings', set: 'dna', shows: 'Hypervideo Settings (hypervideo-settings), and its Advanced Options (hypervideo-settings-advanced)',
+        id: 'hypervideo-settings', set: 'dna', shows: 'Hypervideo Settings',
         async run(ft, page) {
             await ft.player(1, { time: 71 });
             await ft.edit();
             await page.click('.titlebar .hypervideoEditButton');
             await ft.dialog();
             await ft.snap(DIALOG, { pad: 20 });
-            await page.click(DIALOG + ' .hypervideoAdvancedOptions summary');
-            await sleep(700);
-            await ft.scrollDialog('.hypervideoAdvancedOptions');
-            await ft.calm();
-            await ft.snap(DIALOG, { name: 'hypervideo-settings-advanced', pad: 20 });
         }
     },
 
@@ -661,18 +655,13 @@ export const SHOTS = [
     },
 
     {
-        id: 'manage-users', set: 'dna', shows: 'Manage Users (manage-users), and the form of one user (manage-users-edit)',
-        async run(ft, page) {
+        id: 'manage-users', set: 'dna', shows: 'Manage Users',
+        async run(ft) {
             await ft.player(1, { time: 71 });
             await ft.edit();
             await ft.module('ManageUsersDialog', 'm.open()');
             await ft.dialog();
             await ft.snap(DIALOG, { pad: 20 });
-            // The pencil of the third user in the list
-            await page.click(DIALOG + ' .icon-pencil', { nth: 2 });
-            await sleep(900);
-            await ft.calm();
-            await ft.snap(await topDialog(page), { name: 'manage-users-edit', pad: 20 });
         }
     },
 
