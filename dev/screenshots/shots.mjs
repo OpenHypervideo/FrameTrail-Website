@@ -71,7 +71,7 @@ function showPairingLink(page, link) {
     })()`);
 }
 
-// The hotspot of the home page's loop: a circle with the pulse ring, on the film while it stands at 01:10. It is not part of the example. Place, size, line and colour are those measured in the loop of March (images/frametrail-ui.mp4): its centre at 61.25 % and 59.01 % of the film, 12.68 % of the film's width across, a line of 5 to 6 pixels in the colour of the example's own hotspots. The pulse itself is FrameTrail's: since v1.5.7 a thin ring that leaves the circle, spreads 12 pixels and fades, every 1.8 seconds.
+// The hotspot of the home page's loop: a circle that pulses and blinks, on the film while it stands at 01:10. It is not part of the example. Place, size, line and colour are those measured in the loop of March (images/frametrail-ui.mp4): its centre at 61.25 % and 59.01 % of the film, 12.68 % of the film's width across, a line of 5 to 6 pixels in the colour of the example's own hotspots. Pulse and blink are FrameTrail's: since v1.5.7 a thin ring that leaves the circle, spreads 12 pixels and fades, and the circle's area that fades to the hover tint and back, both every 1.8 seconds.
 function pulsingHotspot({ json }) {
     json('_data/hypervideos/1/hypervideo.json', (hypervideo) => {
         hypervideo.contents.push({
@@ -90,7 +90,7 @@ function pulsingHotspot({ json }) {
             body: {
                 type: 'TextualBody', 'frametrail:type': 'hotspot', format: 'text/html', 'frametrail:name': 'Hotspot / Link',
                 'frametrail:thumb': null, 'frametrail:licenseType': null, 'frametrail:licenseAttribution': null,
-                'frametrail:attributes': { shape: 'circle', color: '#d2d8e1', borderWidth: 4.6, pulse: true, action: '', actionTarget: '' }
+                'frametrail:attributes': { shape: 'circle', color: '#d2d8e1', borderWidth: 4.6, pulse: true, blink: true, action: '', actionTarget: '' }
             }
         });
     });
@@ -213,8 +213,8 @@ export const SHOTS = [
     {
         // The two pictures of the editor that the site has had since March, taken again as they are.
         // frametrail-ui.png: the editor in Preview at 01:11, in a window of 1600 × 996.
-        // frametrail-ui.mp4: the loop on the home page, 1920 × 1080, 1.8 seconds. The same view at 01:10 without its title bar, in a window 1600 wide at 1.2 times the pixels (so the text is as large as in the loop of March), where a hotspot pulses on the standing film. The loop is as long as one pulse (PULSE, the duration of FrameTrail's hotspotPulseSpread and hotspotPulseFade animations), so it has no seam.
-        id: 'frametrail-ui', set: 'dnaui', size: [1600, 996], scale: 1, format: 'png', shows: 'frametrail-ui.png and frametrail-ui.mp4: the editor in Preview, and the loop of it with a pulsing hotspot',
+        // frametrail-ui.mp4: the loop on the home page, 1920 × 1080, 1.8 seconds. The same view at 01:10 without its title bar, in a window 1600 wide at 1.2 times the pixels (so the text is as large as in the loop of March), where a hotspot pulses and blinks on the standing film. The loop is as long as one pulse (PULSE, the duration of FrameTrail's hotspotPulseSpread, hotspotPulseFade and hotspotBlink animations), so it has no seam.
+        id: 'frametrail-ui', set: 'dnaui', size: [1600, 996], scale: 1, format: 'png', shows: 'frametrail-ui.png and frametrail-ui.mp4: the editor in Preview, and the loop of it with a hotspot that pulses and blinks',
         async run(ft, page) {
             await ft.player(1, { time: 71 });
             await ft.edit();
@@ -229,14 +229,15 @@ export const SHOTS = [
             await page.waitForSelector('.hotspot-pulse');
             await ft.calm();
             const PULSE = 1800, fps = 30, frames = PULSE / 1000 * fps;
-            const pulses = await page.evaluate(`document.getAnimations().filter(function(animation){ return /^hotspotPulse/.test(animation.animationName || ''); }).length`);
-            if (!pulses) { throw new Error('the hotspot has no pulse animation (hotspotPulse…): FrameTrail renamed it'); }
+            const names = await page.evaluate(`document.getAnimations().map(function(animation){ return animation.animationName || ''; })`);
+            if (!names.some((name) => /^hotspotPulse/.test(name))) { throw new Error('the hotspot has no pulse animation (hotspotPulse…): FrameTrail renamed it'); }
+            if (!names.includes('hotspotBlink')) { throw new Error('the hotspot has no blink animation (hotspotBlink): FrameTrail renamed it'); }
             await ft.film({
                 frames, fps, clip: { x: 0, y: bar.height, width: 1600, height: 900 },
-                // The pulse stands still and is put where it is at each frame's time
+                // Pulse and blink stand still and are put where they are at each frame's time
                 step: (n) => page.evaluate(`(function(){
                     document.getAnimations().forEach(function(animation){
-                        if (/^hotspotPulse/.test(animation.animationName || '')) { animation.pause(); animation.currentTime = (${n} * 1000 / ${fps}) % ${PULSE}; }
+                        if (/^hotspot(Pulse|Blink)/.test(animation.animationName || '')) { animation.pause(); animation.currentTime = (${n} * 1000 / ${fps}) % ${PULSE}; }
                     });
                     return new Promise(function(resolve){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ resolve(true); }); }); });
                 })()`)

@@ -28,7 +28,7 @@ For each data set a shot uses, the script puts together a FrameTrail install of 
 
 **Pictures** of the whole window are 16:9: the window is 1600 × 900, a desktop browser's, and they are WebP at twice its pixels (`--format png` for PNG, which weighs five to ten times as much with a film frame in it). A shot sets another window only where its picture is a part of the page that needs the room (a dialog, the wizard's card), and a panel that scrolls in the window is taken in full as a picture of its own (`…-panel.webp`). The link preview picture `og.png` is a PNG of 1200 × 630, because not every site that shows link previews reads WebP; its window is 1600 × 840 at 0.75 times the pixels, so that it shows the player as `player.webp` does, only smaller.
 
-**`frametrail-ui.png` and `frametrail-ui.mp4`** are the two pictures of the editor the site has had since March, taken again in the same format: the MP4 is the loop on the home page, with a pulsing hotspot that is not part of the example (`shots.mjs` adds it, with the place, size and colour measured in the old file). The loop is as long as one pulse of FrameTrail's hotspots, 1.8 seconds since v1.5.7, so it has no seam; the shot stops with an error when FrameTrail renames the pulse's animations. It is not tracked by git (`*.mp4` is ignored): upload it by hand.
+**`frametrail-ui.png` and `frametrail-ui.mp4`** are the two pictures of the editor the site has had since March, taken again in the same format: the MP4 is the loop on the home page, with a hotspot that pulses and blinks and is not part of the example (`shots.mjs` adds it, with the place, size and colour measured in the old file). The loop is as long as one pulse and one blink of FrameTrail's hotspots, 1.8 seconds since v1.5.7, so it has no seam; the shot stops with an error when FrameTrail renames their animations. It is not tracked by git (`*.mp4` is ignored): upload it by hand.
 
 ## The files
 
@@ -63,7 +63,7 @@ When a shot fails, run it alone with `--keep`: the script then leaves `.work/fai
 ## After a FrameTrail release
 
 1. Run every shot. A shot that fails names what it waited for; `--keep` leaves a picture of that moment.
-2. Copy `images/app/frametrail-ui.mp4` and `images/app/frametrail-ui.png` to `images/` (the home page plays the copy; the MP4 goes to the server by hand).
+2. Copy `images/app/frametrail-ui.mp4` and `images/app/frametrail-ui.png` to `images/` (the home page plays the copy; the MP4 goes to the server by hand). When the MP4 changed, raise the `?v=` of its address in `index.html`, or browsers keep playing the old loop.
 3. `node dev/check-pages.mjs --fix` sets the `width` and `height` of the pictures on the pages: dialogs and panels change their size from release to release.
 4. Look at every picture next to its `alt` text and caption on the pages. What the helpers in `app.mjs` rely on has changed before without a shot failing: the tab an edit mode opens on, a sign FrameTrail shows on the video when it plays or pauses, the class of its start screen. A picture that shows something else than its caption says is the usual sign.
 

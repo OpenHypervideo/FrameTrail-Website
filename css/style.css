@@ -653,6 +653,34 @@ pre.code {
   white-space: nowrap;
 }
 
+/* Home: a feature is a card whose heading begins with an icon of FrameTrail's icon font, the one FrameTrail itself shows for it where it has one; the cards of a row are as high as the highest of them, like .exampleCard */
+.featureCard {
+  height: calc(100% - 20px);
+}
+
+.featureCard h4 {
+  display: flex;
+  align-items: center;
+  margin-top: 0;
+}
+
+.featureIcon:before {
+  font-family: "FrameTrail";
+  font-style: normal;
+  font-weight: normal;
+  display: block;
+  font-size: 24px;
+  line-height: 1;
+  margin-right: 10px;
+  -webkit-font-smoothing: antialiased;
+}
+.featureIcon.icon-data-player:before { content: "\f367"; }
+.featureIcon.icon-videolinks:before { content: "\e8ec"; }
+.featureIcon.icon-overlays:before { content: "\e8ee"; }
+.featureIcon.icon-annotations:before { content: "\e8e7"; }
+.featureIcon.icon-mobile-1:before { content: "\e8f3"; }
+.featureIcon.icon-file-code:before { content: "\f1c9"; }
+
 #featureLists figure.shot figcaption {
   text-align: left;
 }
